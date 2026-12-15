@@ -4,7 +4,8 @@ if sys.version_info.major < 3:
 
 import gi
 gi.require_version('GdkPixbuf', '2.0')
-from gi.repository import GdkPixbuf
+gi.require_version('Gtk', '3.0')
+from gi.repository import GdkPixbuf, Gtk
 
 from .misc import capitalize, xml_markup_convert_to_text, warn
 
