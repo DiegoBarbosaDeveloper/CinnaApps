@@ -13,7 +13,7 @@ except Exception:
 
 from gi.repository import GLib, Gtk
 
-from .pkgInfo import AptPkgInfo
+from .pkgInfo import AptPkgInfo, NATIVE_HASH_PREFIX
 from .dialogs import ChangesConfirmDialog
 from .misc import warn, debug
 
@@ -144,7 +144,12 @@ def _refresh_installed_cache():
 
 
 def add_prefix(name):
-    return "apt:%s" % name
+    """Build the canonical native pkg_hash (pk:<name>).
+
+    Why: "pk:" is distro-neutral (native packages come from
+    PackageKit, not apt); legacy "apt:" is only read for compatibility.
+    """
+    return "%s%s" % (NATIVE_HASH_PREFIX, name)
 
 
 def make_pkg_hash(apt_pkg):

@@ -9,7 +9,8 @@ from gi.repository import GLib, GObject
 from . import _apt
 from . import _flatpak
 from ._flatpak import FlatpakRemoteInfo
-from .pkgInfo import FlatpakPkgInfo, AptPkgInfo
+from .pkgInfo import (FlatpakPkgInfo, AptPkgInfo, is_native_pkg_hash,
+                      is_flatpak_pkg_hash)
 from .misc import print_timing, debug, warn
 from typing import Optional
 
@@ -21,7 +22,8 @@ MAX_AGE = 7 * (60 * 60 * 24) # days
 # v4: persist pkginfo.installed (was dropped on save); regenerate once.
 # v5: regenerate after the PackageKit installed-info fix in _apt.py
 # (v4 caches marked every native package as installed on Fedora).
-CACHE_SCHEMA_VERSION = 5
+# v6: canonical native hash prefix pk: (was legacy apt:); regenerate once.
+CACHE_SCHEMA_VERSION = 6
 
 class CacheLoadingError(Exception):
     """Thrown when there was an issue loading the pickled package set"""
@@ -46,7 +48,7 @@ class JsonObject(object):
         for key in json_data["pkginfo_cache"].keys():
             pkginfo_data = json_data["pkginfo_cache"][key]
 
-            if pkginfo_data["pkg_hash"].startswith("a") or pkginfo_data["pkg_hash"].startswith("pk:"):
+            if is_native_pkg_hash(pkginfo_data.get("pkg_hash") or ""):
                 pkgcache_dict[key] = AptPkgInfo.from_json(pkginfo_data)
             else:
                 pkgcache_dict[key] = FlatpakPkgInfo.from_json(pkginfo_data)
@@ -259,11 +261,11 @@ class PkgCache(object):
         # and look broken).
         with self._item_lock:
             if self.cache_content == "f":
-                for key in [key for key in self._items.keys() if key.startswith("a") or key.startswith("pk:")]:
+                for key in [key for key in self._items.keys() if is_native_pkg_hash(key)]:
                     cache[key] = self._items[key]
                 sections = self.sections
             elif self.cache_content in ("a", "p"):
-                for key in [key for key in self._items.keys() if key.startswith("f")]:
+                for key in [key for key in self._items.keys() if is_flatpak_pkg_hash(key)]:
                     cache[key] = self._items[key]
 
         if len(cache) > 0:
@@ -286,7 +288,17 @@ class PkgCache(object):
             GObject.idle_add(callback)
 
     def get_subset_of_type(self, pkg_type):
+        """Return items for a package type code ("a" native, "f" Flatpak).
+
+        Why: type codes are not hash prefixes — native hashes are
+        pk:/apt: and Flatpak hashes are fp: — so match via the pkgInfo
+        helpers instead of startswith(pkg_type).
+        """
         with self._item_lock:
+            if pkg_type == "a":
+                return {k: v for k, v in self._items.items() if is_native_pkg_hash(k)}
+            if pkg_type == "f":
+                return {k: v for k, v in self._items.items() if is_flatpak_pkg_hash(k)}
             return {k: v for k, v in self._items.items() if k.startswith(pkg_type)}
 
     def force_new_cache_async(self, idle_callback=None):
@@ -298,8 +310,13 @@ class PkgCache(object):
         self._new_cache_common()
 
     def find_pkginfo(self, string, pkg_type=None, remote=None):
-        if pkg_type == "a" and not (string.startswith("apt:") or string.startswith("pk:")):
-            string = "apt:" + string
+        """Find a pkginfo by hash or name, accepting legacy apt: hashes.
+
+        Why: canonical native hashes are pk:<name>, but apt:<name> may
+        still arrive from old settings/caches; try both spellings.
+        """
+        if pkg_type == "a" and not is_native_pkg_hash(string):
+            string = "pk:" + string
         try:
             return self[string]
         except KeyError:
@@ -308,7 +325,12 @@ class PkgCache(object):
                     return self["apt:" + string[3:]]
                 except KeyError:
                     pass
-            if string.startswith("apt:") or string.startswith("pk:"):
+            elif string.startswith("apt:"):
+                try:
+                    return self["pk:" + string[4:]]
+                except KeyError:
+                    pass
+            if is_native_pkg_hash(string):
                 return None
             if self.have_flatpak:
                 pkginfo = _flatpak.find_pkginfo(self, string, remote)
@@ -337,8 +359,8 @@ class PkgCache(object):
         if not initial_status:
             return None
         from . import _apt
-        pkgcache = [x[4:] for x in self.get_subset_of_type("a")]
-        current_status = ["apt:%s" % pkg for pkg in _apt.get_apt_cache() if
+        pkgcache = [x.split(":", 1)[-1] for x in self.get_subset_of_type("a")]
+        current_status = [_apt.make_pkg_hash(pkg) for pkg in _apt.get_apt_cache() if
             (pkg.installed and
             not pkg.is_auto_installed and
             pkg.shortname not in initial_status and

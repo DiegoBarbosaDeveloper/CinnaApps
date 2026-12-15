@@ -41,6 +41,8 @@ except Exception:
 
 from installer import installer
 from installer import dialogs
+from installer.pkgInfo import (is_native_pkg_hash, is_flatpak_pkg_hash,
+                               normalize_native_pkg_hash)
 import prefs
 import reviews
 import housekeeping
@@ -486,7 +488,7 @@ class PackageTile(Gtk.FlowBoxChild):
         self.package_summary.set_label(summary)
 
         if self.show_package_type:
-            if self.pkginfo.pkg_hash.startswith("f"):
+            if is_flatpak_pkg_hash(self.pkginfo.pkg_hash):
 
                 remote_info = None
 
@@ -1583,7 +1585,7 @@ class Application(Gtk.Application):
         p.wait_async(None, on_process_exited)
 
     def should_show_pkginfo(self, pkginfo):
-        if pkginfo.pkg_hash.startswith("apt") or pkginfo.pkg_hash.startswith("pk"):
+        if is_native_pkg_hash(pkginfo.pkg_hash):
             return True
 
         if not self.settings.get_boolean(prefs.ALLOW_UNVERIFIED_FLATPAKS):
@@ -1651,7 +1653,7 @@ class Application(Gtk.Application):
             # the remote still exists, and will get errors if we try to display the app.  We will
             # just remove it from the cache at this point.
             can_show = False
-            if pkginfo.pkg_hash.startswith("f"):
+            if is_flatpak_pkg_hash(pkginfo.pkg_hash):
                 remotes = self.installer.list_flatpak_remotes()
                 for remote in remotes:
                     if remote.name == pkginfo.remote:
@@ -1689,8 +1691,11 @@ class Application(Gtk.Application):
         return_list = []
 
         for item in packages:
-            if item.startswith(("apt:", "pk:", "fp:")):
-                # pkg_hashes start with apt: or fp:, if items have this, they're up-to-date.
+            if is_native_pkg_hash(item):
+                # Canonicalize legacy apt: hashes to pk:; pk: stays as-is.
+                return_list.append(normalize_native_pkg_hash(item))
+                continue
+            if is_flatpak_pkg_hash(item):
                 return_list.append(item)
                 continue
 
@@ -2284,14 +2289,14 @@ class Application(Gtk.Application):
         # Process matching packages
         for category in self.categories:
             for package_name in category.matchingPackages:
-                if package_name.startswith("fp"):
+                if is_flatpak_pkg_hash(package_name):
                     continue
                 pkginfo = self.installer.find_pkginfo(package_name, installer.PKG_TYPE_APT)
 
                 self.add_pkginfo_to_category(pkginfo, category)
 
         for package_name in self.installed_category.matchingPackages:
-            if not package_name.startswith("fp"):
+            if not is_flatpak_pkg_hash(package_name):
                 continue
             pkginfo = self.installer.find_pkginfo(package_name, installer.PKG_TYPE_FLATPAK)
             self.add_pkginfo_to_category(pkginfo,
@@ -2557,7 +2562,7 @@ class Application(Gtk.Application):
                 self.search_idle_timer = 0
                 return False
 
-            flatpak = pkginfo.pkg_hash.startswith("f")
+            flatpak = is_flatpak_pkg_hash(pkginfo.pkg_hash)
             is_match = False
 
             while True:
@@ -2606,9 +2611,9 @@ class Application(Gtk.Application):
             self.search_idle_timer = 0
 
             if package_type_preference == prefs.PACKAGE_TYPE_PREFERENCE_APT:
-                results = [p for p in searched_packages if not (p.pkg_hash.startswith("f") and p.name in hidden_packages)]
+                results = [p for p in searched_packages if not (is_flatpak_pkg_hash(p.pkg_hash) and p.name in hidden_packages)]
             elif package_type_preference == prefs.PACKAGE_TYPE_PREFERENCE_FLATPAK:
-                results = [p for p in searched_packages if not ((p.pkg_hash.startswith("a") or p.pkg_hash.startswith("pk")) and p.name in hidden_packages)]
+                results = [p for p in searched_packages if not (is_native_pkg_hash(p.pkg_hash) and p.name in hidden_packages)]
             else:
                 results = searched_packages
 
@@ -2672,7 +2677,7 @@ class Application(Gtk.Application):
 
             # A flatpak's 'name' may not even have the app's name in it.
             # It's better to compare by their display names
-            if pkg.pkg_hash.startswith("f"):
+            if is_flatpak_pkg_hash(pkg.pkg_hash):
                 sort_pkg.name = pkg.get_display_name()
 
             if self.review_cache and pkg.name in self.review_cache:
@@ -2804,7 +2809,7 @@ class Application(Gtk.Application):
         self.reset_scroll_view(self.builder.get_object("scrolled_details"))
 
         self.current_pkginfo = pkginfo
-        is_flatpak = pkginfo.pkg_hash.startswith("fp:")
+        is_flatpak = is_flatpak_pkg_hash(pkginfo.pkg_hash)
 
         # Set to busy while the installer figures out what to do
         self.builder.get_object("notebook_progress").set_current_page(self.SPINNER_TAB)
@@ -3103,7 +3108,7 @@ class Application(Gtk.Application):
                 self.progress_label.set_text(_("Removing"))
             else:
                 action_button_label = _("Install")
-                if pkginfo.pkg_hash.startswith("f"):
+                if is_flatpak_pkg_hash(pkginfo.pkg_hash):
                     action_button_icon = "mintinstall-package-flatpak-symbolic"
                 else:
                     action_button_icon = "linuxmint-logo-badge-symbolic"
@@ -3195,7 +3200,7 @@ class Application(Gtk.Application):
         exec_string = None
 
         if self.installer.pkginfo_is_installed(pkginfo):
-            if pkginfo.pkg_hash.startswith("a") or pkginfo.pkg_hash.startswith("pk"):
+            if is_native_pkg_hash(pkginfo.pkg_hash):
                 for desktop_file in [
                     # foo.desktop
                     "/usr/share/applications/%s.desktop" % bin_name,

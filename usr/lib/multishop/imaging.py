@@ -264,7 +264,7 @@ class ScreenshotDownloader():
         self.application.screenshots = []
         # Add main screenshot
 
-        if self.pkginfo.pkg_hash.startswith("f"):
+        if self.pkginfo.pkg_hash.startswith("fp:"):
             try:
                 # Add additional screenshots from appstream info.
                 if len(self.application.installer.get_screenshots(self.pkginfo)) > 0:

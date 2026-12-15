@@ -8,6 +8,7 @@ gi.require_version('Gtk', '3.0')
 from gi.repository import GLib, GObject, Gio, Gtk
 
 from . import cache, _flatpak, _apt, dialogs
+from .pkgInfo import is_native_pkg_hash, is_flatpak_pkg_hash
 from .misc import print_timing, check_ml, debug, warn
 
 PKG_TYPE_ALL = None
@@ -131,7 +132,7 @@ class InstallerTask:
         if pkginfo:
             self.name = pkginfo.name
 
-            if pkginfo.pkg_hash.startswith("a"):
+            if is_native_pkg_hash(pkginfo.pkg_hash):
                 self.arch = ""
                 self.branch = ""
                 self.remote = ""
@@ -436,7 +437,7 @@ class Installer(GObject.Object):
         task.set_version(self)
         task.as_pkg = self.get_appstream_pkg_for_pkginfo(pkginfo)
 
-        if pkginfo.pkg_hash.startswith("a"):
+        if is_native_pkg_hash(pkginfo.pkg_hash):
             _apt.select_packages(task)
         else:
             _flatpak.select_packages(task)
@@ -524,9 +525,9 @@ class Installer(GObject.Object):
         the AptCache or the FlatpakInstallation to check.
         """
         if self.inited:
-            if pkginfo.pkg_hash.startswith("a"):
+            if is_native_pkg_hash(pkginfo.pkg_hash):
                 return _apt.pkginfo_is_installed(pkginfo)
-            elif self.have_flatpak and pkginfo.pkg_hash.startswith("f"):
+            elif self.have_flatpak and is_flatpak_pkg_hash(pkginfo.pkg_hash):
                 return _flatpak.pkginfo_is_installed(pkginfo)
 
         return False
@@ -568,7 +569,7 @@ class Installer(GObject.Object):
 
         backend_component = None
 
-        if pkginfo.pkg_hash.startswith("a"):
+        if is_native_pkg_hash(pkginfo.pkg_hash):
             backend_component = _apt.search_for_pkginfo_apt_pkg(pkginfo)
         else:
             backend_component = _flatpak.search_for_pkginfo_appstream_package(pkginfo)
@@ -583,7 +584,7 @@ class Installer(GObject.Object):
         Return the launchables associated with the AsApp for this pkginfo.
         """
 
-        if pkginfo.pkg_hash.startswith("a"):
+        if is_native_pkg_hash(pkginfo.pkg_hash):
             debug("launch_flatpak: pkginfo is not a flatpak")
 
         as_pkg = self.get_appstream_pkg_for_pkginfo(pkginfo)
@@ -605,7 +606,7 @@ class Installer(GObject.Object):
         """
         Returns an array of app ids of names of available addons
         """
-        if pkginfo.pkg_hash.startswith("a"):
+        if is_native_pkg_hash(pkginfo.pkg_hash):
             return None
 
         addons = _flatpak._get_addons_for_pkginfo(pkginfo)
@@ -620,7 +621,7 @@ class Installer(GObject.Object):
         Returns the description of the package. If for_search is True,
         html conversion is skipped and the raw description used.
         """
-        if for_search and pkginfo.pkg_hash.startswith("a"):
+        if for_search and is_native_pkg_hash(pkginfo.pkg_hash):
             try:
                 return _apt._apt_cache[pkginfo.name].candidate.description
             except Exception:
@@ -657,7 +658,7 @@ class Installer(GObject.Object):
         """
         Returns the currently deployed version of a flatpak.
         """
-        if pkginfo.pkg_hash.startswith("a"):
+        if is_native_pkg_hash(pkginfo.pkg_hash):
             # apt packages we don't really need to make a distinction.
             return self.get_version(pkginfo)
         else:
@@ -769,7 +770,7 @@ class Installer(GObject.Object):
         self._post_task_update(task)
 
     def _post_task_update(self, task):
-        if task.pkginfo and task.pkginfo.pkg_hash.startswith("a"):
+        if task.pkginfo and is_native_pkg_hash(task.pkginfo.pkg_hash):
             thread = threading.Thread(target=self._apt_post_task_update_thread, args=(task,))
             thread.start()
         else:

@@ -9,6 +9,35 @@ from gi.repository import GdkPixbuf, Gtk
 
 from .misc import capitalize, xml_markup_convert_to_text, warn
 
+# Internal pkg_hash prefixes. Native packages are generated with the
+# canonical "pk:" prefix; "apt:" is the legacy Mint-era prefix and is
+# only accepted when reading old caches/settings. Flatpak: "fp:".
+NATIVE_HASH_PREFIX = "pk:"
+LEGACY_NATIVE_HASH_PREFIX = "apt:"
+FLATPAK_HASH_PREFIX = "fp:"
+
+
+def is_native_pkg_hash(pkg_hash):
+    """Return True for native pkg_hashes (canonical pk: or legacy apt:).
+
+    Why: checks scattered as startswith("a")/startswith("apt") missed
+    pk: hashes and vice versa; centralizing keeps callers consistent.
+    """
+    return bool(pkg_hash) and pkg_hash.startswith(
+        (NATIVE_HASH_PREFIX, LEGACY_NATIVE_HASH_PREFIX))
+
+
+def is_flatpak_pkg_hash(pkg_hash):
+    """Return True for Flatpak pkg_hashes (fp:...)."""
+    return bool(pkg_hash) and pkg_hash.startswith(FLATPAK_HASH_PREFIX)
+
+
+def normalize_native_pkg_hash(pkg_hash):
+    """Convert a legacy apt: native hash to canonical pk: form."""
+    if pkg_hash and pkg_hash.startswith(LEGACY_NATIVE_HASH_PREFIX):
+        return NATIVE_HASH_PREFIX + pkg_hash[len(LEGACY_NATIVE_HASH_PREFIX):]
+    return pkg_hash
+
 class PkgInfo:
     __slots__ = (
         "pkg_hash",
