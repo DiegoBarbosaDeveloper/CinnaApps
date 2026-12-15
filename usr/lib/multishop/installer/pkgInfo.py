@@ -26,12 +26,14 @@ class PkgInfo:
         self.name = None
         self.display_name = None
         self.summary = None
-        self.icon = None
+        self.icon = {}
         self.screenshots = []
         self.url = None
         self.refid = ""
-
         self.categories = []
+        self.description = ""
+        self.raw_description = ""
+        self.keywords = "" 
 
 
 class AptPkgInfo(PkgInfo):
@@ -52,10 +54,12 @@ class AptPkgInfo(PkgInfo):
         "installed",
         "keywords",
         "description",
+        "raw_description",
         "homepage_url",
         "help_url",
         "developer_name",
         "remote",
+        "verified",
     )
 
     def __init__(self, pkg_hash=None, apt_pkg=None, name=None):
@@ -155,123 +159,199 @@ NativePkgInfo = AptPkgInfo
 
 
 class FlatpakPkgInfo(PkgInfo):
-    __slots__ = (
-        "pkg_hash",
-        "name",
-        "display_name",
-        "summary",
-        "icon",
-        "screenshots",
-        "url",
-        "refid",
-        "categories",
-        "installer",
-        "remote",
-        "arch",
-        "branch",
-        "commit",
-        "remote_url",
-        "installed"
-    )
-
     def __init__(self, pkg_hash=None, remote=None, ref=None, remote_url=None, installed=False):
         super(FlatpakPkgInfo, self).__init__(pkg_hash)
 
-        self.remote = remote
+        if not pkg_hash:
+            return
+
+        self.name = ref.get_name() # org.foo.Bar
+        self.remote = remote # "flathub"
         self.remote_url = remote_url
+
         self.installed = installed
-        self.arch = ""
-        self.branch = ""
-        self.commit = ""
 
-        if ref:
-            self.name = ref.get_name()
-            self.arch = ref.get_arch()
-            self.branch = ref.get_branch()
-            try:
-                self.remote = ref.get_origin()
-            except Exception:
-                pass
-
-        if not self.name and pkg_hash and ":" in pkg_hash:
-            # try parse fp:remote:name:arch:branch
-            parts = pkg_hash.split(":")
-            if len(parts) >= 5:
-                self.remote = parts[1]
-                self.name = parts[2]
-                self.arch = parts[3]
-                self.branch = parts[4]
-            elif len(parts) >= 3:
-                self.name = parts[2]
+        self.refid = ref.format_ref() # app/org.foo.Bar/x86_64/stable
+        self.kind = ref.get_kind() # Will be app for now
+        self.arch = ref.get_arch()
+        self.branch = ref.get_branch()
+        self.commit = ref.get_commit()
+        self.verified = False
 
     @classmethod
     def from_json(cls, json_data:dict):
-        inst = cls(json_data.get("pkg_hash"))
-        for k in ("name","display_name","summary","icon","url","refid","remote","arch","branch","commit","remote_url","installed"):
-            if k in json_data:
-                setattr(inst, k, json_data.get(k))
-        inst.categories = json_data.get("categories", []) or []
-        inst.screenshots = json_data.get("screenshots", []) or []
+        inst = cls()
+        inst.pkg_hash = json_data["pkg_hash"]
+        inst.name = json_data["name"]
+        inst.refid = json_data["refid"]
+        inst.remote = json_data["remote"]
+        inst.kind = json_data["kind"]
+        inst.arch = json_data["arch"]
+        inst.branch = json_data["branch"]
+        inst.commit = json_data["commit"]
+        inst.remote_url = json_data["remote_url"]
+        inst.verified = json_data["verified"]
+        inst.display_name = json_data["display_name"]
+        inst.summary = json_data["summary"]
+        inst.icon = json_data["icon"]
+        inst.keywords = json_data["keywords"]
         return inst
 
     def to_json(self):
-        d = {}
-        for k in ("pkg_hash","name","display_name","summary","icon","screenshots","url","refid","categories","remote","arch","branch","commit","remote_url"):
-            d[k] = getattr(self, k, None)
-        return d
+        trimmed_dict = {
+            key: getattr(self, key, None)
+                for key in (
+                    "pkg_hash",
+                    "name",
+                    "refid",
+                    "remote",
+                    "kind",
+                    "arch",
+                    "branch",
+                    "commit",
+                    "remote_url",
+                    "verified",
+                    "display_name",
+                    "summary",
+                    "icon",
+                    "keywords"
+                )
+            }
 
-    @property
-    def kind(self):
-        return 1
+        return trimmed_dict
 
-    def get_display_name(self, as_pkg=None):
-        return self.display_name or capitalize(self.name or "")
+    def add_cached_appstream_data(self, as_pkg):
+        if as_pkg:
+            self.display_name = as_pkg.get_display_name()
 
-    def get_summary(self, as_pkg=None):
-        return self.summary or ""
+            summary = as_pkg.get_summary()
+            if summary is None:
+                summary = ""
+
+            self.summary = summary
+            self.icon["48"] = as_pkg.get_icon(48)
+            self.verified = as_pkg.get_verified()
+
+            try:
+                self.keywords = ",".join(as_pkg.get_keywords())
+            except TypeError:
+                self.keywords = ""
+        else:
+            self.display_name = self.name
+            self.summary = ""
+            self.icon = {}
+            self.verified = False
+            self.keywords = ""
+
+    def get_display_name(self):
+        return self.display_name
+
+    def get_summary(self):
+        return self.summary
 
     def get_description(self, as_pkg=None, for_search=False):
-        if as_pkg:
-            try:
-                desc = as_pkg.get_description()
-                if desc:
-                    return xml_markup_convert_to_text(desc)
-            except Exception:
-                pass
-        return ""
+        if for_search and self.raw_description:
+            return self.raw_description
+        elif not for_search:
+            if self.description:
+                return self.description
+            elif self.raw_description:
+                self.description = xml_markup_convert_to_text(self.raw_description)
+                return self.description
 
-    def get_icon(self, as_pkg=None, size=64):
-        return self.icon
+        if as_pkg and ((description := as_pkg.get_description()) is not None):
+            self.raw_description = description
+            if not for_search:
+                self.description = xml_markup_convert_to_text(self.raw_description)
+        else:
+            self.description = ""
+            self.raw_description = ""
+
+        return self.raw_description if for_search else self.description
+
+    def get_keywords(self):
+        return self.keywords
+
+    def get_icon(self, size=64, as_pkg=None):
+        # Checked live rather than cached, as self.icon is persisted and the theme can change.
+        if Gtk.IconTheme.get_default().has_icon(self.name):
+            return self.name
+
+        try:
+            return self.icon[str(size)]
+        except KeyError:
+            pass
+
+        if as_pkg:
+            icon = as_pkg.get_icon(size)
+            if icon:
+                self.icon[str(size)] = icon
+                return icon
+
+        return None
 
     def get_screenshots(self, as_pkg=None):
+        if len(self.screenshots) > 0:
+            return self.screenshots
+
         if as_pkg:
-            try:
-                return as_pkg.get_screenshots() or []
-            except Exception:
-                pass
-        return self.screenshots or []
+            self.screenshots = as_pkg.get_screenshots()
+
+        return self.screenshots
 
     def get_version(self, as_pkg=None):
-        if as_pkg:
-            try:
-                v = as_pkg.get_version()
-                if v:
-                    return v
-            except Exception:
-                pass
-        return self.branch or ""
+        if self.version:
+            return self.version
 
-    def get_installed_version(self, as_pkg=None):
-        return self.get_version(as_pkg)
+        if as_pkg:
+            version = as_pkg.get_version()
+            if version:
+                self.version = version
+
+        if self.version is None:
+            return ""
+
+        return self.version
 
     def get_developer(self, as_pkg=None):
-        return ""
+        if self.developer:
+            return self.developer
+
+        if as_pkg:
+            self.developer = as_pkg.get_developer()
+
+        if self.developer is None:
+            return ""
+
+        return self.developer
 
     def get_homepage_url(self, as_pkg=None):
-        return self.url or ""
+        if self.homepage_url:
+            return self.homepage_url
+
+        if as_pkg:
+            url = as_pkg.get_homepage_url()
+
+            if url is not None:
+                self.homepage_url = url
+
+        if self.homepage_url is None:
+            return ""
+
+        return self.homepage_url
 
     def get_help_url(self, as_pkg=None):
-        return ""
+        if self.help_url:
+            return self.help_url
 
-    def get_keywords(self, as_pkg=None):
-        return []
+        if as_pkg:
+            url = as_pkg.get_help_url()
+
+            if url is not None:
+                self.help_url = url
+
+        if self.help_url is None:
+            return ""
+
+        return self.help_url
+

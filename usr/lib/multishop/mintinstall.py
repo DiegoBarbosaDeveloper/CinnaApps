@@ -87,7 +87,11 @@ try:
 except Exception:
     pass
 
-Gtk.IconTheme.get_default().append_search_path("/usr/share/multishop")
+libdir = os.path.dirname(os.path.abspath(__file__))
+_local_share = os.path.normpath(os.path.join(libdir, "..", "..", "share", "multishop"))
+SHARE_DIR = _local_share if os.path.isdir(_local_share) else "/usr/share/multishop"
+
+Gtk.IconTheme.get_default().append_search_path(SHARE_DIR)
 
 # List of aliases
 ALIASES = {}
@@ -111,7 +115,6 @@ ALIASES['google-earth-pro-stable'] = "Google Earth"
 ALIASES['whatsapp-desktop'] = "WhatsApp"
 ALIASES['wine-installer'] = "Wine"
 
-libdir = os.path.dirname(os.path.abspath(__file__))
 _data_candidates = [
     os.path.join(libdir, "apt_flatpak_match_data.info"),
     "/usr/lib/multishop/apt_flatpak_match_data.info",
@@ -127,7 +130,7 @@ FLATPAK_EQUIVS = match_data.get("apt_flatpak_matches", {})
 DEB_EQUIVS = dict((v, k) for k, v in FLATPAK_EQUIVS.items())
 
 pkg_tile_ui_candidates = [
-    os.path.normpath(os.path.join(libdir, "..", "..", "share", "multishop", "mintinstall.gresource")),
+    os.path.join(SHARE_DIR, "mintinstall.gresource"),
     "/usr/share/multishop/mintinstall.gresource",
 ]
 for _p in pkg_tile_ui_candidates:
@@ -354,7 +357,7 @@ class BannerTile(Gtk.FlowBoxChild):
         self.background = background
         self.color = color
 
-        self.image_uri = (f"/usr/share/multishop/featured/{name}.svg")
+        self.image_uri = os.path.join(SHARE_DIR, "featured", f"{name}.svg")
 
         css = """
 #BannerTile {
@@ -641,6 +644,22 @@ class CategoryButton(Gtk.Button):
         box.show_all()
 
         self.add(box)
+
+
+def _load_builder(filename):
+    """Load a Gtk.Builder from gresource when available, else from local/share files."""
+    builder = Gtk.Builder()
+    try:
+        builder.add_from_resource("/com/multishop/" + filename)
+        return builder
+    except Exception:
+        pass
+    local = os.path.join(SHARE_DIR, filename)
+    if os.path.exists(local):
+        builder.add_from_file(local)
+        return builder
+    builder.add_from_file("/usr/share/multishop/" + filename)
+    return builder
 
 class Application(Gtk.Application):
     (ACTION_TAB, PROGRESS_TAB, SPINNER_TAB) = list(range(3))
@@ -1003,19 +1022,23 @@ class Application(Gtk.Application):
 
         self.app_list_stack = self.builder.get_object("app_list_stack")
 
-        self.flatpak_details_vgroup = XApp.VisibilityGroup.new(True, True,
-            (
-                self.builder.get_object("branch_row"),
-                self.builder.get_object("remote_row")
+        if HAVE_XAPP:
+            self.flatpak_details_vgroup = XApp.VisibilityGroup.new(True, True,
+                (
+                    self.builder.get_object("branch_row"),
+                    self.builder.get_object("remote_row")
+                )
             )
-        )
 
-        self.screenshot_controls_vgroup = XApp.VisibilityGroup.new(False, True,
-            [
-                self.builder.get_object("previous_ss_button"),
-                self.builder.get_object("next_ss_button"),
-            ]
-        )
+            self.screenshot_controls_vgroup = XApp.VisibilityGroup.new(False, True,
+                [
+                    self.builder.get_object("previous_ss_button"),
+                    self.builder.get_object("next_ss_button"),
+                ]
+            )
+        else:
+            self.flatpak_details_vgroup = None
+            self.screenshot_controls_vgroup = None
 
         self.search_tool_item = self.builder.get_object("search_tool_item")
 
@@ -1261,7 +1284,7 @@ class Application(Gtk.Application):
         self.current_dot_index = 0
 
         # Load featured applications
-        json_array = json.load(open("/usr/share/multishop/featured/featured.json", "r"))
+        json_array = json.load(open(os.path.join(SHARE_DIR, "featured", "featured.json"), "r"))
         random.shuffle(json_array)
 
         selected_apps = set()
@@ -1466,7 +1489,7 @@ class Application(Gtk.Application):
             child.destroy()
 
         apps = []
-        featured_list = self.file_to_array("/usr/share/multishop/categories/picks.list")
+        featured_list = self.file_to_array(os.path.join(SHARE_DIR, "categories", "picks.list"))
         for name in featured_list:
             if name.startswith("flatpak:"):
                 name = name.replace("flatpak:", "")
@@ -2095,23 +2118,23 @@ class Application(Gtk.Application):
         subcat = Category(_("Web"), category, self.categories, "mintinstall-web-symbolic")
         self.sections["web"] = subcat
         self.sections["net"] = subcat
-        subcat.matchingPackages = self.file_to_array("/usr/share/multishop/categories/internet-web.list")
+        subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "internet-web.list"))
 
         subcat = Category(_("Email"), category, self.categories, "mintinstall-email-symbolic")
         self.sections["mail"] = subcat
-        subcat.matchingPackages = self.file_to_array("/usr/share/multishop/categories/internet-email.list")
+        subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "internet-email.list"))
 
         subcat = Category(_("Chat"), category, self.categories, "mintinstall-chat-symbolic")
-        subcat.matchingPackages = self.file_to_array("/usr/share/multishop/categories/internet-chat.list")
+        subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "internet-chat.list"))
 
         subcat = Category(_("File sharing"), category, self.categories, "mintinstall-share-symbolic")
-        subcat.matchingPackages = self.file_to_array("/usr/share/multishop/categories/internet-filesharing.list")
+        subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "internet-filesharing.list"))
 
         self.root_categories[category.name] = category
 
         # SOUND AND VIDEO
         category = Category(_("Sound and video"), None, self.categories, "mintinstall-music-symbolic")
-        category.matchingPackages = self.file_to_array("/usr/share/multishop/categories/sound-video.list")
+        category.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "sound-video.list"))
         subcat = Category(_("Sound"), category, self.categories, "mintinstall-music-symbolic")
         self.sections["sound"] = subcat
         subcat = Category(_("Video"), category, self.categories, "mintinstall-video-symbolic")
@@ -2121,20 +2144,20 @@ class Application(Gtk.Application):
         # GRAPHICS
         category = Category(_("Graphics"), None, self.categories, "mintinstall-drawing-symbolic")
         self.sections["graphics"] = category
-        category.matchingPackages = self.file_to_array("/usr/share/multishop/categories/graphics.list")
+        category.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "graphics.list"))
 
         subcat = Category(_("3D"), category, self.categories, "mintinstall-3d-symbolic")
-        subcat.matchingPackages = self.file_to_array("/usr/share/multishop/categories/graphics-3d.list")
+        subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "graphics-3d.list"))
         subcat = Category(_("Drawing"), category, self.categories, "mintinstall-drawing-symbolic")
-        subcat.matchingPackages = self.file_to_array("/usr/share/multishop/categories/graphics-drawing.list")
+        subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "graphics-drawing.list"))
         subcat = Category(_("Photography"), category, self.categories, "mintinstall-photo-symbolic")
-        subcat.matchingPackages = self.file_to_array("/usr/share/multishop/categories/graphics-photography.list")
+        subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "graphics-photography.list"))
         subcat = Category(_("Publishing"), category, self.categories, "mintinstall-publishing-symbolic")
-        subcat.matchingPackages = self.file_to_array("/usr/share/multishop/categories/graphics-publishing.list")
+        subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "graphics-publishing.list"))
         subcat = Category(_("Scanning"), category, self.categories, "mintinstall-scanning-symbolic")
-        subcat.matchingPackages = self.file_to_array("/usr/share/multishop/categories/graphics-scanning.list")
+        subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "graphics-scanning.list"))
         subcat = Category(_("Viewers"), category, self.categories, "mintinstall-viewers-symbolic")
-        subcat.matchingPackages = self.file_to_array("/usr/share/multishop/categories/graphics-viewers.list")
+        subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "graphics-viewers.list"))
         self.root_categories[category.name] = category
 
         # OFFICE
@@ -2146,20 +2169,20 @@ class Application(Gtk.Application):
         # GAMES
         category = Category(_("Games"), None, self.categories, "mintinstall-games-symbolic")
         self.sections["games"] = category
-        category.matchingPackages = self.file_to_array("/usr/share/multishop/categories/games.list")
+        category.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "games.list"))
 
         subcat = Category(_("Board games"), category, self.categories, "mintinstall-board-symbolic")
-        subcat.matchingPackages = self.file_to_array("/usr/share/multishop/categories/games-board.list")
+        subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "games-board.list"))
         subcat = Category(_("First-person"), category, self.categories, "mintinstall-fps-symbolic")
-        subcat.matchingPackages = self.file_to_array("/usr/share/multishop/categories/games-fps.list")
+        subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "games-fps.list"))
         subcat = Category(_("Real-time strategy"), category, self.categories, "mintinstall-rts-symbolic")
-        subcat.matchingPackages = self.file_to_array("/usr/share/multishop/categories/games-rts.list")
+        subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "games-rts.list"))
         subcat = Category(_("Turn-based strategy"), category, self.categories, "mintinstall-tbs-symbolic")
-        subcat.matchingPackages = self.file_to_array("/usr/share/multishop/categories/games-tbs.list")
+        subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "games-tbs.list"))
         subcat = Category(_("Emulators"), category, self.categories, "mintinstall-emulator-symbolic")
-        subcat.matchingPackages = self.file_to_array("/usr/share/multishop/categories/games-emulators.list")
+        subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "games-emulators.list"))
         subcat = Category(_("Simulation and racing"), category, self.categories, "mintinstall-sim-symbolic")
-        subcat.matchingPackages = self.file_to_array("/usr/share/multishop/categories/games-simulations.list")
+        subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "games-simulations.list"))
         self.root_categories[category.name] = category
 
         # ACCESSORIES
@@ -2172,13 +2195,13 @@ class Application(Gtk.Application):
         category = Category(_("System tools"), None, self.categories, "mintinstall-system-symbolic")
         self.sections["system"] = category
         self.sections["admin"] = category
-        category.matchingPackages = self.file_to_array("/usr/share/multishop/categories/system-tools.list")
+        category.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "system-tools.list"))
         self.root_categories[category.name] = category
 
         # FONTS
         category = Category(_("Fonts"), None, self.categories, "mintinstall-fonts-symbolic")
         self.sections["fonts"] = category
-        category.matchingPackages = self.file_to_array("/usr/share/multishop/categories/fonts.list")
+        category.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "fonts.list"))
         self.root_categories[category.name] = category
 
         # EDUCATION
@@ -2191,7 +2214,7 @@ class Application(Gtk.Application):
         self.sections["education"] = subcat
         subcat = Category(_("Electronics"), category, self.categories, "mintinstall-electronic-symbolic")
         self.sections["electronics"] = subcat
-        category.matchingPackages = self.file_to_array("/usr/share/multishop/categories/education.list")
+        category.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "education.list"))
         self.root_categories[category.name] = category
 
         # PROGRAMMING
@@ -2204,7 +2227,7 @@ class Application(Gtk.Application):
         subcat = Category(_("Python"), category, self.categories, "mintinstall-python-symbolic")
         self.sections["python"] = subcat
         subcat = Category(_("Essentials"), category, self.categories, "xsi-favorites-app-symbolic")
-        subcat.matchingPackages = self.file_to_array("/usr/share/multishop/categories/development-essentials.list")
+        subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "development-essentials.list"))
         self.root_categories[category.name] = category
 
         # ALL
