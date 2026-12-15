@@ -21,8 +21,19 @@ class PkgInfo:
         "refid",
         "categories",
         "installer",
+        "verified",
+        "description",
+        "raw_description",
+        "keywords",
+        "search_tier",
     )
     def __init__(self, pkg_hash=None):
+        """Initialize common package metadata with safe defaults.
+
+        Why: UI code (e.g. ``load_top_rated``) reads ``verified`` and
+        similar attributes unconditionally; unset ``__slots__`` raise
+        ``AttributeError`` and abort GUI loading.
+        """
         self.pkg_hash = pkg_hash
         self.name = None
         self.display_name = None
@@ -32,9 +43,11 @@ class PkgInfo:
         self.url = None
         self.refid = ""
         self.categories = []
+        self.verified = False
         self.description = ""
         self.raw_description = ""
-        self.keywords = "" 
+        self.keywords = ""
+        self.search_tier = 0
 
 
 class AptPkgInfo(PkgInfo):
@@ -61,6 +74,7 @@ class AptPkgInfo(PkgInfo):
         "developer_name",
         "remote",
         "verified",
+        "search_tier",
     )
 
     def __init__(self, pkg_hash=None, apt_pkg=None, name=None):
@@ -71,7 +85,7 @@ class AptPkgInfo(PkgInfo):
         self.section = ""
         self.version = ""
         self.installed = False
-        self.keywords = []
+        self.keywords = ""
         self.description = ""
         self.homepage_url = ""
         self.help_url = ""
@@ -96,6 +110,11 @@ class AptPkgInfo(PkgInfo):
 
     @classmethod
     def from_json(cls, json_data:dict):
+        """Rebuild a native package from cached JSON, defaulting missing fields.
+
+        Why: caches written before ``verified`` was serialized must still
+        load; missing keys fall back to safe defaults instead of raising.
+        """
         inst = cls(json_data.get("pkg_hash"))
         inst.name = json_data.get("name")
         inst.display_name = json_data.get("display_name") or (capitalize(inst.name) if inst.name else None)
@@ -103,14 +122,17 @@ class AptPkgInfo(PkgInfo):
         inst.version = json_data.get("version") or ""
         inst.arch = json_data.get("arch") or ""
         inst.section = json_data.get("section") or ""
-        inst.icon = json_data.get("icon")
+        inst.icon = json_data.get("icon") or {}
         inst.installed = json_data.get("installed", False)
         inst.homepage_url = json_data.get("homepage_url") or ""
+        inst.verified = bool(json_data.get("verified", False))
+        inst.refid = json_data.get("refid") or ""
         return inst
 
     def to_json(self):
+        """Serialize native package fields needed to rebuild the cache."""
         trimmed_dict = dict()
-        for k in ("pkg_hash", "name", "display_name", "summary", "version", "arch", "section", "icon", "homepage_url"):
+        for k in ("pkg_hash", "name", "display_name", "summary", "version", "arch", "section", "icon", "homepage_url", "verified"):
             trimmed_dict[k] = getattr(self, k, None)
         return trimmed_dict
 
@@ -149,7 +171,15 @@ class AptPkgInfo(PkgInfo):
         return self.help_url or ""
 
     def get_keywords(self, apt_pkg=None):
-        return self.keywords or []
+        """Return keywords as a string, matching FlatpakPkgInfo/search callers.
+
+        Why: search does ``terms in pkginfo.get_keywords().upper()`` for
+        every package type; a list here raised ``AttributeError`` and
+        aborted the search.
+        """
+        if isinstance(self.keywords, (list, tuple)):
+            return ",".join(self.keywords)
+        return self.keywords or ""
 
     def get_developer(self, apt_pkg=None):
         return self.developer_name or ""
@@ -161,7 +191,26 @@ NativePkgInfo = AptPkgInfo
 
 class FlatpakPkgInfo(PkgInfo):
     def __init__(self, pkg_hash=None, remote=None, ref=None, remote_url=None, installed=False):
+        """Initialize Flatpak metadata, with safe defaults for empty instances.
+
+        Why: ``from_json`` builds instances without a ref, and callers may
+        read ``remote``/``verified``/``version`` etc. before any ref data
+        is attached; unset attributes would raise ``AttributeError``.
+        """
         super(FlatpakPkgInfo, self).__init__(pkg_hash)
+
+        self.remote = remote
+        self.remote_url = remote_url
+        self.verified = False
+        self.kind = None
+        self.arch = ""
+        self.branch = ""
+        self.commit = ""
+        self.version = ""
+        self.developer = ""
+        self.homepage_url = ""
+        self.help_url = ""
+        self.installed = installed
 
         if not pkg_hash:
             return
@@ -181,21 +230,26 @@ class FlatpakPkgInfo(PkgInfo):
 
     @classmethod
     def from_json(cls, json_data:dict):
+        """Rebuild a Flatpak package from cached JSON, defaulting missing fields.
+
+        Why: older caches may lack newer keys; ``.get`` defaults keep
+        loading working instead of failing the whole cache load.
+        """
         inst = cls()
-        inst.pkg_hash = json_data["pkg_hash"]
-        inst.name = json_data["name"]
-        inst.refid = json_data["refid"]
-        inst.remote = json_data["remote"]
-        inst.kind = json_data["kind"]
-        inst.arch = json_data["arch"]
-        inst.branch = json_data["branch"]
-        inst.commit = json_data["commit"]
-        inst.remote_url = json_data["remote_url"]
-        inst.verified = json_data["verified"]
-        inst.display_name = json_data["display_name"]
-        inst.summary = json_data["summary"]
-        inst.icon = json_data["icon"]
-        inst.keywords = json_data["keywords"]
+        inst.pkg_hash = json_data.get("pkg_hash")
+        inst.name = json_data.get("name")
+        inst.refid = json_data.get("refid") or ""
+        inst.remote = json_data.get("remote")
+        inst.kind = json_data.get("kind")
+        inst.arch = json_data.get("arch") or ""
+        inst.branch = json_data.get("branch") or ""
+        inst.commit = json_data.get("commit") or ""
+        inst.remote_url = json_data.get("remote_url")
+        inst.verified = bool(json_data.get("verified", False))
+        inst.display_name = json_data.get("display_name")
+        inst.summary = json_data.get("summary")
+        inst.icon = json_data.get("icon") or {}
+        inst.keywords = json_data.get("keywords") or ""
         return inst
 
     def to_json(self):
@@ -245,10 +299,12 @@ class FlatpakPkgInfo(PkgInfo):
             self.keywords = ""
 
     def get_display_name(self):
-        return self.display_name
+        """Return a display name string (never None), for search/UI callers."""
+        return self.display_name or self.name or ""
 
     def get_summary(self):
-        return self.summary
+        """Return a summary string (never None), for search/UI callers."""
+        return self.summary or ""
 
     def get_description(self, as_pkg=None, for_search=False):
         if for_search and self.raw_description:
@@ -271,7 +327,10 @@ class FlatpakPkgInfo(PkgInfo):
         return self.raw_description if for_search else self.description
 
     def get_keywords(self):
-        return self.keywords
+        """Return keywords as a string (never None), for search callers."""
+        if isinstance(self.keywords, (list, tuple)):
+            return ",".join(self.keywords)
+        return self.keywords or ""
 
     def get_icon(self, size=64, as_pkg=None):
         # Checked live rather than cached, as self.icon is persisted and the theme can change.

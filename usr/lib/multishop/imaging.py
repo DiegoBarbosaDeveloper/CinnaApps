@@ -11,7 +11,27 @@ SCREENSHOT_DIR = os.path.join(GLib.get_user_cache_dir(), "mintinstall", "screens
 FLATHUB_MEDIA_BASE_URL = "https://dl.flathub.org/media/"
 DEBIAN_SCREENSHOTS_API_URL = "https://screenshots.debian.net/json/package/%s"
 MAX_SCREENSHOTS = 4
-FALLBACK_PACKAGE_ICON_PATH = "/usr/share/linuxmint/mintinstall/data/fallback-package-icon.svg"
+
+def _fallback_package_icon_path():
+    """Resolve the fallback package icon shipped with MultiShop.
+
+    Why: the hardcoded Mint path does not exist on Fedora/other distros,
+    so every icon-less package repeatedly failed to load it (log spam
+    and missing icons). Prefer the local share tree (dev mode), then
+    the installed MultiShop path, then the legacy Mint path.
+    """
+    libdir = os.path.dirname(os.path.abspath(__file__))
+    candidates = (
+        os.path.normpath(os.path.join(libdir, "..", "..", "share", "multishop", "data", "fallback-package-icon.svg")),
+        "/usr/share/multishop/data/fallback-package-icon.svg",
+        "/usr/share/linuxmint/mintinstall/data/fallback-package-icon.svg",
+    )
+    for candidate in candidates:
+        if os.path.exists(candidate):
+            return candidate
+    return candidates[0]
+
+FALLBACK_PACKAGE_ICON_PATH = _fallback_package_icon_path()
 
 ADDON_ICON_SIZE = 24
 LIST_ICON_SIZE = 48

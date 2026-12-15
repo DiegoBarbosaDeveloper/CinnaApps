@@ -677,6 +677,7 @@ class Application(Gtk.Application):
                                           flags=Gio.ApplicationFlags.HANDLES_OPEN | Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
 
         self.gui_ready = False
+        self._cache_refresh_retried = False
         self.start_time = time.time()
 
         class _DummySettings:
@@ -1157,8 +1158,13 @@ class Application(Gtk.Application):
             self.print_startup_time()
         except Exception as e:
             print("Loading error: %s" % e)
-            traceback.print_tb(e.__traceback__)
-            GLib.idle_add(self.refresh_cache)
+            traceback.print_exc()
+            # Retry once by regenerating the cache (may fix a corrupt
+            # cache); a persistent error must not loop forever
+            # regenerating it on every startup attempt.
+            if not self._cache_refresh_retried:
+                self._cache_refresh_retried = True
+                GLib.idle_add(self.refresh_cache)
 
     def print_startup_time(self):
         end_time = time.time()

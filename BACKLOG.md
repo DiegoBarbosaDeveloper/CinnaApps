@@ -3,13 +3,13 @@
 Registro vivo de lo pendiente. Regla: marcar `[x]` al completar y agregar nota corta/fecha si aplica.
 
 ## Ahora (MVP: nativos + Flatpak)
-- [ ] Validar arranque real con GUI en Fedora y corregir fallos de runtime. (nota 2026-12-15: corregidos crash de schema GSettings, carga de recursos en modo dev, compatibilidad FlatpakPkgInfo/AptPkgInfo y NameError de Gtk en icon lookup; falta prueba GUI real)
+- [x] Validar arranque real con GUI en Fedora y corregir fallos de runtime. (nota 2026-12-15: GUI real llega a landing + detalle nativo/Flatpak; corregidos `AptPkgInfo.verified` sin inicializar que causaba loop de regeneración de caché, reintento infinito en `on_installer_ready`, `get_keywords`/`search_tier` incompatibles con la búsqueda, y ruta Mint del icono fallback)
 - [ ] Validar arranque real en Mint/Ubuntu y corregir diferencias.
 - [ ] Catálogo nativo cross-distro: construir/ajustar listado desde AppStream + estado PackageKit (revisar `installer/_apt.py` `process_full_apt_cache` y `installer/cache.py`).
 - [ ] Normalizar prefijo interno nativo (`apt:` legado vs `pk:`) y actualizar checks en UI/backend de forma consistente.
 - [ ] Transacciones PackageKit: mejorar progreso, errores, cancelación y confirmación (UX/PolicyKit).
 - [ ] Manejar casos faltantes: sin `packagekitd`, sin AppStream, sin permisos, paquete no encontrado.
-- [ ] Verificar búsqueda/detalle: nombre, resumen, versión, estado instalado/disponible (Fedora y Mint/Ubuntu).
+- [ ] Verificar búsqueda/detalle: nombre, resumen, versión, estado instalado/disponible (Fedora y Mint/Ubuntu). (nota 2026-12-15: detalle nativo `bash` y Flatpak `org.mozilla.firefox` OK en Fedora; búsqueda rompía por `keywords`/`search_tier`, corregido y pendiente revalidar end-to-end)
 - [ ] Verificar flujo Flatpak (instalar/quitar) no se rompió con el refactor.
 
 ## Limpieza / deuda técnica
