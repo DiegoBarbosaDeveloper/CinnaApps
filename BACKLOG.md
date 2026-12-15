@@ -1,0 +1,34 @@
+# Backlog - MultiShop
+
+Registro vivo de lo pendiente. Regla: marcar `[x]` al completar y agregar nota corta/fecha si aplica.
+
+## Ahora (MVP: nativos + Flatpak)
+- [ ] Validar arranque real con GUI en Fedora y corregir fallos de runtime.
+- [ ] Validar arranque real en Mint/Ubuntu y corregir diferencias.
+- [ ] Catálogo nativo cross-distro: construir/ajustar listado desde AppStream + estado PackageKit (revisar `installer/_apt.py` `process_full_apt_cache` y `installer/cache.py`).
+- [ ] Normalizar prefijo interno nativo (`apt:` legado vs `pk:`) y actualizar checks en UI/backend de forma consistente.
+- [ ] Transacciones PackageKit: mejorar progreso, errores, cancelación y confirmación (UX/PolicyKit).
+- [ ] Manejar casos faltantes: sin `packagekitd`, sin AppStream, sin permisos, paquete no encontrado.
+- [ ] Verificar búsqueda/detalle: nombre, resumen, versión, estado instalado/disponible (Fedora y Mint/Ubuntu).
+- [ ] Verificar flujo Flatpak (instalar/quitar) no se rompió con el refactor.
+
+## Limpieza / deuda técnica
+- [ ] Quitar/abstraer remanentes Mint en UI: textos "apt-get", limpieza `/var/lib/apt/lists/`, supuestos Debian.
+- [ ] Reemplazar/aislar schema GSettings `com.linuxmint.install` (schema propio o fallback estable).
+- [ ] Revisar `reviews.py`, `housekeeping.py`, `screenshot_window.py`, `misc.py` y `mintinstall-update-pkgcache.py` para modo no-Mint.
+- [ ] Reducir acoplamiento a nombres "apt" en código (mantener compat donde haga falta).
+- [ ] Branding configurable (nombre/app-id/icono), manteniendo "MultiShop" por ahora.
+- [ ] Unificar logs/depuración y manejo de errores.
+
+## Calidad / empaquetado
+- [ ] Definir chequeo mínimo: `python3 -m py_compile` para módulos tocados.
+- [ ] Probar matriz mínima: Mint/Ubuntu + Fedora.
+- [ ] Documentar dependencias reales por distro (Fedora, Mint/Ubuntu).
+- [ ] Aclarar licencia/atribución: fork de `linuxmint/mintinstall` + código embebido de `linuxmint/mintcommon` (GPL).
+- [ ] Empaquetado (rpm/deb) cuando el MVP sea estable.
+
+## Después del MVP (no ahora)
+- [ ] Screenshots.
+- [ ] Reviews/ratings (servicio Mint u alternativa).
+- [ ] Portar/modernizar UI (GTK4/libadwaita) si se decide.
+- [ ] Soporte ampliado (openSUSE, Arch, etc.) con matriz de pruebas.

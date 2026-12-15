@@ -1,0 +1,405 @@
+import time
+import threading
+
+import gi
+gi.require_version('Gtk', '3.0')
+try:
+    gi.require_version('PackageKitGlib', '1.0')
+    from gi.repository import PackageKitGlib as packagekit
+    HAVE_PK = True
+except Exception:
+    packagekit = None
+    HAVE_PK = False
+
+from gi.repository import GLib, Gtk
+
+from .pkgInfo import AptPkgInfo
+from .dialogs import ChangesConfirmDialog
+from .misc import warn, debug
+
+CRITICAL_PACKAGES = ["mint-common", "mint-translations", "mint-meta-core", "mintdesktop", "python3", "perl"]
+
+_pk_client = None
+_installed_names = set()
+_installed_lock = threading.Lock()
+_cache_ready = False
+
+
+def capitalize(string):
+    if not string:
+        return ""
+    if len(string) > 1:
+        return (string[0].upper() + string[1:])
+    return string
+
+
+def _get_pk_client():
+    global _pk_client
+    if not HAVE_PK:
+        return None
+    if _pk_client is None:
+        _pk_client = packagekit.Client()
+    return _pk_client
+
+
+class _PkgObj:
+    """Minimal package-like object to satisfy installer.py expectations."""
+    def __init__(self, name, installed=False, version="", architecture="", summary=""):
+        self.name = name
+        self.shortname = name
+        self.installed = installed
+        self.is_installed = installed
+        self.is_auto_installed = False
+        self.candidate = self
+        self.version = version
+        self._arch = architecture
+        self.summary = summary
+
+    def architecture(self):
+        return self._arch
+
+    def get_name(self):
+        return self.name
+
+
+class _AptCacheCompat:
+    def __init__(self):
+        self._pkgs = {}
+
+    def add(self, name, installed=False, version="", arch="", summary=""):
+        self._pkgs[name] = _PkgObj(name, installed=installed, version=version, architecture=arch, summary=summary)
+
+    def get(self, name, default=None):
+        return self._pkgs.get(name, default)
+
+    def __getitem__(self, name):
+        return self._pkgs[name]
+
+    def __contains__(self, name):
+        return name in self._pkgs
+
+    def __iter__(self):
+        return iter(self._pkgs.values())
+
+    def keys(self):
+        return self._pkgs.keys()
+
+    def clear(self):
+        pass
+
+
+_apt_cache = _AptCacheCompat()
+_apt_cache_lock = threading.Lock()
+
+
+def get_apt_cache(full=False):
+    global _cache_ready
+    if full or not _cache_ready:
+        _refresh_installed_cache()
+    return _apt_cache
+
+
+def _refresh_installed_cache():
+    global _installed_names, _cache_ready, _apt_cache
+    client = _get_pk_client()
+    if client is None:
+        with _installed_lock:
+            _installed_names = set()
+        _cache_ready = True
+        return
+
+    installed = set()
+    try:
+        result = client.get_packages(packagekit.FilterEnum.INSTALLED, None, lambda p, t, d: None, None)
+        sack = result.get_package_sack()
+        for pkg in sack.get_array():
+            name = pkg.get_name()
+            installed.add(name)
+            arch = pkg.get_arch() or ""
+            ver = pkg.get_version() or ""
+            summary = pkg.get_summary() or ""
+            _apt_cache.add(name, installed=True, version=ver, arch=arch, summary=summary)
+    except Exception as e:
+        warn("PackageKit: failed to list installed packages:", e)
+
+    with _installed_lock:
+        _installed_names = installed
+    _cache_ready = True
+
+
+def add_prefix(name):
+    return "apt:%s" % name
+
+
+def make_pkg_hash(apt_pkg):
+    if isinstance(apt_pkg, _PkgObj):
+        return add_prefix(apt_pkg.name)
+    name = getattr(apt_pkg, "name", None) or getattr(apt_pkg, "shortname", None)
+    if name:
+        return add_prefix(name)
+    raise TypeError("make_pkg_hash: unsupported type %s" % type(apt_pkg))
+
+
+def process_full_apt_cache(cache):
+    """
+    Build the app catalog from PackageKit and mark installed state.
+    Returns (cache, sections).
+    """
+    sections = {}
+    client = _get_pk_client()
+
+    _refresh_installed_cache()
+    with _installed_lock:
+        installed = set(_installed_names)
+
+    try:
+        if client is not None:
+            result = client.get_packages(packagekit.FilterEnum.NONE, None, lambda p, t, d: None, None)
+            sack = result.get_package_sack()
+            for pkg in sack.get_array():
+                name = pkg.get_name()
+                if name.startswith("lib") and not name.startswith(("libreoffice", "librecad")):
+                    continue
+                if name.endswith(("-devel", "-debugsource", "-debuginfo", "-doc", "-docs", "-common", "-data", "-libs")):
+                    continue
+                pkginfo = AptPkgInfo(pkg_hash=add_prefix(name), name=name)
+                pkginfo.display_name = capitalize(name)
+                pkginfo.summary = pkg.get_summary() or ""
+                pkginfo.version = pkg.get_version() or ""
+                pkginfo.arch = pkg.get_arch() or ""
+                pkginfo.installed = name in installed
+                cache[pkginfo.pkg_hash] = pkginfo
+                sections[pkginfo.pkg_hash] = {"packages": 1.0}
+    except Exception as e:
+        warn("PackageKit: failed to enumerate packages:", e)
+        for name in installed:
+            pkginfo = AptPkgInfo(pkg_hash=add_prefix(name), name=name)
+            pkginfo.display_name = capitalize(name)
+            pkginfo.installed = True
+            cache[pkginfo.pkg_hash] = pkginfo
+            sections[pkginfo.pkg_hash] = {"packages": 1.0}
+
+    return cache, sections
+
+
+def search_for_pkginfo_apt_pkg(pkginfo):
+    return _PkgObj(pkginfo.name, installed=pkginfo_is_installed(pkginfo))
+
+
+def pkginfo_is_installed(pkginfo):
+    name = pkginfo.name
+    with _installed_lock:
+        if _cache_ready:
+            return name in _installed_names
+    client = _get_pk_client()
+    if client is None:
+        return False
+    try:
+        res = client.resolve(packagekit.FilterEnum.INSTALLED, [name], None, lambda p, t, d: None, None)
+        sack = res.get_package_sack()
+        arr = sack.get_array()
+        return len(arr) > 0
+    except Exception:
+        return False
+
+
+def sync_cache_installed_states():
+    _refresh_installed_cache()
+
+
+def select_packages(task):
+    task.transaction = MetaTransaction(task)
+    debug("Installer: Calculating changes required for package: %s" % task.pkginfo.name)
+
+
+class MetaTransaction:
+    def __init__(self, task):
+        self.task = task
+        self.error = None
+        self.error_message = None
+        self.download_size = 0
+        self.to_install = []
+        self.to_remove = []
+        self.to_update = []
+        self.to_reinstall = []
+        self.to_downgrade = []
+        self.to_purge = []
+        self.to_skip_upgrade = []
+        self._package_id = None
+        self._prepared = False
+
+        # wire task hooks expected by installer
+        task.confirm = self._confirm
+        task.cancel = self._cancel
+        task.execute = self._execute
+
+        thread = threading.Thread(target=self._prepare)
+        thread.start()
+
+    def _progress_cb(self, progress, progress_type, data=None):
+        try:
+            perc = progress.get_percentage()
+        except Exception:
+            perc = 0
+        if perc is None or perc < 0:
+            perc = 0
+        if perc > 100:
+            perc = 100
+        self.task.progress = perc
+        def emit():
+            try:
+                if self.task.client_progress_cb:
+                    self.task.client_progress_cb(self.task.pkginfo, perc, False)
+            except Exception:
+                pass
+            return False
+        try:
+            GLib.idle_add(emit)
+        except Exception:
+            pass
+
+    def _resolve_package_id(self, client, name, for_install=True):
+        filt = packagekit.FilterEnum.NONE
+        if not for_install:
+            filt = packagekit.FilterEnum.INSTALLED
+        try:
+            res = client.resolve(filt, [name], None, self._progress_cb, None)
+            sack = res.get_package_sack()
+            arr = sack.get_array()
+            if arr:
+                for pkg in arr:
+                    if pkg.get_name() == name:
+                        return pkg.get_id(), pkg
+                return arr[0].get_id(), arr[0]
+        except Exception as e:
+            warn("PackageKit resolve failed for %s: %s" % (name, e))
+        return None, None
+
+    def _prepare(self):
+        """Resolve package and mark task as ready for execution."""
+        client = _get_pk_client()
+        name = self.task.pkginfo.name
+        if client is None:
+            self.task.error_message = "PackageKit is not available on this system."
+            self.task.info_ready_status = self.task.STATUS_BROKEN
+            self.task.call_info_ready_callback()
+            return
+
+        try:
+            if self.task.type in ("remove", "uninstall"):
+                pkg_id, pkg = self._resolve_package_id(client, name, for_install=False)
+                if not pkg_id:
+                    self.task.error_message = "Package '%s' is not installed" % name
+                    self.task.info_ready_status = self.task.STATUS_BROKEN
+                    self.task.call_info_ready_callback()
+                    return
+                self._package_id = pkg_id
+                self.to_remove = [name]
+                self.task.to_remove = [name]
+            else:
+                pkg_id, pkg = self._resolve_package_id(client, name, for_install=True)
+                if not pkg_id:
+                    # fallback search
+                    try:
+                        res = client.search_names(packagekit.FilterEnum.NONE, [name], None, self._progress_cb, None)
+                        arr = res.get_package_sack().get_array()
+                        for p in arr:
+                            if p.get_name() == name:
+                                pkg_id, pkg = p.get_id(), p
+                                break
+                        if not pkg_id and arr:
+                            pkg_id, pkg = arr[0].get_id(), arr[0]
+                    except Exception:
+                        pass
+                if not pkg_id:
+                    self.task.error_message = "Package '%s' not found" % name
+                    self.task.info_ready_status = self.task.STATUS_BROKEN
+                    self.task.call_info_ready_callback()
+                    return
+                self._package_id = pkg_id
+                self.to_install = [name]
+                self.task.to_install = [name]
+
+            # rough download size
+            if pkg is not None:
+                try:
+                    self.download_size = pkg.get_size() or 0
+                    self.task.download_size = self.download_size
+                except Exception:
+                    pass
+
+            self._prepared = True
+            self.task.info_ready_status = self.task.STATUS_OK
+            self.task.call_info_ready_callback()
+        except Exception as e:
+            warn("PackageKit prepare error:", e)
+            self.task.error_message = str(e)
+            self.task.info_ready_status = self.task.STATUS_BROKEN
+            self.task.call_info_ready_callback()
+
+    def _confirm(self):
+        # no extra confirm step; execute() will run. Return True to proceed.
+        return True
+
+    def _cancel(self):
+        try:
+            self.task.cancellable.cancel()
+        except Exception:
+            pass
+        return True
+
+    def _execute(self):
+        thread = threading.Thread(target=self._run_transaction)
+        thread.start()
+
+    def _run_transaction(self):
+        client = _get_pk_client()
+        if client is None:
+            self.task.error_message = "PackageKit is not available on this system."
+            GLib.idle_add(self.task.error_cleanup_cb, self.task)
+            return
+        if not self._package_id:
+            self.task.error_message = "No package resolved for transaction."
+            GLib.idle_add(self.task.error_cleanup_cb, self.task)
+            return
+
+        name = self.task.pkginfo.name
+        try:
+            if self.task.type in ("remove", "uninstall"):
+                results = client.remove_packages([self._package_id], False, True, None, self._progress_cb, None)
+            else:
+                results = client.install_packages([self._package_id], None, self._progress_cb, None)
+            self._handle_results(results)
+        except GLib.Error as e:
+            self.task.error_message = str(e)
+            warn("PackageKit transaction error:", e)
+            GLib.idle_add(self.task.error_cleanup_cb, self.task)
+        except Exception as e:
+            self.task.error_message = str(e)
+            warn("PackageKit transaction error:", e)
+            GLib.idle_add(self.task.error_cleanup_cb, self.task)
+
+    def _handle_results(self, results):
+        try:
+            err = results.get_error_code()
+        except Exception:
+            err = None
+        if err is not None:
+            try:
+                msg = err.get_details()
+            except Exception:
+                msg = "PackageKit error"
+            self.task.error_message = msg
+            GLib.idle_add(self.task.error_cleanup_cb, self.task)
+            return
+        self.task.progress = 100
+        def emit_done():
+            try:
+                if self.task.client_progress_cb:
+                    self.task.client_progress_cb(self.task.pkginfo, 100, False)
+            except Exception:
+                pass
+            return False
+        GLib.idle_add(emit_done)
+        _refresh_installed_cache()
+        GLib.idle_add(self.task.finished_cleanup_cb, self.task)
