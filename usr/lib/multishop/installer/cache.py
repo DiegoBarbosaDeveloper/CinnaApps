@@ -18,7 +18,10 @@ USER_CACHE_PATH = os.path.join(GLib.get_user_cache_dir(), "multishop", "pkginfo.
 
 MAX_AGE = 7 * (60 * 60 * 24) # days
 
-CACHE_SCHEMA_VERSION = 3
+# v4: persist pkginfo.installed (was dropped on save); regenerate once.
+# v5: regenerate after the PackageKit installed-info fix in _apt.py
+# (v4 caches marked every native package as installed on Fedora).
+CACHE_SCHEMA_VERSION = 5
 
 class CacheLoadingError(Exception):
     """Thrown when there was an issue loading the pickled package set"""
@@ -343,11 +346,24 @@ class PkgCache(object):
         return current_status
 
     def get_manually_installed_packages(self):
-        """ Get list of all manually installed packages (apt and flatpak) """
+        """Get candidate installed packages (native and Flatpak).
+
+        Why: the Debian path needs Ubiquity's initial-status log, which
+        does not exist on non-Debian distros; there it returned None and
+        the UI's installed-apps list stayed empty. Fall back to the
+        installed flags captured from PackageKit/Flatpak when the cache
+        was generated (schema v4+). Callers re-check live installed
+        state, so stale flags are filtered out.
+        """
         installed_packages = None
         installed_packages_apt = self._get_manually_installed_debs()
         if installed_packages_apt:
             installed_packages = installed_packages_apt
             installed_packages += [x for x in self.get_subset_of_type("f")]
-        return installed_packages
+            return installed_packages
+
+        with self._item_lock:
+            items = list(self._items.values())
+        return [pkginfo.pkg_hash for pkginfo in items
+                if getattr(pkginfo, "installed", False)]
 

@@ -130,9 +130,14 @@ class AptPkgInfo(PkgInfo):
         return inst
 
     def to_json(self):
-        """Serialize native package fields needed to rebuild the cache."""
+        """Serialize native package fields needed to rebuild the cache.
+
+        Why: ``installed`` must round-trip too; it was read by
+        ``from_json`` but never written, so every cached native package
+        reloaded as not installed.
+        """
         trimmed_dict = dict()
-        for k in ("pkg_hash", "name", "display_name", "summary", "version", "arch", "section", "icon", "homepage_url", "verified"):
+        for k in ("pkg_hash", "name", "display_name", "summary", "version", "arch", "section", "icon", "homepage_url", "verified", "installed"):
             trimmed_dict[k] = getattr(self, k, None)
         return trimmed_dict
 
@@ -250,6 +255,7 @@ class FlatpakPkgInfo(PkgInfo):
         inst.summary = json_data.get("summary")
         inst.icon = json_data.get("icon") or {}
         inst.keywords = json_data.get("keywords") or ""
+        inst.installed = bool(json_data.get("installed", False))
         return inst
 
     def to_json(self):
@@ -269,7 +275,8 @@ class FlatpakPkgInfo(PkgInfo):
                     "display_name",
                     "summary",
                     "icon",
-                    "keywords"
+                    "keywords",
+                    "installed"
                 )
             }
 

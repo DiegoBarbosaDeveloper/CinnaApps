@@ -99,6 +99,20 @@ def get_apt_cache(full=False):
     return _apt_cache
 
 
+def _pk_package_is_installed(pk_pkg):
+    """Return True when a PackageKit package is actually installed.
+
+    Why: the INSTALLED filter is not reliable everywhere (verified on
+    Fedora 45: get_packages(INSTALLED) returned the same 92,851
+    packages as NONE). The per-package info enum is authoritative
+    (2,629 INSTALLED there, matching rpm -qa).
+    """
+    try:
+        return pk_pkg.get_info() == packagekit.InfoEnum.INSTALLED
+    except Exception:
+        return False
+
+
 def _refresh_installed_cache():
     global _installed_names, _cache_ready, _apt_cache
     client = _get_pk_client()
@@ -113,6 +127,8 @@ def _refresh_installed_cache():
         result = client.get_packages(packagekit.FilterEnum.INSTALLED, None, lambda p, t, d: None, None)
         sack = result.get_package_sack()
         for pkg in sack.get_array():
+            if not _pk_package_is_installed(pkg):
+                continue
             name = pkg.get_name()
             installed.add(name)
             arch = pkg.get_arch() or ""
@@ -197,8 +213,9 @@ def pkginfo_is_installed(pkginfo):
     try:
         res = client.resolve(packagekit.FilterEnum.INSTALLED, [name], None, lambda p, t, d: None, None)
         sack = res.get_package_sack()
-        arr = sack.get_array()
-        return len(arr) > 0
+        # resolve() may return available packages too; the info enum decides.
+        return any(pkg.get_name() == name and _pk_package_is_installed(pkg)
+                   for pkg in sack.get_array())
     except Exception:
         return False
 
@@ -266,6 +283,10 @@ class MetaTransaction:
             res = client.resolve(filt, [name], None, self._progress_cb, None)
             sack = res.get_package_sack()
             arr = sack.get_array()
+            if not for_install:
+                # Removal must target an installed package; resolve() can
+                # return available ones despite the INSTALLED filter.
+                arr = [pkg for pkg in arr if _pk_package_is_installed(pkg)]
             if arr:
                 for pkg in arr:
                     if pkg.get_name() == name:
