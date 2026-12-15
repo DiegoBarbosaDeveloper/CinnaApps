@@ -249,6 +249,7 @@ class MetaTransaction:
         self.to_skip_upgrade = []
         self._package_id = None
         self._prepared = False
+        self._last_progress = None
 
         # wire task hooks expected by installer
         task.confirm = self._confirm
@@ -259,44 +260,67 @@ class MetaTransaction:
         thread.start()
 
     def _progress_cb(self, progress, progress_type, data=None):
+        """Forward a PackageKit progress event to the UI callback.
+
+        Why: PackageKit reports percentage = -1 while the percentage is
+        unknown (most event types); forwarding that as 0% with
+        estimating=False froze the bar at 0. Unknown percentage is now
+        forwarded as estimating=True so the UI pulses instead, and
+        consecutive duplicates are dropped to avoid flooding idle_add.
+        """
         try:
             perc = progress.get_percentage()
         except Exception:
-            perc = 0
-        if perc is None or perc < 0:
-            perc = 0
+            perc = -1
+        if perc is None:
+            perc = -1
+        estimating = perc < 0
         if perc > 100:
             perc = 100
-        self.task.progress = perc
+        if not estimating:
+            self.task.progress = perc
+        state = (perc, estimating)
+        if state == self._last_progress:
+            return
+        self._last_progress = state
+
         def emit():
             try:
                 if self.task.client_progress_cb:
-                    self.task.client_progress_cb(self.task.pkginfo, perc, False)
+                    self.task.client_progress_cb(
+                        self.task.pkginfo, 0 if estimating else perc, estimating)
             except Exception:
                 pass
             return False
+
         try:
             GLib.idle_add(emit)
         except Exception:
             pass
 
     def _resolve_package_id(self, client, name, for_install=True):
+        """Resolve *name* to a PackageKit package id via resolve().
+
+        Why: only an exact name match is acceptable. Returning the first
+        result on mismatch could install/remove an unrelated package
+        (e.g. search results for "sl" start with unrelated packages).
+        The task cancellable is passed through so cancelling the task
+        also aborts an in-flight resolve.
+        """
         filt = packagekit.FilterEnum.NONE
         if not for_install:
             filt = packagekit.FilterEnum.INSTALLED
         try:
-            res = client.resolve(filt, [name], None, self._progress_cb, None)
+            res = client.resolve(filt, [name], self.task.cancellable, self._progress_cb, None)
             sack = res.get_package_sack()
             arr = sack.get_array()
             if not for_install:
                 # Removal must target an installed package; resolve() can
                 # return available ones despite the INSTALLED filter.
                 arr = [pkg for pkg in arr if _pk_package_is_installed(pkg)]
-            if arr:
-                for pkg in arr:
-                    if pkg.get_name() == name:
-                        return pkg.get_id(), pkg
-                return arr[0].get_id(), arr[0]
+            for pkg in arr:
+                if pkg.get_name() == name:
+                    return pkg.get_id(), pkg
         except Exception as e:
             warn("PackageKit resolve failed for %s: %s" % (name, e))
         return None, None
@@ -325,16 +349,16 @@ class MetaTransaction:
             else:
                 pkg_id, pkg = self._resolve_package_id(client, name, for_install=True)
                 if not pkg_id:
-                    # fallback search
+                    # Fallback search: exact name match only. search_names()
+                    # returns substring matches, so arr[0] is usually an
+                    # unrelated package and must never be used.
                     try:
-                        res = client.search_names(packagekit.FilterEnum.NONE, [name], None, self._progress_cb, None)
+                        res = client.search_names(packagekit.FilterEnum.NONE, [name], self.task.cancellable, self._progress_cb, None)
                         arr = res.get_package_sack().get_array()
                         for p in arr:
                             if p.get_name() == name:
                                 pkg_id, pkg = p.get_id(), p
                                 break
-                        if not pkg_id and arr:
-                            pkg_id, pkg = arr[0].get_id(), arr[0]
                     except Exception:
                         pass
                 if not pkg_id:
@@ -368,6 +392,13 @@ class MetaTransaction:
         return True
 
     def _cancel(self):
+        """Request cancellation of the in-flight PackageKit operation.
+
+        Why: the task cancellable is now passed to every sync PackageKit
+        call (resolve/search/install/remove), so cancelling it aborts
+        the daemon transaction. Previously None was passed and cancel
+        was a no-op.
+        """
         try:
             self.task.cancellable.cancel()
         except Exception:
@@ -378,34 +409,75 @@ class MetaTransaction:
         thread = threading.Thread(target=self._run_transaction)
         thread.start()
 
+    def _fail(self, message):
+        """Report a failed transaction: record message and run cleanup.
+
+        Why: single exit path for errors so every failure (daemon error,
+        exception, cancelled auth) ends the task exactly once and the
+        UI can display task.error_message instead of hanging a spinner.
+        """
+        self.task.error_message = message
+        warn("PackageKit transaction failed:", message)
+        GLib.idle_add(self.task.error_cleanup_cb, self.task)
+
+    def _friendly_error(self, exc):
+        """Turn a transaction exception into a user-readable message.
+
+        Used so a cancelled PolicyKit authentication or a cancelled
+        transaction reads as such instead of a raw GDBus string.
+        """
+        try:
+            if self.task.cancellable.is_cancelled():
+                return "The operation was cancelled."
+        except Exception:
+            pass
+        msg = getattr(exc, "message", None) or str(exc)
+        msg = (msg or "").strip()
+        return msg or "PackageKit transaction failed."
+
     def _run_transaction(self):
+        """Run the install/remove transaction synchronously in a thread.
+
+        Why: signatures must match PackageKitGlib exactly —
+        install_packages(flags, ids, cancellable, progress_cb, user_data)
+        and remove_packages(flags, ids, allow_deps, autoremove,
+        cancellable, progress_cb, user_data). The previous argument
+        order raised TypeError before any transaction started.
+        allow_deps/autoremove are False so removal never cascades to
+        dependents or orphaned packages implicitly.
+        """
         client = _get_pk_client()
         if client is None:
-            self.task.error_message = "PackageKit is not available on this system."
-            GLib.idle_add(self.task.error_cleanup_cb, self.task)
+            self._fail("PackageKit is not available on this system.")
             return
         if not self._package_id:
-            self.task.error_message = "No package resolved for transaction."
-            GLib.idle_add(self.task.error_cleanup_cb, self.task)
+            self._fail("No package resolved for transaction.")
             return
 
-        name = self.task.pkginfo.name
         try:
             if self.task.type in ("remove", "uninstall"):
-                results = client.remove_packages([self._package_id], False, True, None, self._progress_cb, None)
+                results = client.remove_packages(
+                    packagekit.TransactionFlagEnum.NONE,
+                    [self._package_id], False, False,
+                    self.task.cancellable, self._progress_cb, None)
             else:
-                results = client.install_packages([self._package_id], None, self._progress_cb, None)
+                results = client.install_packages(
+                    packagekit.TransactionFlagEnum.NONE,
+                    [self._package_id],
+                    self.task.cancellable, self._progress_cb, None)
             self._handle_results(results)
         except GLib.Error as e:
-            self.task.error_message = str(e)
-            warn("PackageKit transaction error:", e)
-            GLib.idle_add(self.task.error_cleanup_cb, self.task)
+            self._fail(self._friendly_error(e))
         except Exception as e:
-            self.task.error_message = str(e)
-            warn("PackageKit transaction error:", e)
-            GLib.idle_add(self.task.error_cleanup_cb, self.task)
+            self._fail(self._friendly_error(e))
 
     def _handle_results(self, results):
+        """Classify transaction results as success or failure.
+
+        Why: failures can arrive either as a PkError on the Results
+        object or as a non-SUCCESS exit code (e.g. CANCELLED) with no
+        error attached; both must end the task via the error path.
+        """
         try:
             err = results.get_error_code()
         except Exception:
@@ -414,9 +486,21 @@ class MetaTransaction:
             try:
                 msg = err.get_details()
             except Exception:
-                msg = "PackageKit error"
-            self.task.error_message = msg
-            GLib.idle_add(self.task.error_cleanup_cb, self.task)
+                msg = None
+            self._fail((msg or "").strip() or "PackageKit transaction failed.")
+            return
+        try:
+            exit_code = results.get_exit_code()
+        except Exception:
+            exit_code = packagekit.ExitEnum.SUCCESS
+        if exit_code != packagekit.ExitEnum.SUCCESS:
+            try:
+                if self.task.cancellable.is_cancelled():
+                    self._fail("The operation was cancelled.")
+                    return
+            except Exception:
+                pass
+            self._fail("PackageKit transaction failed (exit code: %s)" % exit_code)
             return
         self.task.progress = 100
         def emit_done():

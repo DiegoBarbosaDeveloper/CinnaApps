@@ -3137,9 +3137,9 @@ class Application(Gtk.Application):
                 style_context.remove_class("destructive-action")
                 style_context.remove_class("suggested-action")
                 if task.type == "install":
-                    action_button_description = _("Please use apt-get to install this package.")
+                    action_button_description = _("Please use your system package manager to install this package.")
                 else:
-                    action_button_description = _("Use apt-get to remove this package.")
+                    action_button_description = _("Use your system package manager to remove this package.")
 
                 self.action_button.set_sensitive(False)
             elif task.info_ready_status == task.STATUS_UNKNOWN:
@@ -3329,6 +3329,14 @@ class Application(Gtk.Application):
             self.builder.get_object("notebook_progress").set_current_page(self.ACTION_TAB)
             self.builder.get_object("application_progress").set_fraction(0 / 100.0)
             HAVE_XAPP and XApp.set_window_progress(self.main_window, 0)
+
+        # Error path (native + flatpak): the backend records the failure
+        # in task.error_message and routes here via the error cleanup
+        # callback. Show it instead of silently returning to the action
+        # tab, which previously made failed/cancelled transactions
+        # indistinguishable from success.
+        if getattr(task, "error_message", None):
+            dialogs.show_error(task.error_message, self.main_window)
 
         self.update_state(task.pkginfo)
 
