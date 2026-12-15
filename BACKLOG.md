@@ -3,7 +3,7 @@
 Registro vivo de lo pendiente. Regla: marcar `[x]` al completar y agregar nota corta/fecha si aplica.
 
 ## Ahora (MVP: nativos + Flatpak)
-- [ ] Validar arranque real con GUI en Fedora y corregir fallos de runtime. (nota 2026-12-15: corregidos crash de schema GSettings, carga de recursos en modo dev y compatibilidad FlatpakPkgInfo/AptPkgInfo; falta prueba GUI real)
+- [ ] Validar arranque real con GUI en Fedora y corregir fallos de runtime. (nota 2026-12-15: corregidos crash de schema GSettings, carga de recursos en modo dev, compatibilidad FlatpakPkgInfo/AptPkgInfo y NameError de Gtk en icon lookup; falta prueba GUI real)
 - [ ] Validar arranque real en Mint/Ubuntu y corregir diferencias.
 - [ ] Catálogo nativo cross-distro: construir/ajustar listado desde AppStream + estado PackageKit (revisar `installer/_apt.py` `process_full_apt_cache` y `installer/cache.py`).
 - [ ] Normalizar prefijo interno nativo (`apt:` legado vs `pk:`) y actualizar checks en UI/backend de forma consistente.
