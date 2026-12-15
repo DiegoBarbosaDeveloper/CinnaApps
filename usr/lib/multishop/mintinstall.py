@@ -660,19 +660,22 @@ class Application(Gtk.Application):
         self.gui_ready = False
         self.start_time = time.time()
 
+        class _DummySettings:
+            def get_boolean(self, k, default=False): return False
+            def get_string(self, k): return ""
+            def get_strv(self, k): return []
+            def get_int(self, k): return 0
+            def set_boolean(self, k, v): pass
+            def set_string(self, k, v): pass
+            def set_strv(self, k, v): pass
+            def set_int(self, k, v): pass
+            def connect(self, *a, **k): return 0
+        schema_id = "com.linuxmint.install"
         try:
-            self.settings = Gio.Settings(schema_id="com.linuxmint.install")
+            source = Gio.SettingsSchemaSource.get_default()
+            schema = source.lookup(schema_id, True) if source else None
+            self.settings = Gio.Settings(schema_id=schema_id) if schema is not None else _DummySettings()
         except Exception:
-            class _DummySettings:
-                def get_boolean(self, k, default=False): return False
-                def get_string(self, k): return ""
-                def get_strv(self, k): return []
-                def get_int(self, k): return 0
-                def set_boolean(self, k, v): pass
-                def set_string(self, k, v): pass
-                def set_strv(self, k, v): pass
-                def set_int(self, k, v): pass
-                def connect(self, *a, **k): return 0
             self.settings = _DummySettings()
         self.arch = platform.machine()
 

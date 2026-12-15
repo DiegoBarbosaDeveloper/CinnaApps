@@ -220,8 +220,46 @@ class Installer(GObject.Object):
 
         self.cache = {}
         self._init_cb = None
+        self.backend_table = {}
 
+        self._ensure_settings()
         self.startup_timer = time.time()
+
+    def _ensure_settings(self):
+        """Load GSettings with a safe fallback when schema is unavailable."""
+        if getattr(self, "settings", None) is not None:
+            return
+
+        class _DummySettings:
+            def get_boolean(self, k, default=False):
+                return False
+            def get_string(self, k):
+                return ""
+            def get_strv(self, k):
+                return []
+            def get_int(self, k):
+                return 0
+            def set_boolean(self, k, v):
+                pass
+            def set_string(self, k, v):
+                pass
+            def set_strv(self, k, v):
+                pass
+            def set_int(self, k, v):
+                pass
+            def connect(self, *a, **k):
+                return 0
+
+        schema_id = "com.linuxmint.install"
+        try:
+            source = Gio.SettingsSchemaSource.get_default()
+            schema = source.lookup(schema_id, True) if source else None
+            if schema is not None:
+                self.settings = Gio.Settings(schema_id=schema_id)
+            else:
+                self.settings = _DummySettings()
+        except Exception:
+            self.settings = _DummySettings()
 
     def _get_flatpak_status(self):
         try:
@@ -245,22 +283,7 @@ class Installer(GObject.Object):
             debug("Not syncing for flatpaks only, as there is currently no support")
             return True
 
-        try:
-            self.settings = Gio.Settings(schema_id="com.linuxmint.install")
-        except Exception:
-            class _DummySettings:
-                def get_boolean(self, k, default=False):
-                    try: return False
-                    except: return False
-                def get_string(self, k): return ""
-                def get_strv(self, k): return []
-                def get_int(self, k): return 0
-                def set_boolean(self, k, v): pass
-                def set_string(self, k, v): pass
-                def set_strv(self, k, v): pass
-                def set_int(self, k, v): pass
-                def connect(self, *a, **k): return 0
-            self.settings = _DummySettings()
+        self._ensure_settings()
 
         if self._fp_remotes_have_changed():
             self.remotes_changed = True
@@ -335,10 +358,16 @@ class Installer(GObject.Object):
         installs.  We don't want to generate a new cache for those - their app can be accessed via
         installed apps, plus if you uninstall the app, the remote gets auto-removed.
         """
+        if not self.have_flatpak:
+            return False
+
         changed = False
         real_remote_count = 0
 
-        saved_remotes = self.settings.get_strv("flatpak-remotes")
+        try:
+            saved_remotes = self.settings.get_strv("flatpak-remotes")
+        except Exception:
+            saved_remotes = []
         fp_remotes = self.list_flatpak_remotes()
 
         for remote_info in fp_remotes:
@@ -518,11 +547,14 @@ class Installer(GObject.Object):
         Loads and caches the xmlb pools so they can be used to provide
         display info for packages.
         """
+        # Open the native cache while we're in a thread.
+        _apt.get_apt_cache()
+
         if self.have_flatpak:
             _flatpak.initialize_appstream(cb=self.on_appstream_loaded)
-
-        # Open the apt cache while we're in a thread.
-        _apt.get_apt_cache()
+        else:
+            # No flatpak backend; still notify listeners that appstream init is done.
+            self.on_appstream_loaded()
 
     def on_appstream_loaded(self):
         self.generate_uncached_pkginfos()
