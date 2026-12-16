@@ -22,7 +22,10 @@ ALLOW_UNVERIFIED_FLATPAKS = "allow-unverified-flatpaks"
 
 # Flatpak search option items
 PACKAGE_TYPE_PREFERENCE_ALL = "all"
-PACKAGE_TYPE_PREFERENCE_APT = "apt"
+# Value stays "apt" for compatibility with preferences saved by
+# older versions; only the constant name is distro-neutral now.
+PACKAGE_TYPE_PREFERENCE_NATIVE = "apt"
+PACKAGE_TYPE_PREFERENCE_APT = PACKAGE_TYPE_PREFERENCE_NATIVE
 PACKAGE_TYPE_PREFERENCE_FLATPAK = "flatpak"
 
 _ = gettext.gettext

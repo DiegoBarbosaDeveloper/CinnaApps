@@ -9,7 +9,7 @@ from gi.repository import GLib, GObject
 from . import _apt
 from . import _flatpak
 from ._flatpak import FlatpakRemoteInfo
-from .pkgInfo import (FlatpakPkgInfo, AptPkgInfo, is_native_pkg_hash,
+from .pkgInfo import (FlatpakPkgInfo, NativePkgInfo, is_native_pkg_hash,
                       is_flatpak_pkg_hash)
 from .misc import print_timing, debug, warn
 from typing import Optional
@@ -50,7 +50,7 @@ class JsonObject(object):
             pkginfo_data = json_data["pkginfo_cache"][key]
 
             if is_native_pkg_hash(pkginfo_data.get("pkg_hash") or ""):
-                pkgcache_dict[key] = AptPkgInfo.from_json(pkginfo_data)
+                pkgcache_dict[key] = NativePkgInfo.from_json(pkginfo_data)
             else:
                 pkgcache_dict[key] = FlatpakPkgInfo.from_json(pkginfo_data)
 
@@ -147,7 +147,7 @@ class PkgCache(object):
             cache, flatpak_remote_infos = _flatpak.process_full_flatpak_installation(cache)
 
         if self.cache_content in ("a", None) or self.status == self.STATUS_EMPTY:
-            cache, sections = _apt.process_full_apt_cache(cache)
+            cache, sections = _apt.process_full_native_cache(cache)
 
         return cache, sections, flatpak_remote_infos
 
@@ -243,7 +243,7 @@ class PkgCache(object):
         path = self._get_best_save_path()
 
         FlatpakPkgInfo.__module__ = "installer.pkgInfo"
-        AptPkgInfo.__module__ = "installer.pkgInfo"
+        NativePkgInfo.__module__ = "installer.pkgInfo"
         FlatpakRemoteInfo.__module__ = "installer._flatpak"
 
         try:
@@ -351,7 +351,7 @@ class PkgCache(object):
 
         return None
 
-    def _get_manually_installed_debs(self):
+    def _get_manually_installed_debian_packages(self):
         """
         Generate list of manually installed Debian package.
         Requires a package list provided by the installer.
@@ -372,7 +372,7 @@ class PkgCache(object):
             return None
         from . import _apt
         pkgcache = [x.split(":", 1)[-1] for x in self.get_subset_of_type("a")]
-        current_status = [_apt.make_pkg_hash(pkg) for pkg in _apt.get_apt_cache() if
+        current_status = [_apt.make_pkg_hash(pkg) for pkg in _apt.get_native_cache() if
             (pkg.installed and
             not pkg.is_auto_installed and
             pkg.shortname not in initial_status and
@@ -390,9 +390,9 @@ class PkgCache(object):
         state, so stale flags are filtered out.
         """
         installed_packages = None
-        installed_packages_apt = self._get_manually_installed_debs()
-        if installed_packages_apt:
-            installed_packages = installed_packages_apt
+        installed_packages_native = self._get_manually_installed_debian_packages()
+        if installed_packages_native:
+            installed_packages = installed_packages_native
             installed_packages += [x for x in self.get_subset_of_type("f")]
             return installed_packages
 

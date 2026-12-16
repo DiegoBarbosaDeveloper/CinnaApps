@@ -14,7 +14,8 @@ from .settings import get_settings
 from .misc import print_timing, check_ml, debug, warn
 
 PKG_TYPE_ALL = None
-PKG_TYPE_APT = "a"
+PKG_TYPE_NATIVE = "a"
+PKG_TYPE_APT = PKG_TYPE_NATIVE  # compatibility alias (historical name)
 PKG_TYPE_FLATPAK = "f"
 
 # Mint-only icon theme extras: only when present (and never crash
@@ -524,7 +525,7 @@ class Installer(GObject.Object):
         display info for packages.
         """
         # Open the native cache while we're in a thread.
-        _apt.get_apt_cache()
+        _apt.get_native_cache()
 
         if self.have_flatpak:
             _flatpak.initialize_appstream(cb=self.on_appstream_loaded)
@@ -545,7 +546,7 @@ class Installer(GObject.Object):
         backend_component = None
 
         if is_native_pkg_hash(pkginfo.pkg_hash):
-            backend_component = _apt.search_for_pkginfo_apt_pkg(pkginfo)
+            backend_component = _apt.search_for_pkginfo_native_pkg(pkginfo)
         else:
             backend_component = _flatpak.search_for_pkginfo_appstream_package(pkginfo)
 
@@ -596,12 +597,9 @@ class Installer(GObject.Object):
         Returns the description of the package. If for_search is True,
         html conversion is skipped and the raw description used.
         """
-        if for_search and is_native_pkg_hash(pkginfo.pkg_hash):
-            try:
-                return _apt._apt_cache[pkginfo.name].candidate.description
-            except Exception:
-                pass
-
+        # Native descriptions live on the pkginfo itself (AppStream
+        # enrichment at catalog generation); no backend-object lookup
+        # into module-private caches is needed here.
         as_pkg = self.get_appstream_pkg_for_pkginfo(pkginfo)
         return pkginfo.get_description(as_pkg, for_search)
 
@@ -746,17 +744,21 @@ class Installer(GObject.Object):
 
     def _post_task_update(self, task):
         if task.pkginfo and is_native_pkg_hash(task.pkginfo.pkg_hash):
-            thread = threading.Thread(target=self._apt_post_task_update_thread, args=(task,))
+            thread = threading.Thread(target=self._native_post_task_update_thread, args=(task,))
             thread.start()
         else:
             self._run_client_callback(task)
 
-    def _apt_post_task_update_thread(self, task):
+    def _native_post_task_update_thread(self, task):
+        """Refresh native installed state after a task, then notify the client."""
         _apt.sync_cache_installed_states()
 
-        # This needs to be called after reloading the apt cache, otherwise our installed
+        # This needs to be called after reloading the native cache, otherwise our installed
         # apps don't update correctly
         self._run_client_callback(task)
+
+    # Compatibility alias (historical name).
+    _apt_post_task_update_thread = _native_post_task_update_thread
 
     def _run_client_callback(self, task):
         if task.client_finished_cb:

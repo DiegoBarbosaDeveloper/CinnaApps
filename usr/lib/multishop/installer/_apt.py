@@ -1,3 +1,12 @@
+"""Native package backend (PackageKit).
+
+Why the module is still called _apt: the name is historical (it
+replaced mintcommon's apt backend) and is kept for internal import
+compatibility. Everything here is PackageKit-based and
+distro-neutral; new code should use the native_* names, with the
+apt_* spellings kept as aliases.
+"""
+
 import glob
 import gzip
 import os
@@ -24,7 +33,7 @@ except Exception:
 
 from gi.repository import GLib, Gtk, Gio
 
-from .pkgInfo import AptPkgInfo, NATIVE_HASH_PREFIX
+from .pkgInfo import NativePkgInfo, NATIVE_HASH_PREFIX
 from .dialogs import ChangesConfirmDialog
 from .misc import warn, debug, xml_markup_convert_to_text
 
@@ -99,15 +108,24 @@ class _AptCacheCompat:
         pass
 
 
-_apt_cache = _AptCacheCompat()
-_apt_cache_lock = threading.Lock()
+_native_cache = _AptCacheCompat()
+_native_cache_lock = threading.Lock()
 
 
-def get_apt_cache(full=False):
+def get_native_cache(full=False):
+    """Return the compat cache of installed native packages.
+
+    Why: callers should not reach into the module-global cache object
+    directly; the old get_apt_cache name remains as an alias.
+    """
     global _cache_ready
     if full or not _cache_ready:
         _refresh_installed_cache()
-    return _apt_cache
+    return _native_cache
+
+
+# Compatibility alias (historical name).
+get_apt_cache = get_native_cache
 
 
 def _pk_package_is_installed(pk_pkg):
@@ -125,7 +143,7 @@ def _pk_package_is_installed(pk_pkg):
 
 
 def _refresh_installed_cache():
-    global _installed_names, _cache_ready, _apt_cache
+    global _installed_names, _cache_ready, _native_cache
     client = _get_pk_client()
     if client is None:
         with _installed_lock:
@@ -145,7 +163,7 @@ def _refresh_installed_cache():
             arch = pkg.get_arch() or ""
             ver = pkg.get_version() or ""
             summary = pkg.get_summary() or ""
-            _apt_cache.add(name, installed=True, version=ver, arch=arch, summary=summary)
+            _native_cache.add(name, installed=True, version=ver, arch=arch, summary=summary)
     except Exception as e:
         warn("PackageKit: failed to list installed packages:", e)
 
@@ -163,13 +181,14 @@ def add_prefix(name):
     return "%s%s" % (NATIVE_HASH_PREFIX, name)
 
 
-def make_pkg_hash(apt_pkg):
-    if isinstance(apt_pkg, _PkgObj):
-        return add_prefix(apt_pkg.name)
-    name = getattr(apt_pkg, "name", None) or getattr(apt_pkg, "shortname", None)
+def make_pkg_hash(native_pkg):
+    """Build the canonical pk: hash for a native package object/name."""
+    if isinstance(native_pkg, _PkgObj):
+        return add_prefix(native_pkg.name)
+    name = getattr(native_pkg, "name", None) or getattr(native_pkg, "shortname", None)
     if name:
         return add_prefix(name)
-    raise TypeError("make_pkg_hash: unsupported type %s" % type(apt_pkg))
+    raise TypeError("make_pkg_hash: unsupported type %s" % type(native_pkg))
 
 
 def _locale_candidates():
@@ -473,7 +492,7 @@ def _apply_appstream_enrichment(pkginfo, enrichment):
         pkginfo.icon = icons
 
 
-def process_full_apt_cache(cache):
+def process_full_native_cache(cache):
     """
     Build the app catalog from PackageKit and mark installed state.
     Returns (cache, sections).
@@ -496,7 +515,7 @@ def process_full_apt_cache(cache):
                     continue
                 if name.endswith(("-devel", "-debugsource", "-debuginfo", "-doc", "-docs", "-common", "-data", "-libs")):
                     continue
-                pkginfo = AptPkgInfo(pkg_hash=add_prefix(name), name=name)
+                pkginfo = NativePkgInfo(pkg_hash=add_prefix(name), name=name)
                 pkginfo.display_name = capitalize(name)
                 pkginfo.summary = pkg.get_summary() or ""
                 pkginfo.version = pkg.get_version() or ""
@@ -508,7 +527,7 @@ def process_full_apt_cache(cache):
     except Exception as e:
         warn("PackageKit: failed to enumerate packages:", e)
         for name in installed:
-            pkginfo = AptPkgInfo(pkg_hash=add_prefix(name), name=name)
+            pkginfo = NativePkgInfo(pkg_hash=add_prefix(name), name=name)
             pkginfo.display_name = capitalize(name)
             pkginfo.installed = True
             _apply_appstream_enrichment(pkginfo, enrichment)
@@ -518,8 +537,17 @@ def process_full_apt_cache(cache):
     return cache, sections
 
 
-def search_for_pkginfo_apt_pkg(pkginfo):
+# Compatibility alias (historical name).
+process_full_apt_cache = process_full_native_cache
+
+
+def search_for_pkginfo_native_pkg(pkginfo):
+    """Return a minimal native package object for a pkginfo."""
     return _PkgObj(pkginfo.name, installed=pkginfo_is_installed(pkginfo))
+
+
+# Compatibility alias (historical name).
+search_for_pkginfo_apt_pkg = search_for_pkginfo_native_pkg
 
 
 def pkginfo_is_installed(pkginfo):

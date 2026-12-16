@@ -109,7 +109,7 @@ class AptPkgInfo(PkgInfo):
         "appstream_categories",
     )
 
-    def __init__(self, pkg_hash=None, apt_pkg=None, name=None):
+    def __init__(self, pkg_hash=None, native_pkg=None, name=None):
         super(AptPkgInfo, self).__init__(pkg_hash)
 
         self.remote = None
@@ -125,18 +125,18 @@ class AptPkgInfo(PkgInfo):
 
         if name:
             self.name = name
-        if apt_pkg is not None:
+        if native_pkg is not None:
             try:
-                self.name = apt_pkg.name
-                self.version = getattr(apt_pkg.candidate, "version", "") or ""
-                self.arch = apt_pkg.candidate.architecture() if callable(getattr(apt_pkg.candidate, "architecture", None)) else getattr(apt_pkg.candidate, "architecture", "")
-                self.section = getattr(apt_pkg, "section", "") or ""
-                self.summary = capitalize(getattr(apt_pkg.candidate, "summary", "") or "")
+                self.name = native_pkg.name
+                self.version = getattr(native_pkg.candidate, "version", "") or ""
+                self.arch = native_pkg.candidate.architecture() if callable(getattr(native_pkg.candidate, "architecture", None)) else getattr(native_pkg.candidate, "architecture", "")
+                self.section = getattr(native_pkg, "section", "") or ""
+                self.summary = capitalize(getattr(native_pkg.candidate, "summary", "") or "")
                 self.display_name = capitalize(self.name)
-                self.installed = apt_pkg.is_installed
+                self.installed = native_pkg.is_installed
             except Exception:
                 if not self.name:
-                    self.name = str(apt_pkg)
+                    self.name = str(native_pkg)
         if self.name and not self.display_name:
             self.display_name = capitalize(self.name)
 
@@ -182,16 +182,16 @@ class AptPkgInfo(PkgInfo):
     def kind(self):
         return 0
 
-    def get_display_name(self, apt_pkg=None):
+    def get_display_name(self, native_pkg=None):
         return self.display_name or capitalize(self.name or "")
 
-    def get_summary(self, apt_pkg=None):
+    def get_summary(self, native_pkg=None):
         return self.summary or ""
 
-    def get_description(self, apt_pkg=None, for_search=False):
+    def get_description(self, native_pkg=None, for_search=False):
         return self.description or self.summary or ""
 
-    def get_icon(self, size=64, apt_pkg=None):
+    def get_icon(self, size=64, native_pkg=None):
         """Return an icon string for this package, or None.
 
         Why: signature now matches FlatpakPkgInfo (size first) because
@@ -217,25 +217,25 @@ class AptPkgInfo(PkgInfo):
             return None
         return self.icon or None
 
-    def get_screenshots(self, apt_pkg=None):
+    def get_screenshots(self, native_pkg=None):
         return self.screenshots or []
 
-    def get_version(self, apt_pkg=None):
+    def get_version(self, native_pkg=None):
         return self.version or ""
 
-    def get_installed_version(self, apt_pkg=None):
+    def get_installed_version(self, native_pkg=None):
         return self.version or ""
 
     def get_repo(self):
         return ""
 
-    def get_homepage_url(self, apt_pkg=None):
+    def get_homepage_url(self, native_pkg=None):
         return self.homepage_url or ""
 
-    def get_help_url(self, apt_pkg=None):
+    def get_help_url(self, native_pkg=None):
         return self.help_url or ""
 
-    def get_keywords(self, apt_pkg=None):
+    def get_keywords(self, native_pkg=None):
         """Return keywords as a string, matching FlatpakPkgInfo/search callers.
 
         Why: search does ``terms in pkginfo.get_keywords().upper()`` for
@@ -246,7 +246,7 @@ class AptPkgInfo(PkgInfo):
             return ",".join(self.keywords)
         return self.keywords or ""
 
-    def get_developer(self, apt_pkg=None):
+    def get_developer(self, native_pkg=None):
         return self.developer_name or ""
 
 

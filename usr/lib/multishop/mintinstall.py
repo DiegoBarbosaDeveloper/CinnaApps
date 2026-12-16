@@ -145,8 +145,11 @@ for _p in _data_candidates:
             match_data = json.load(f)
         break
 
-FLATPAK_EQUIVS = match_data.get("apt_flatpak_matches", {})
-DEB_EQUIVS = dict((v, k) for k, v in FLATPAK_EQUIVS.items())
+NATIVE_TO_FLATPAK = match_data.get("apt_flatpak_matches", {})
+FLATPAK_TO_NATIVE = dict((v, k) for k, v in NATIVE_TO_FLATPAK.items())
+# Compatibility aliases (historical names).
+FLATPAK_EQUIVS = NATIVE_TO_FLATPAK
+DEB_EQUIVS = FLATPAK_TO_NATIVE
 
 pkg_tile_ui_candidates = [
     os.path.join(SHARE_DIR, "mintinstall.gresource"),
@@ -1324,7 +1327,7 @@ class Application(Gtk.Application):
                     continue
                 is_flatpak = True
             else:
-                pkginfo = self.installer.find_pkginfo(name, installer.PKG_TYPE_APT)
+                pkginfo = self.installer.find_pkginfo(name, installer.PKG_TYPE_NATIVE)
                 is_flatpak = False
 
             if pkginfo is None:
@@ -1511,7 +1514,7 @@ class Application(Gtk.Application):
                 if pkginfo is None or not pkginfo.verified:
                     continue
             else:
-                pkginfo = self.installer.find_pkginfo(name, installer.PKG_TYPE_APT)
+                pkginfo = self.installer.find_pkginfo(name, installer.PKG_TYPE_NATIVE)
             if pkginfo is None:
                 continue
             if pkginfo.name == self.banner_app_name:
@@ -2290,11 +2293,11 @@ class Application(Gtk.Application):
             fp_hashes = []
 
         try:
-            apt_cache = installer._apt.get_apt_cache()
-            apt_hashes = [installer._apt.make_pkg_hash(pkg) for pkg in apt_cache if pkg.installed]
+            native_cache = installer._apt.get_native_cache()
+            native_hashes = [installer._apt.make_pkg_hash(pkg) for pkg in native_cache if pkg.installed]
         except Exception:
-            apt_hashes = []
-        return apt_hashes + fp_hashes
+            native_hashes = []
+        return native_hashes + fp_hashes
 
     @print_timing
     def process_matching_packages(self):
@@ -2303,7 +2306,7 @@ class Application(Gtk.Application):
             for package_name in category.matchingPackages:
                 if is_flatpak_pkg_hash(package_name):
                     continue
-                pkginfo = self.installer.find_pkginfo(package_name, installer.PKG_TYPE_APT)
+                pkginfo = self.installer.find_pkginfo(package_name, installer.PKG_TYPE_NATIVE)
 
                 self.add_pkginfo_to_category(pkginfo, category)
 
@@ -2351,7 +2354,7 @@ class Application(Gtk.Application):
 
     def apply_aliases(self):
         for pkg_name in ALIASES.keys():
-            pkginfo = self.installer.cache.find_pkginfo(pkg_name, installer.PKG_TYPE_APT) # aliases currently only apply to apt
+            pkginfo = self.installer.cache.find_pkginfo(pkg_name, installer.PKG_TYPE_NATIVE) # aliases currently only apply to native packages
 
             if pkginfo:
                 # print("Applying aliases: ", ALIASES[pkg_name], self.installer.get_display_name(pkginfo))
@@ -2611,10 +2614,10 @@ class Application(Gtk.Application):
 
             if is_match:
                 searched_packages.append(pkginfo)
-                if package_type_preference == prefs.PACKAGE_TYPE_PREFERENCE_APT and not flatpak:
-                    hidden_packages.add(FLATPAK_EQUIVS.get(pkginfo.name))
+                if package_type_preference == prefs.PACKAGE_TYPE_PREFERENCE_NATIVE and not flatpak:
+                    hidden_packages.add(NATIVE_TO_FLATPAK.get(pkginfo.name))
                 elif package_type_preference == prefs.PACKAGE_TYPE_PREFERENCE_FLATPAK and flatpak:
-                    hidden_packages.add(DEB_EQUIVS.get(pkginfo.name))
+                    hidden_packages.add(FLATPAK_TO_NATIVE.get(pkginfo.name))
 
             # Repeat until empty
             if len(pkginfos) > 0:
@@ -2622,7 +2625,7 @@ class Application(Gtk.Application):
 
             self.search_idle_timer = 0
 
-            if package_type_preference == prefs.PACKAGE_TYPE_PREFERENCE_APT:
+            if package_type_preference == prefs.PACKAGE_TYPE_PREFERENCE_NATIVE:
                 results = [p for p in searched_packages if not (is_flatpak_pkg_hash(p.pkg_hash) and p.name in hidden_packages)]
             elif package_type_preference == prefs.PACKAGE_TYPE_PREFERENCE_FLATPAK:
                 results = [p for p in searched_packages if not (is_native_pkg_hash(p.pkg_hash) and p.name in hidden_packages)]
@@ -2851,7 +2854,7 @@ class Application(Gtk.Application):
         if not is_flatpak:
             row_pkginfo = pkginfo
         else:
-            match = self.get_deb_for_flatpak(pkginfo)
+            match = self.get_native_for_flatpak(pkginfo)
             if match is not None:
                 row_pkginfo = match
 
@@ -2863,8 +2866,8 @@ class Application(Gtk.Application):
                 tooltip = row[PACKAGE_TYPE_COMBO_SUMMARY]
             i += 1
 
-        if is_flatpak or self.get_flatpak_for_deb(pkginfo) is not None:
-            a_flatpak = self.get_flatpak_for_deb(pkginfo) or pkginfo
+        if is_flatpak or self.get_flatpak_for_native(pkginfo) is not None:
+            a_flatpak = self.get_flatpak_for_native(pkginfo) or pkginfo
             for remote in self.installer.list_flatpak_remotes():
                 row_pkginfo = self.installer.find_pkginfo(a_flatpak.name, installer.PKG_TYPE_FLATPAK, remote=remote.name)
                 if row_pkginfo:
@@ -3061,21 +3064,29 @@ class Application(Gtk.Application):
     def on_package_type_button_clicked(self, button, pkginfo):
         self.show_package(pkginfo, self.previous_page)
 
-    def get_flatpak_for_deb(self, pkginfo):
+    def get_flatpak_for_native(self, pkginfo):
+        """Return the equivalent Flatpak pkginfo for a native package."""
         try:
-            fp_name = FLATPAK_EQUIVS[pkginfo.name]
+            fp_name = NATIVE_TO_FLATPAK[pkginfo.name]
             flatpak_pkginfo = self.installer.find_pkginfo(fp_name, installer.PKG_TYPE_FLATPAK)
             if self.should_show_pkginfo(flatpak_pkginfo):
                 return flatpak_pkginfo
-        except:
+        except Exception:
             return None
 
-    def get_deb_for_flatpak(self, pkginfo):
+    # Compatibility alias (historical name).
+    get_flatpak_for_deb = get_flatpak_for_native
+
+    def get_native_for_flatpak(self, pkginfo):
+        """Return the equivalent native pkginfo for a Flatpak package."""
         try:
-            deb_name = DEB_EQUIVS[pkginfo.name]
-            return self.installer.find_pkginfo(deb_name, installer.PKG_TYPE_APT)
-        except:
+            native_name = FLATPAK_TO_NATIVE[pkginfo.name]
+            return self.installer.find_pkginfo(native_name, installer.PKG_TYPE_NATIVE)
+        except Exception:
             return None
+
+    # Compatibility alias (historical name).
+    get_deb_for_flatpak = get_native_for_flatpak
 
     def on_installer_info_error(self, task):
         if networking_available():
