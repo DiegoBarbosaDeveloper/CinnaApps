@@ -43,6 +43,10 @@ _pk_client = None
 _installed_names = set()
 _installed_lock = threading.Lock()
 _cache_ready = False
+# PackageKit backs one transaction at a time; serialize our installs and
+# removals so a second operation waits in a queue instead of racing (or
+# being rejected) while the first one is still running.
+_transaction_lock = threading.Lock()
 
 
 def capitalize(string):
@@ -465,6 +469,72 @@ def _load_appstream_enrichment():
     return enrichment
 
 
+# PackageKit group -> mintinstall section names (Debian-style keys used
+# by Application.sections). Several sections can share one category.
+PK_GROUP_SECTIONS = {
+    "ACCESSORIES": ("accessories", "utils"),
+    "ADMIN_TOOLS": ("system", "admin"),
+    "CODE": ("devel",),
+    "PROGRAMMING": ("devel",),
+    "EDUCATION": ("education",),
+    "ELECTRONICS": ("electronics",),
+    "FONTS": ("fonts",),
+    "GAMES": ("games",),
+    "GRAPHICS": ("graphics",),
+    "INTERNET": ("net", "web"),
+    "NETWORK": ("net",),
+    "MULTIMEDIA": ("sound", "video"),
+    "OFFICE": ("office", "editors"),
+    "SCIENCE": ("science", "math"),
+    "SYSTEM": ("system", "admin"),
+}
+
+# AppStream category (already loaded by the enrichment) -> sections.
+APPSTREAM_SECTIONS = {
+    "Office": ("office",),
+    "TextEditor": ("editors",),
+    "Network": ("net",),
+    "WebBrowser": ("web",),
+    "Email": ("mail",),
+    "Audio": ("sound",),
+    "Video": ("video",),
+    "Player": ("video",),
+    "Graphics": ("graphics",),
+    "Game": ("games",),
+    "Development": ("devel",),
+    "Python": ("python",),
+    "Java": ("java",),
+    "PHP": ("php",),
+    "Science": ("science",),
+    "Math": ("math",),
+    "Education": ("education",),
+    "System": ("system",),
+    "Settings": ("admin",),
+    "Utility": ("accessories", "utils"),
+    "Electronics": ("electronics",),
+}
+
+
+def _sections_for_package(pkg, appstream_categories):
+    """Return the mintinstall section names that a package belongs to.
+
+    Why: categories are driven by Debian-style section keys, but the
+    native backend is PackageKit; map its group enum (and AppStream
+    categories when available) onto those keys so category pages no
+    longer depend on hardcoded package lists.
+    """
+    names = set()
+    try:
+        group = pkg.get_group()
+        group_name = group.value_nick.upper().replace("-", "_") if hasattr(group, "value_nick") else str(group)
+        names.update(PK_GROUP_SECTIONS.get(group_name, ()))
+    except Exception:
+        pass
+    for category in appstream_categories or []:
+        names.update(APPSTREAM_SECTIONS.get(str(category), ()))
+    return names
+
+
 def _apply_appstream_enrichment(pkginfo, enrichment):
     """Copy AppStream fields onto a native pkginfo, when available."""
     entry = enrichment.get(pkginfo.name) if pkginfo.name else None
@@ -521,18 +591,23 @@ def process_full_native_cache(cache):
                 pkginfo.version = pkg.get_version() or ""
                 pkginfo.arch = pkg.get_arch() or ""
                 pkginfo.installed = name in installed
+                # Native packages come from signed distro repositories,
+                # so they are trusted (the UI uses this to show reviews
+                # instead of the 'unsafe' badge meant for Flatpaks).
+                pkginfo.verified = True
                 _apply_appstream_enrichment(pkginfo, enrichment)
                 cache[pkginfo.pkg_hash] = pkginfo
-                sections[pkginfo.pkg_hash] = {"packages": 1.0}
+                for section in _sections_for_package(pkg, pkginfo.appstream_categories):
+                    sections.setdefault(section, []).append(pkginfo.pkg_hash)
     except Exception as e:
         warn("PackageKit: failed to enumerate packages:", e)
         for name in installed:
             pkginfo = NativePkgInfo(pkg_hash=add_prefix(name), name=name)
             pkginfo.display_name = capitalize(name)
             pkginfo.installed = True
+            pkginfo.verified = True
             _apply_appstream_enrichment(pkginfo, enrichment)
             cache[pkginfo.pkg_hash] = pkginfo
-            sections[pkginfo.pkg_hash] = {"packages": 1.0}
 
     return cache, sections
 
@@ -727,13 +802,26 @@ class MetaTransaction:
                 self.to_install = [name]
                 self.task.to_install = [name]
 
-            # rough download size
-            if pkg is not None:
-                try:
-                    self.download_size = pkg.get_size() or 0
-                    self.task.download_size = self.download_size
-                except Exception:
-                    pass
+            # Sizes for the details page. PkDetails is backend-agnostic
+            # (aptcc/dnf both implement it); the package size is only a
+            # fallback because it can be 0 (seen on Fedora aptcc).
+            download_size = 0
+            installed_size = 0
+            try:
+                details_res = client.get_details([pkg_id], self.task.cancellable, self._progress_cb, None)
+                details_arr = details_res.get_details_array()
+                if details_arr:
+                    details = details_arr[0]
+                    download_size = details.get_download_size() or details.get_size() or 0
+                    installed_size = details.get_size() or 0
+            except Exception as e:
+                warn("PackageKit: could not get details for %s: %s" % (name, e))
+            self.download_size = download_size
+            if self.task.type in ("remove", "uninstall"):
+                self.task.freed_size = installed_size
+            else:
+                self.task.download_size = download_size
+                self.task.install_size = installed_size
 
             self._prepared = True
             self.task.info_ready_status = self.task.STATUS_OK
@@ -812,16 +900,20 @@ class MetaTransaction:
             return
 
         try:
-            if self.task.type in ("remove", "uninstall"):
-                results = client.remove_packages(
-                    packagekit.TransactionFlagEnum.NONE,
-                    [self._package_id], False, False,
-                    self.task.cancellable, self._progress_cb, None)
-            else:
-                results = client.install_packages(
-                    packagekit.TransactionFlagEnum.NONE,
-                    [self._package_id],
-                    self.task.cancellable, self._progress_cb, None)
+            # Queue behind any other native transaction (see
+            # _transaction_lock); the UI already lists this task as
+            # active while it waits.
+            with _transaction_lock:
+                if self.task.type in ("remove", "uninstall"):
+                    results = client.remove_packages(
+                        packagekit.TransactionFlagEnum.NONE,
+                        [self._package_id], False, False,
+                        self.task.cancellable, self._progress_cb, None)
+                else:
+                    results = client.install_packages(
+                        packagekit.TransactionFlagEnum.NONE,
+                        [self._package_id],
+                        self.task.cancellable, self._progress_cb, None)
             self._handle_results(results)
         except GLib.Error as e:
             self._fail(self._friendly_error(e))

@@ -2096,9 +2096,11 @@ class Application(Gtk.Application):
         if not self.installer.confirm_task(task):
             return
 
-        self.on_installer_progress(task.pkginfo, 0, True)
-
+        # Execute first: on_installer_progress only switches to the
+        # progress tab once the task is registered as running.
         self.installer.execute_task(task)
+
+        self.on_installer_progress(task.pkginfo, 0, True)
 
         self.update_activity_widgets()
 
@@ -3334,7 +3336,13 @@ class Application(Gtk.Application):
         return False
 
     def on_installer_progress(self, pkginfo, progress, estimating, status_text=None):
-        if self.current_pkginfo is not None and self.current_pkginfo.name == pkginfo.name:
+        # Only show the progress tab for a task that is actually running:
+        # resolve-time progress events of a package still being prepared
+        # (or queued behind another transaction) used to switch the page
+        # to a perpetual "Installing" spinner.
+        if (self.current_pkginfo is not None
+                and self.current_pkginfo.name == pkginfo.name
+                and pkginfo.pkg_hash in self.installer.tasks):
             self.builder.get_object("notebook_progress").set_current_page(self.PROGRESS_TAB)
 
             if estimating:
