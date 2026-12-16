@@ -250,6 +250,7 @@ class MetaTransaction:
         self._package_id = None
         self._prepared = False
         self._last_progress = None
+        self._resolve_error = None
 
         # wire task hooks expected by installer
         task.confirm = self._confirm
@@ -323,6 +324,7 @@ class MetaTransaction:
                     return pkg.get_id(), pkg
         except Exception as e:
             warn("PackageKit resolve failed for %s: %s" % (name, e))
+            self._resolve_error = e
         return None, None
 
     def _prepare(self):
@@ -339,7 +341,12 @@ class MetaTransaction:
             if self.task.type in ("remove", "uninstall"):
                 pkg_id, pkg = self._resolve_package_id(client, name, for_install=False)
                 if not pkg_id:
-                    self.task.error_message = "Package '%s' is not installed" % name
+                    if self._resolve_error is not None:
+                        self.task.error_message = (
+                            "Could not check whether '%s' is installed: %s"
+                            % (name, self._friendly_error(self._resolve_error)))
+                    else:
+                        self.task.error_message = "Package '%s' is not installed" % name
                     self.task.info_ready_status = self.task.STATUS_BROKEN
                     self.task.call_info_ready_callback()
                     return
@@ -359,10 +366,17 @@ class MetaTransaction:
                             if p.get_name() == name:
                                 pkg_id, pkg = p.get_id(), p
                                 break
-                    except Exception:
-                        pass
+                    except Exception as e:
+                        if self._resolve_error is None:
+                            self._resolve_error = e
                 if not pkg_id:
-                    self.task.error_message = "Package '%s' not found" % name
+                    if self._resolve_error is not None:
+                        # Daemon down/unreachable must not read as "not found".
+                        self.task.error_message = (
+                            "Could not look up package '%s': %s"
+                            % (name, self._friendly_error(self._resolve_error)))
+                    else:
+                        self.task.error_message = "Package '%s' not found" % name
                     self.task.info_ready_status = self.task.STATUS_BROKEN
                     self.task.call_info_ready_callback()
                     return

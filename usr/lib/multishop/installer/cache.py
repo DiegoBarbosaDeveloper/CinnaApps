@@ -269,7 +269,18 @@ class PkgCache(object):
                     cache[key] = self._items[key]
 
         if len(cache) > 0:
-            self._save_cache(JsonObject(cache, sections, flatpak_remote_infos))
+            # Don't overwrite a good saved cache with a degraded one: if
+            # regeneration lost every native package (e.g. packagekitd
+            # down during a refresh) while we previously had some, keep
+            # the file on disk so the next start still has a catalog.
+            # The in-memory items still switch to the degraded result.
+            with self._item_lock:
+                had_native = any(is_native_pkg_hash(k) for k in self._items)
+            has_native = any(is_native_pkg_hash(k) for k in cache)
+            if self.cache_content in ("a", "p", None) and had_native and not has_native:
+                warn("Installer: regeneration produced no native packages; keeping previous cache file")
+            else:
+                self._save_cache(JsonObject(cache, sections, flatpak_remote_infos))
 
         with self._item_lock:
             self._items = cache
