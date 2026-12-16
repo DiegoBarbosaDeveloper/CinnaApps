@@ -1,4 +1,5 @@
 #!/usr/bin/python3
+import os
 import threading
 import time
 import tempfile
@@ -15,7 +16,11 @@ PKG_TYPE_ALL = None
 PKG_TYPE_APT = "a"
 PKG_TYPE_FLATPAK = "f"
 
-Gtk.IconTheme.get_default().append_search_path("/usr/share/linuxmint/icons")
+# Mint-only icon theme extras: only when present (and never crash
+# headless imports where no default icon theme exists yet).
+_icon_theme = Gtk.IconTheme.get_default()
+if _icon_theme is not None and os.path.isdir("/usr/share/linuxmint/icons"):
+    _icon_theme.append_search_path("/usr/share/linuxmint/icons")
 
 class InstallerTask:
     # task types

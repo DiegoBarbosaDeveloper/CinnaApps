@@ -8,6 +8,7 @@ import gettext
 import threading
 import locale
 import random
+import shutil
 from datetime import datetime
 import subprocess
 import platform
@@ -77,7 +78,20 @@ if os.getuid() == 0:
 
 # i18n
 APP = 'mintinstall'
-LOCALE_DIR = "/usr/share/linuxmint/locale"
+
+def _resolve_locale_dir():
+    """Pick the first existing locale directory for this distro.
+
+    Why: the legacy Mint path does not exist elsewhere; fall back to
+    MultiShop's own locale dir, then the generic system dir.
+    """
+    for candidate in ("/usr/share/multishop/locale", "/usr/share/locale",
+                      "/usr/share/linuxmint/locale"):
+        if os.path.isdir(candidate):
+            return candidate
+    return "/usr/share/locale"
+
+LOCALE_DIR = _resolve_locale_dir()
 locale.bindtextdomain(APP, LOCALE_DIR)
 gettext.bindtextdomain(APP, LOCALE_DIR)
 gettext.textdomain(APP)
@@ -93,7 +107,9 @@ libdir = os.path.dirname(os.path.abspath(__file__))
 _local_share = os.path.normpath(os.path.join(libdir, "..", "..", "share", "multishop"))
 SHARE_DIR = _local_share if os.path.isdir(_local_share) else "/usr/share/multishop"
 
-Gtk.IconTheme.get_default().append_search_path(SHARE_DIR)
+_icon_theme = Gtk.IconTheme.get_default()
+if _icon_theme is not None:
+    _icon_theme.append_search_path(SHARE_DIR)
 
 # List of aliases
 ALIASES = {}
@@ -951,10 +967,13 @@ class Application(Gtk.Application):
         self.refresh_cache_menuitem.set_sensitive(False)
         submenu.append(self.refresh_cache_menuitem)
 
-        software_sources_menuitem = Gtk.MenuItem(label=_("Software sources"))
-        software_sources_menuitem.connect("activate", self.open_software_sources)
-        software_sources_menuitem.show()
-        submenu.append(software_sources_menuitem)
+        # "Software sources" is Mint's mintsources tool; only offer the
+        # entry where it exists (launching it elsewhere would crash).
+        if shutil.which("mintsources"):
+            software_sources_menuitem = Gtk.MenuItem(label=_("Software sources"))
+            software_sources_menuitem.connect("activate", self.open_software_sources)
+            software_sources_menuitem.show()
+            submenu.append(software_sources_menuitem)
 
         self.prefs_menuitem = Gtk.MenuItem(label=_("Preferences"))
         self.prefs_menuitem.connect("activate", self.on_prefs_clicked)
@@ -1576,7 +1595,11 @@ class Application(Gtk.Application):
         self.load_top_rated()
 
     def open_software_sources(self,_):
-        # Opens Mint's Software Sources and refreshes the cache afterwards
+        # Opens Mint's Software Sources and refreshes the cache afterwards.
+        # Guarded: mintsources only exists on Linux Mint.
+        if not shutil.which("mintsources"):
+            dialogs.show_error(_("Software sources is only available on Linux Mint."), self.main_window)
+            return
         def on_process_exited(proc, result):
             proc.wait_finish(result)
             self.refresh_cache()
@@ -1991,12 +2014,14 @@ class Application(Gtk.Application):
         dlg.show()
 
     def export_listing(self, flatpak_only=False):
+        # Debian-family only: localized APT translation lists would make
+        # the machine-readable listing locale-dependent. The directory
+        # does not exist on other distros, so this is skipped there.
         if not flatpak_only:
             if os.path.isdir("/var/lib/apt/lists/"):
               for filename in os.listdir("/var/lib/apt/lists/"):
                 if "i18n" in filename and not filename.endswith("-en"):
-                    print("Your APT cache is localized. Please remove all translations first.")
-                    print("rm -rf /var/lib/apt/lists/*Translation%s" % filename[-3:])
+                    print("Localized APT translation lists are present in /var/lib/apt/lists; remove the locale-specific Translation files so the listing is not locale-dependent.")
                     return 1
         if (os.getenv('LANGUAGE') != "C"):
             print("Please prefix this command with LANGUAGE=C, to prevent content from being translated in the host's locale.")
