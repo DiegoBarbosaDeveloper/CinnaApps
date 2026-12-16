@@ -4,11 +4,16 @@ if sys.version_info.major < 3:
 
 from gi.repository import GLib
 
+import logging
 import time
 import os
 import threading
 import multiprocessing
 from pathlib import Path
+
+import misc  # noqa: F401  (importing it runs installer.misc.setup_logging)
+
+logger = logging.getLogger("multishop.housekeeping")
 
 SCREENSHOT_DIR = os.path.join(GLib.get_user_cache_dir(), "mintinstall", "screenshots")
 
@@ -17,7 +22,7 @@ MAX_AGE = 14 * (60 * 60 * 24) # days
 proc = None
 
 def run():
-    print("MintInstall: Deleting old screenshots")
+    logger.info("Deleting old screenshots")
 
     thread = threading.Thread(target=_clean_screenshots_thread)
     thread.start()
@@ -36,7 +41,7 @@ def _clean_screenshots_thread():
         proc.start()
         proc.join()
     except Exception as e:
-        print("MintInstall: Screenshot cleanup unavailable: %s" % str(e))
+        logger.warning("Screenshot cleanup unavailable: %s", e)
     finally:
         proc = None
 

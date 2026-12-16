@@ -5,6 +5,7 @@
 import sys
 import os
 import gettext
+import logging
 import threading
 import locale
 import random
@@ -17,7 +18,6 @@ import json
 import re
 import math
 from pathlib import Path
-import traceback
 from operator import attrgetter
 
 import gi
@@ -52,6 +52,8 @@ from misc import print_timing, networking_available
 import imaging
 from screenshot_window import ScreenshotWindow
 
+logger = logging.getLogger("multishop.mintinstall")
+
 
 from math import pi
 DEGREES = pi / 180
@@ -74,7 +76,7 @@ PACKAGE_TYPE_COMBO_PKGINFO = 4
 
 # Don't let mintinstall run as root
 if os.getuid() == 0:
-    print("The software manager should not be run as root. Please run it in user mode.")
+    logger.error("The software manager should not be run as root. Please run it in user mode.")
     sys.exit(1)
 
 # i18n
@@ -707,7 +709,7 @@ class Application(Gtk.Application):
         self.settings = get_settings()
         self.arch = platform.machine()
 
-        print("MintInstall: Detected system architecture: '%s'" % self.arch)
+        logger.info("Detected system architecture: '%s'", self.arch)
 
         self.locale = os.getenv('LANGUAGE')
         if self.locale is None:
@@ -786,10 +788,10 @@ class Application(Gtk.Application):
                     self.do_activate()
                     return 0
 
-            print("MintInstall: file not found", args[2])
+            logger.error("file not found: %s", args[2])
             sys.exit(1)
         elif num > 1:
-            print("MintInstall: Unknown arguments", args[1:])
+            logger.error("Unknown arguments: %s", args[1:])
             sys.exit(1)
 
         self.do_activate()
@@ -885,7 +887,7 @@ class Application(Gtk.Application):
         # If it's less than our threshold than consider us 'low res'. The workarea being used is in
         # app pixels, so hidpi will also be affected here regardless of device resolution.
         if height < 800:
-            print("MintInstall: low resolution detected (%dpx height), limiting window height." % (height))
+            logger.info("low resolution detected (%dpx height), limiting window height.", height)
             self.main_window.set_default_size(800, 550)
             return True
 
@@ -893,7 +895,7 @@ class Application(Gtk.Application):
 
     def create_window(self, starting_page):
         if self.main_window is not None:
-            print("MintInstall: create_window called, but we already had one!")
+            logger.warning("create_window called, but we already had one!")
             return
 
         # Build the GUI
@@ -1168,8 +1170,7 @@ class Application(Gtk.Application):
             self.refresh_cache_menuitem.set_sensitive(True)
             self.print_startup_time()
         except Exception as e:
-            print("Loading error: %s" % e)
-            traceback.print_exc()
+            logger.exception("Loading error: %s", e)
             # Retry once by regenerating the cache (may fix a corrupt
             # cache); a persistent error must not loop forever
             # regenerating it on every startup attempt.
@@ -1179,7 +1180,7 @@ class Application(Gtk.Application):
 
     def print_startup_time(self):
         end_time = time.time()
-        print('Mintinstall startup took %0.3f ms' % ((end_time - self.start_time) * 1000.0,))
+        logger.info("startup took %.3f ms", (end_time - self.start_time) * 1000.0)
 
     @print_timing
     def load_banner(self):
@@ -1693,7 +1694,7 @@ class Application(Gtk.Application):
             try:
                 tile.refresh_state()
             except Exception as e:
-                print(e)
+                logger.warning("Could not refresh tile state: %s", e)
 
     def modernize_installed_list(self, packages):
         """
@@ -1848,7 +1849,7 @@ class Application(Gtk.Application):
             if url is not None:
                 return url
         except GLib.Error as e:
-            print("Could not retrieve source metadata for screenshot (%s): %s" % (screenshot.path, e.message))
+            logger.warning("Could not retrieve source metadata for screenshot (%s): %s", screenshot.path, e.message)
 
         return None
 
@@ -1991,7 +1992,7 @@ class Application(Gtk.Application):
                 gpl = h.read()
             dlg.set_license(gpl)
         except Exception as e:
-            print(e)
+            logger.warning("Could not read GPL license text: %s", e)
 
         dlg.set_version("__DEB_VERSION__")
         dlg.set_icon_name("mintinstall")
@@ -2108,10 +2109,10 @@ class Application(Gtk.Application):
                 if element.startswith('%'):
                     exec_array.remove(element)
             if "sh" in exec_array:
-                print("Launching app with OS: " % " ".join(exec_array))
+                logger.debug("Launching app with OS: %s", " ".join(exec_array))
                 os.system("%s &" % " ".join(exec_array))
             else:
-                print("Launching app with Popen: %s" % " ".join(exec_array))
+                logger.debug("Launching app with Popen: %s", " ".join(exec_array))
                 subprocess.Popen(exec_array)
 
     def file_to_array(self, filename):
@@ -3244,7 +3245,7 @@ class Application(Gtk.Application):
                             if exec_string is not None:
                                 break
                         except Exception as e:
-                            print(e)
+                            logger.warning("Could not read desktop file %s: %s", desktop_file, e)
                 if exec_string is None and os.path.exists("/usr/bin/%s" % bin_name):
                     exec_string = "/usr/bin/%s" % bin_name
             else:
@@ -3435,7 +3436,7 @@ if __name__ == "__main__":
     try:
         xapp_os.add_network_proxy_to_env() if xapp_os else None
     except Exception as e:
-        print("Network proxy support unavailable: %s", str(e))
+        logger.warning("Network proxy support unavailable: %s", e)
 
     os.system("mkdir -p %s" % imaging.SCREENSHOT_DIR)
     if os.environ.get("RAYON_NUM_THREADS") is None:

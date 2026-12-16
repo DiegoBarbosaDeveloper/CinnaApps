@@ -1,3 +1,4 @@
+import logging
 import os
 import shutil
 import threading
@@ -10,6 +11,8 @@ from pathlib import Path
 from gi.repository import GLib, GObject
 
 from misc import print_timing
+
+logger = logging.getLogger("multishop.reviews")
 
 REVIEWS_CACHE = os.path.join(GLib.get_user_cache_dir(), "mintinstall", "reviews.json")
 
@@ -152,7 +155,7 @@ class ReviewCache(GObject.Object):
                         cache = json_object.cache
                         size = json_object.size
                 except Exception as e:
-                    print("MintInstall: Cannot open reviews cache: %s" % str(e))
+                    logger.warning("Cannot open reviews cache: %s", e)
                     cache = {}
                     size = 0
 
@@ -200,7 +203,7 @@ def _save_cache(cache, size):
                 pobj = JsonObject(cache, size)
                 json.dump(pobj, f, default=lambda o: o.__dict__, indent=4)
         except Exception as e:
-            print("MintInstall: Could not save review cache: %s" % str(e))
+            logger.warning("Could not save review cache: %s", e)
 
 def _update_cache_process(success, current_size):
     new_reviews = {}
@@ -246,13 +249,13 @@ def _update_cache_process(success, current_size):
                     last_package.update_stats()
 
                 _save_cache(new_reviews, content_length or 0)
-                print("MintInstall: Downloaded new reviews")
+                logger.info("Downloaded new reviews")
                 success.value = True
             else:
-                print("MintInstall: No new reviews")
+                logger.info("No new reviews")
         else:
-            print("MintInstall: Could not download updated reviews: %s" % r.reason)
+            logger.warning("Could not download updated reviews: %s", r.reason)
             success.value = False
     except Exception as e:
-        print("MintInstall: Problem attempting to access reviews url: %s" % str(e))
+        logger.warning("Problem attempting to access reviews url: %s", e)
 

@@ -1,34 +1,15 @@
 #!/usr/bin/python3
-
-import os
-import time
+"""Shared UI helpers. Logging/timing live in installer.misc (single
+implementation); this module only re-exports them for the UI layer
+and adds the network-monitor check.
+"""
 
 from gi.repository import Gio
 
-DEBUG_MODE = os.getenv("DEBUG", "").lower() in ("1", "true", "yes", "on")
+from installer.misc import DEBUG_MODE, print_timing, debug  # noqa: F401  (re-exported)
 
-# Used as a decorator to time functions
-def print_timing(func):
-    """Time the wrapped call and print duration when DEBUG is enabled.
+__all__ = ["DEBUG_MODE", "print_timing", "debug", "networking_available"]
 
-    Why: args/kwargs must pass through untouched; the previous wrapper
-    dropped keyword arguments.
-    """
-    if not DEBUG_MODE:
-        return func
-    def wrapper(*arg, **kwargs):
-        t1 = time.time()
-        res = func(*arg, **kwargs)
-        t2 = time.time()
-        print('%s took %0.3f ms' % (func.__qualname__, (t2 - t1) * 1000.0))
-        return res
-    return wrapper
-
-def debug(str):
-    """Print a debug line when DEBUG is enabled."""
-    if not DEBUG_MODE:
-        return
-    print("Mintinstall (DEBUG): %s" % str)
 
 def networking_available():
     """Return True when the network monitor reports full connectivity.

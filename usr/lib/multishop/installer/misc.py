@@ -1,5 +1,6 @@
 #!/usr/bin/python3
 
+import logging
 import os
 import time
 import inspect
@@ -8,8 +9,37 @@ import sys
 import html2text
 import html2text.config
 
-DEBUG_MODE = os.getenv("DEBUG", False)
-DEBUG_QUERIES = os.getenv("DEBUG_QUERIES", False)
+def _env_flag(name):
+    """Return True when env var *name* is set to a truthy value.
+
+    Why: os.getenv returns strings, so DEBUG=0 previously enabled
+    debug output; only explicit truthy spellings count now.
+    """
+    return os.getenv(name, "").lower() in ("1", "true", "yes", "on")
+
+DEBUG_MODE = _env_flag("DEBUG")
+DEBUG_QUERIES = _env_flag("DEBUG_QUERIES")
+
+def setup_logging():
+    """Configure the shared 'multishop' logger (idempotent).
+
+    Why: one handler/level for the whole app instead of ad-hoc
+    prints with mint-common/MintInstall prefixes scattered around.
+    Level comes from DEBUG; child loggers (multishop.<module>)
+    propagate here.
+    """
+    if getattr(setup_logging, "_done", False):
+        return
+    logger = logging.getLogger("multishop")
+    handler = logging.StreamHandler(sys.stderr)
+    handler.setFormatter(logging.Formatter("%(levelname)s %(name)s: %(message)s"))
+    logger.handlers = [handler]
+    logger.setLevel(logging.DEBUG if DEBUG_MODE else logging.INFO)
+    logger.propagate = False
+    setup_logging._done = True
+
+setup_logging()
+logger = logging.getLogger("multishop.installer.misc")
 
 class dash_match_dummy():
     def sub(self, a, b):
@@ -26,18 +56,20 @@ html_converter.pad_tables = True
 
 # Used as a decorator to time functions
 def print_timing(func):
+    """Log execution time of the wrapped callable when DEBUG is on."""
     if not DEBUG_MODE:
         return func
     else:
-        def wrapper(*arg):
+        def wrapper(*arg, **kwargs):
             t1 = time.time()
-            res = func(*arg)
+            res = func(*arg, **kwargs)
             t2 = time.time()
-            print('mint-common (DEBUG): %s took %0.3f ms' % (func.__qualname__, (t2 - t1) * 1000.0), flush=True, file=sys.stderr)
+            logger.debug('%s took %0.3f ms' % (func.__qualname__, (t2 - t1) * 1000.0))
             return res
         return wrapper
 
 def check_ml():
+    """Log the calling function and thread when DEBUG is on."""
     if not DEBUG_MODE:
         return
 
@@ -47,7 +79,7 @@ def check_ml():
         tid = str(threading.get_ident())
     fid = inspect.stack()[1][3]
     on_ml = threading.current_thread() == threading.main_thread()
-    print("%s in thread: %s" % (fid, tid), flush=True, file=sys.stderr)
+    logger.debug("%s in thread: %s" % (fid, tid))
 
 def capitalize(string):
     if not string:
@@ -56,24 +88,25 @@ def capitalize(string):
         return (string[0].upper() + string[1:])
     return string
 
+def _join_args(args):
+    """Join debug/warn arguments the way the old print helpers did."""
+    return " ".join(str(arg) for arg in args if arg is not None)
+
 def debug(*args):
+    """Log a debug message when DEBUG is enabled."""
     if not DEBUG_MODE:
         return
-    sanitized = [str(arg) for arg in args if arg is not None]
-    argstr = " ".join(sanitized)
-    print("mint-common (DEBUG): %s" % argstr, file=sys.stderr, flush=True)
+    logger.debug(_join_args(args))
 
 def debug_query(*args):
+    """Log a debug-query message when DEBUG_QUERIES is enabled."""
     if not DEBUG_QUERIES:
         return
-    sanitized = [str(arg) for arg in args if arg is not None]
-    argstr = " ".join(sanitized)
-    print("mint-common (DEBUG): %s" % argstr, file=sys.stderr, flush=True)
+    logger.debug(_join_args(args))
 
 def warn(*args):
-    sanitized = [str(arg) for arg in args if arg is not None]
-    argstr = " ".join(sanitized)
-    print("mint-common (WARN): %s" % argstr, file=sys.stderr, flush=True)
+    """Log a warning message (always shown at INFO level and above)."""
+    logger.warning(_join_args(args))
 
 def xml_markup_convert_to_text(markup):
     if markup is None:
