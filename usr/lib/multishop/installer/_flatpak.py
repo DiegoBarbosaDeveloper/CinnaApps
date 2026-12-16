@@ -825,7 +825,10 @@ class FlatpakTransaction():
                 additional = True
 
         if additional:
-            dia = ChangesConfirmDialog(None, self.task, parent=self.task.parent_window)
+            # ChangesConfirmDialog signature is (task, parent=None); the
+            # old (None, task, parent=...) call passed parent twice and
+            # raised TypeError whenever additional changes were present.
+            dia = ChangesConfirmDialog(self.task, parent=self.task.parent_window)
             res = dia.run()
             dia.hide()
             dia.destroy()
