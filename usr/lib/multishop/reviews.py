@@ -1,4 +1,5 @@
 import os
+import shutil
 import threading
 import json
 import requests
@@ -11,6 +12,14 @@ from gi.repository import GLib, GObject
 from misc import print_timing
 
 REVIEWS_CACHE = os.path.join(GLib.get_user_cache_dir(), "mintinstall", "reviews.json")
+
+# Reviews come from Linux Mint's community service and are keyed by
+# Deb package names. On non-Debian distros (no apt) they cannot match
+# anything, so skip the network update entirely there (a previously
+# downloaded local cache, if any, is still loaded). Force-disable
+# with MULTISHOP_NO_REVIEWS=1.
+REVIEWS_ENABLED = (shutil.which("apt-get") is not None
+                   and not os.environ.get("MULTISHOP_NO_REVIEWS"))
 
 class Review(object):
     def __init__(self, packagename, date, username, rating, comment):
@@ -91,7 +100,8 @@ class ReviewCache(GObject.Object):
 
         self.proc = None
 
-        self._update_cache()
+        if REVIEWS_ENABLED:
+            self._update_cache()
 
     def kill(self):
         try:
@@ -199,7 +209,12 @@ def _update_cache_process(success, current_size):
         r = requests.head("https://community.linuxmint.com/data/new-reviews.list", timeout=10)
 
         if r.status_code == 200:
-            if int(r.headers.get("content-length")) != current_size.value:
+            raw_length = r.headers.get("content-length")
+            try:
+                content_length = int(raw_length) if raw_length is not None else None
+            except ValueError:
+                content_length = None
+            if content_length != current_size.value:
 
                 r = requests.get("https://community.linuxmint.com/data/new-reviews.list", timeout=30)
 
@@ -230,7 +245,7 @@ def _update_cache_process(success, current_size):
                 if last_package is not None:
                     last_package.update_stats()
 
-                _save_cache(new_reviews, r.headers.get("content-length"))
+                _save_cache(new_reviews, content_length or 0)
                 print("MintInstall: Downloaded new reviews")
                 success.value = True
             else:

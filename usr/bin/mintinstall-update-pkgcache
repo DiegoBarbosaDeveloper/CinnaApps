@@ -1,5 +1,11 @@
 #!/usr/bin/python3
+import os, sys
 
-import subprocess
+# Dev mode (repo layout) or installed layout (/usr/bin -> /usr/lib/multishop)
+root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+lib = os.path.join(root, "usr", "lib", "multishop")
+script = os.path.join(lib, "mintinstall-update-pkgcache.py")
+if not os.path.isfile(script):
+    script = "/usr/lib/multishop/mintinstall-update-pkgcache.py"
 
-subprocess.call("/usr/lib/linuxmint/mintinstall/mintinstall-update-pkgcache.py")
+os.execvp("python3", ["python3", script] + sys.argv[1:])

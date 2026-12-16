@@ -1,13 +1,32 @@
 #!/usr/bin/python3
+"""Regenerate the package cache (system-wide when run as root).
 
-from mintcommon.installer import installer, cache
+Why: mintupdate on Mint (and packaging hooks) call this to refresh
+the shared pkginfo cache. It uses MultiShop's embedded installer
+backend — never the system mintcommon package, which does not exist
+outside Mint.
+"""
 
-installer = installer.Installer()
-pkgcache = cache.PkgCache(installer.have_flatpak)
+import os
+import sys
 
-try:
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from installer import installer as installer_module
+from installer import cache as cache_module
+
+
+def main():
+    """Regenerate the pkginfo cache synchronously; return an exit code."""
+    installer_obj = installer_module.Installer()
+    pkgcache = cache_module.PkgCache(None, None, installer_obj.have_flatpak)
     pkgcache.force_new_cache()
-except Exception as e:
-    print(e)
+    return 0
 
-exit()
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as e:
+        print("mintinstall-update-pkgcache: %s" % e)
+        sys.exit(1)

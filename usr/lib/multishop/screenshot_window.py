@@ -24,7 +24,9 @@ class ScreenshotWindow(Gtk.Window):
         self.set_position(Gtk.WindowPosition.CENTER_ALWAYS)
         self.screen = Gdk.Screen.get_default()
 
-        self.visual = self.screen.get_rgba_visual()
+        # Screen can be None before Gtk is initialized on a display;
+        # the visual-less path below already handles that case.
+        self.visual = self.screen.get_rgba_visual() if self.screen is not None else None
         if self.visual is not None and self.screen.is_composited():
             self.set_visual(self.visual)
             self.set_app_paintable(True)

@@ -23,14 +23,22 @@ def run():
     thread.start()
 
 def _clean_screenshots_thread():
+    """Run screenshot cleanup in a child process, ignoring spawn failures.
+
+    Why: multiprocessing start methods can be unavailable in restricted
+    environments (containers/headless); cleanup is best-effort and must
+    never break startup.
+    """
     global proc
 
-    proc = multiprocessing.Process(target=_clean_screenshots_process)
-    proc.start()
-
-    proc.join()
-
-    proc = None
+    try:
+        proc = multiprocessing.Process(target=_clean_screenshots_process)
+        proc.start()
+        proc.join()
+    except Exception as e:
+        print("MintInstall: Screenshot cleanup unavailable: %s" % str(e))
+    finally:
+        proc = None
 
 def _clean_screenshots_process():
     ss_location = Path(SCREENSHOT_DIR)
