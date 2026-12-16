@@ -234,23 +234,10 @@ class ScreenshotDownloader():
     def __init__(self, application, pkginfo, scale):
         self.application = application
         self.pkginfo = pkginfo
-        class _DummySettings:
-            def get_boolean(self, k, default=False): return False
-            def get_string(self, k): return ""
-            def get_strv(self, k): return []
-            def get_int(self, k): return 0
-            def set_boolean(self, k, v): pass
-            def set_string(self, k, v): pass
-            def set_strv(self, k, v): pass
-            def set_int(self, k, v): pass
-            def connect(self, *a, **k): return 0
-        schema_id = "com.linuxmint.install"
-        try:
-            source = Gio.SettingsSchemaSource.get_default()
-            schema = source.lookup(schema_id, True) if source else None
-            self.settings = Gio.Settings(schema_id=schema_id) if schema is not None else _DummySettings()
-        except Exception:
-            self.settings = _DummySettings()
+        # Shared settings backend (own schema, legacy Mint schema or the
+        # persistent JSON fallback) - never construct Gio.Settings here.
+        from installer.settings import get_settings
+        self.settings = get_settings()
         self.scale_factor = scale
         threadpool.submit(self._download_screenshots_thread)
 
