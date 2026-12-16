@@ -21,11 +21,11 @@ Registro vivo de lo pendiente. Regla: marcar `[x]` al completar y agregar nota c
 - [x] Unificar logs/depuración y manejo de errores. (nota 2026-12-16: logging estándar de Python con logger raíz `multishop` configurado una sola vez en `installer/misc.py` —los `debug`/`warn`/`print_timing` históricos ahora salen por ahí, con parseo real de `DEBUG`/`DEBUG_QUERIES` y passthrough de kwargs—; `misc.py` superior delega en esa única implementación; los `print()` de UI/reviews/housekeeping pasaron a logger por módulo (`multishop.mintinstall`/`reviews`/`housekeeping`), conservando por stdout solo la salida CLI de `list`. De paso se corrigió un `TypeError` latente al lanzar apps («Launching app with OS:» sin placeholder). Validado en host (DEBUG=0/1) y GUI en VMs Fedora y Mint)
 
 ## Calidad / empaquetado
-- [ ] Definir chequeo mínimo: `python3 -m py_compile` para módulos tocados.
-- [ ] Probar matriz mínima: Mint/Ubuntu + Fedora.
-- [ ] Documentar dependencias reales por distro (Fedora, Mint/Ubuntu).
-- [ ] Aclarar licencia/atribución: fork de `linuxmint/mintinstall` + código embebido de `linuxmint/mintcommon` (GPL).
-- [ ] Empaquetado (rpm/deb) cuando el MVP sea estable.
+- [x] Definir chequeo mínimo: `python3 -m py_compile` para módulos tocados. (nota 2026-12-16: documentado en README «Comprobaciones mínimas»; `find usr -name "*.py" | xargs python3 -m py_compile` pasa con los 18 módulos)
+- [x] Probar matriz mínima: Mint/Ubuntu + Fedora. (nota 2026-12-16: Fedora 44/45 y Linux Mint 27 validados end-to-end en VMs; Ubuntu puro no se probó por separado —Mint corre sobre el mismo stack aptcc/PackageKit de Ubuntu, riesgo bajo— y Ubuntu Cinnamon queda para la matriz ampliada del rebrand)
+- [x] Documentar dependencias reales por distro (Fedora, Mint/Ubuntu). (nota 2026-12-16: README actualizado con nombres de paquete verificados en Fedora 45 y Mint 27, más tabla de dependencias opcionales y su efecto)
+- [x] Aclarar licencia/atribución: fork de `linuxmint/mintinstall` + código embebido de `linuxmint/mintcommon` (GPL). (nota 2026-12-16: `LICENSE` agregado con texto GPL-3.0 y README enlazándolo junto a la atribución de upstream)
+- [ ] Empaquetado (rpm/deb) cuando el MVP sea estable. (nota 2026-12-16: diferido a propósito hasta después del rebrand a CinnaInstaller/cinnaApps, porque nombres de paquete, app-id, desktop file e icono cambian y el empaquetado actual se descartaría)
 
 ## Después del MVP (no ahora)
 - [ ] Screenshots.

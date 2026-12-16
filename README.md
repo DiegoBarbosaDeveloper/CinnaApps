@@ -29,17 +29,46 @@ Fork/adaptación de `mintinstall` (Linux Mint Software Manager) para funcionar e
 
 ## Requisitos
 
+> Nombres verificados en Fedora 45 y en Linux Mint 27 (basado en Ubuntu 26.04).
+> Pueden variar según la distro/versión.
+
 ### Fedora
 ```bash
-sudo dnf install python3-gobject gtk3 PackageKit-glib flatpak
+sudo dnf install python3-gobject gtk3 PackageKit-glib flatpak flatpak-libs \
+                 python3-requests python3-pyyaml python3-html2text python3-cairo libxmlb
+# opcionales:
+sudo dnf install python3-setproctitle xapp appstream-data
 ```
 
 ### Mint / Ubuntu
 ```bash
-sudo apt install python3-gi gir1.2-gtk-3.0 gir1.2-packagekitglib-1.0 flatpak
+sudo apt install python3-gi gir1.2-gtk-3.0 gir1.2-packagekitglib-1.0 \
+                 gir1.2-flatpak-1.0 gir1.2-xmlb-2.0 flatpak \
+                 python3-requests python3-yaml python3-html2text python3-cairo
+# opcionales:
+sudo apt install gir1.2-xapp-1.0 python3-setproctitle
 ```
 
-> Los nombres de paquetes pueden variar según la distro/versión.
+### Dependencias opcionales y su efecto
+
+| Dependencia | Sin ella |
+|---|---|
+| `Xmlb` (`libxmlb` / `gir1.2-xmlb-2.0`) | Se omite el enriquecimiento AppStream de paquetes nativos (nombre/descripción/iconos); el catálogo usa los campos de PackageKit |
+| `PyYAML` (`python3-pyyaml` / `python3-yaml`) | Se omite la fuente DEP-11 de AppStream en Ubuntu/Mint |
+| `html2text` (`python3-html2text`) | Falla el import del backend: es obligatoria |
+| `setproctitle` | El proceso conserva su nombre por defecto |
+| `XApp` (`xapp` / `gir1.2-xapp-1.0`) | Se desactivan widgets de visibilidad y la página de preferencias |
+| `appstream-data` (Fedora) | Sin catálogo AppStream agregado del sistema no se enriquecen los paquetes nativos |
+
+## Comprobaciones mínimas
+
+```bash
+# Compilación de todos los módulos Python
+find usr -name "*.py" | xargs python3 -m py_compile
+
+# Arranque de la GUI (requiere sesión gráfica)
+python3 usr/bin/multishop
+```
 
 ## Ejecutar en desarrollo
 
@@ -70,4 +99,4 @@ Este proyecto se basa en código de:
 - [`linuxmint/mintinstall`](https://github.com/linuxmint/mintinstall)
 - [`linuxmint/mintcommon`](https://github.com/linuxmint/mintcommon) (módulo installer embebido/adaptado)
 
-Conserva la licencia original del upstream (**GPL**, ver cabeceras/licencia de los archivos fuente originales). Al redistribuir, mantener atribución y términos de la GPL.
+Conserva la licencia original del upstream (**GPL**; el texto completo está en [`LICENSE`](./LICENSE), GPL-3.0). Al redistribuir, mantener atribución y términos de la GPL.
