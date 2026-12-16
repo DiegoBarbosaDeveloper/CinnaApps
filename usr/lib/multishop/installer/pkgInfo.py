@@ -55,6 +55,7 @@ class PkgInfo:
         "raw_description",
         "keywords",
         "search_tier",
+        "appstream_categories",
     )
     def __init__(self, pkg_hash=None):
         """Initialize common package metadata with safe defaults.
@@ -77,6 +78,7 @@ class PkgInfo:
         self.raw_description = ""
         self.keywords = ""
         self.search_tier = 0
+        self.appstream_categories = []
 
 
 class AptPkgInfo(PkgInfo):
@@ -104,6 +106,7 @@ class AptPkgInfo(PkgInfo):
         "remote",
         "verified",
         "search_tier",
+        "appstream_categories",
     )
 
     def __init__(self, pkg_hash=None, apt_pkg=None, name=None):
@@ -156,6 +159,11 @@ class AptPkgInfo(PkgInfo):
         inst.homepage_url = json_data.get("homepage_url") or ""
         inst.verified = bool(json_data.get("verified", False))
         inst.refid = json_data.get("refid") or ""
+        inst.description = json_data.get("description") or ""
+        inst.keywords = json_data.get("keywords") or ""
+        inst.help_url = json_data.get("help_url") or ""
+        inst.developer_name = json_data.get("developer_name") or ""
+        inst.appstream_categories = json_data.get("appstream_categories") or []
         return inst
 
     def to_json(self):
@@ -166,7 +174,7 @@ class AptPkgInfo(PkgInfo):
         reloaded as not installed.
         """
         trimmed_dict = dict()
-        for k in ("pkg_hash", "name", "display_name", "summary", "version", "arch", "section", "icon", "homepage_url", "verified", "installed"):
+        for k in ("pkg_hash", "name", "display_name", "summary", "version", "arch", "section", "icon", "homepage_url", "verified", "installed", "description", "keywords", "appstream_categories", "help_url", "developer_name"):
             trimmed_dict[k] = getattr(self, k, None)
         return trimmed_dict
 
@@ -183,8 +191,31 @@ class AptPkgInfo(PkgInfo):
     def get_description(self, apt_pkg=None, for_search=False):
         return self.description or self.summary or ""
 
-    def get_icon(self, apt_pkg=None, size=64):
-        return self.icon
+    def get_icon(self, size=64, apt_pkg=None):
+        """Return an icon string for this package, or None.
+
+        Why: signature now matches FlatpakPkgInfo (size first) because
+        callers pass size positionally; the old (apt_pkg, size) order
+        silently swallowed it. Resolution mirrors Flatpak: live icon
+        theme lookup by AppStream id / package name first (native apps
+        ship themed icons), then cached AppStream icon, else None so
+        callers fall back to the generic package icon.
+        """
+        theme = Gtk.IconTheme.get_default()
+        candidates = []
+        if isinstance(self.icon, dict):
+            if self.icon.get("id"):
+                candidates.append(self.icon["id"])
+        candidates.append(self.name)
+        for candidate in candidates:
+            if candidate and theme.has_icon(candidate):
+                return candidate
+        if isinstance(self.icon, dict):
+            for key in (str(size), "128", "48"):
+                if self.icon.get(key):
+                    return self.icon[key]
+            return None
+        return self.icon or None
 
     def get_screenshots(self, apt_pkg=None):
         return self.screenshots or []

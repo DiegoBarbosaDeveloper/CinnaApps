@@ -1,3 +1,6 @@
+import glob
+import gzip
+import os
 import time
 import threading
 
@@ -11,11 +14,19 @@ except Exception:
     packagekit = None
     HAVE_PK = False
 
-from gi.repository import GLib, Gtk
+try:
+    gi.require_version('Xmlb', '2.0')
+    from gi.repository import Xmlb
+    HAVE_XMLB = True
+except Exception:
+    Xmlb = None
+    HAVE_XMLB = False
+
+from gi.repository import GLib, Gtk, Gio
 
 from .pkgInfo import AptPkgInfo, NATIVE_HASH_PREFIX
 from .dialogs import ChangesConfirmDialog
-from .misc import warn, debug
+from .misc import warn, debug, xml_markup_convert_to_text
 
 CRITICAL_PACKAGES = ["mint-common", "mint-translations", "mint-meta-core", "mintdesktop", "python3", "perl"]
 
@@ -161,6 +172,307 @@ def make_pkg_hash(apt_pkg):
     raise TypeError("make_pkg_hash: unsupported type %s" % type(apt_pkg))
 
 
+def _locale_candidates():
+    """Return locale variants to try, best first, ending with C."""
+    candidates = []
+    for name in GLib.get_language_names():
+        if "." in name or name == "C":
+            continue
+        for variant in (name, name.replace("_", "-"),
+                        name.replace("_", "-").lower(),
+                        name.replace("-", "_")):
+            if variant not in candidates:
+                candidates.append(variant)
+    candidates.append("C")
+    return candidates
+
+
+def _pick_localized(mapping):
+    """Pick the best translation from an AppStream localized dict."""
+    if not isinstance(mapping, dict):
+        return str(mapping) if mapping else None
+    for cand in _locale_candidates():
+        if cand in mapping:
+            return mapping[cand]
+    for cand in _locale_candidates():
+        primary = cand.replace("-", "_").split("_")[0]
+        if primary in mapping:
+            return mapping[primary]
+    return mapping.get("C")
+
+
+def _xml_text(node, xpath):
+    """Return text of the first node matching xpath, or None."""
+    if node is None:
+        return None
+    try:
+        found = node.query_first(xpath)
+        return found.get_text() if found is not None else None
+    except Exception:
+        return None
+
+
+def _resolve_cached_icon(filename, height):
+    """Find a cached AppStream icon file under known icon roots."""
+    roots = ("/usr/share/swcatalog/icons", "/usr/share/appstream/icons",
+             "/var/cache/appstream/icons",
+             os.path.expanduser("~/.cache/appstream/icons"))
+    patterns = []
+    if height:
+        patterns += [os.path.join(root, "*", "%dx%d" % (height, height), filename)
+                     for root in roots]
+    patterns += [os.path.join(root, "*", "*", filename) for root in roots]
+    patterns += [os.path.join(root, "*", filename) for root in roots]
+    for pattern in patterns:
+        hits = sorted(glob.glob(pattern))
+        if hits:
+            return hits[0]
+    return None
+
+
+def _load_appstream_xml_catalogs(enrichment):
+    """Fill enrichment from aggregated XML catalogs (e.g. Fedora swcatalog).
+
+    Why: Fedora ships /usr/share/swcatalog/xml/*.xml.gz with <pkgname>
+    per component and cached icons; generic AppStream data dirs use
+    the same XML format. Missing/broken files are skipped.
+    """
+    if not HAVE_XMLB:
+        return
+    try:
+        from .appstream_pool import locale_to_bcp47
+    except Exception:
+        return
+    patterns = ("/usr/share/swcatalog/xml/*.xml.gz",
+                "/usr/share/swcatalog/xml/*.xml",
+                "/usr/share/appstream/data/**/*.xml.gz",
+                "/usr/share/appstream/data/**/*.xml",
+                "/var/lib/appstream/data/*.xml.gz",
+                "/var/cache/appstream/**/*.xml.gz")
+    files = []
+    for pattern in patterns:
+        files.extend(sorted(glob.glob(pattern, recursive=True)))
+    for path in files:
+        try:
+            source = Xmlb.BuilderSource()
+            source.load_file(Gio.File.new_for_path(path),
+                             Xmlb.BuilderSourceFlags.NONE, None)
+            builder = Xmlb.Builder()
+            for cand in _locale_candidates():
+                try:
+                    builder.add_locale(locale_to_bcp47(cand))
+                except Exception:
+                    pass
+            builder.import_source(source)
+            silo = builder.compile(
+                Xmlb.BuilderCompileFlags.SINGLE_LANG |
+                Xmlb.BuilderCompileFlags.SINGLE_ROOT, None)
+            for node in silo.query("components/component", 0):
+                pkgname = (_xml_text(node, "pkgname")
+                           or _xml_text(node, "bundle[@type='rpm']")
+                           or _xml_text(node, "bundle[@type='deb']")
+                           or _xml_text(node, "bundle"))
+                if not pkgname or pkgname in enrichment:
+                    continue
+                entry = {}
+                name = _xml_text(node, "name")
+                if name:
+                    entry["display_name"] = name
+                summary = _xml_text(node, "summary")
+                if summary:
+                    entry["summary"] = summary
+                try:
+                    desc_node = node.query_first("description")
+                    if desc_node is not None:
+                        raw = desc_node.export(
+                            Xmlb.NodeExportFlags.FORMAT_MULTILINE |
+                            Xmlb.NodeExportFlags.FORMAT_INDENT |
+                            Xmlb.NodeExportFlags.ONLY_CHILDREN)
+                        entry["description"] = xml_markup_convert_to_text(raw)
+                except Exception:
+                    pass
+                comp_id = _xml_text(node, "id")
+                icons = {}
+                try:
+                    icon_nodes = node.query("icon", 0) or []
+                except Exception:
+                    icon_nodes = []
+                for icon_node in icon_nodes:
+                    kind = icon_node.get_attr("type")
+                    text = icon_node.get_text()
+                    if not text:
+                        continue
+                    if kind == "stock":
+                        entry["icon_id"] = text
+                    elif kind in ("cached", "local"):
+                        height = icon_node.get_attr("height")
+                        try:
+                            height = int(height) if height else None
+                        except ValueError:
+                            height = None
+                        resolved = _resolve_cached_icon(text, height)
+                        if resolved:
+                            icons[str(height or 128)] = resolved
+                if comp_id and "icon_id" not in entry:
+                    entry["icon_id"] = comp_id.removesuffix(".desktop")
+                if icons:
+                    entry["icons"] = icons
+                try:
+                    cats = [c.get_text() for c in node.query("categories/category", 0) or []]
+                except Exception:
+                    cats = []
+                if cats:
+                    entry["categories"] = cats
+                try:
+                    kws = [k.get_text() for k in node.query("keywords/keyword", 0) or []]
+                except Exception:
+                    kws = []
+                if kws:
+                    entry["keywords"] = ",".join(kws)
+                homepage = _xml_text(node, "url[@type='homepage']")
+                if homepage:
+                    entry["homepage_url"] = homepage
+                developer = (_xml_text(node, "developer/name")
+                             or _xml_text(node, "developer_name")
+                             or _xml_text(node, "project_group"))
+                if developer:
+                    entry["developer_name"] = developer
+                if entry:
+                    enrichment[pkgname] = entry
+        except Exception as e:
+            warn("AppStream: could not load catalog %s: %s" % (path, e))
+
+
+def _load_appstream_dep11(enrichment):
+    """Fill enrichment from DEP-11 YAML apt lists (Debian/Ubuntu/Mint).
+
+    Why: Ubuntu-family distros publish AppStream metadata as DEP-11
+    YAML in /var/lib/apt/lists/*_Components-*.yml.gz instead of an
+    aggregated XML catalog. PyYAML is a hard dependency of the loader
+    path only; without it this source is skipped silently.
+    """
+    try:
+        import yaml
+    except Exception:
+        return
+    files = sorted(glob.glob("/var/lib/apt/lists/*_Components-*.yml.gz")
+                   + glob.glob("/var/lib/apt/lists/*_Components-*.yml"))
+    for path in files:
+        try:
+            opener = gzip.open if path.endswith(".gz") else open
+            with opener(path, "rt", encoding="utf-8", errors="ignore") as stream:
+                for doc in yaml.safe_load_all(stream):
+                    if not isinstance(doc, dict):
+                        continue
+                    pkgname = doc.get("Package")
+                    if not pkgname or pkgname in enrichment:
+                        continue
+                    ctype = doc.get("Type")
+                    if ctype and ctype not in ("desktop-application", "desktop"):
+                        continue
+                    entry = {}
+                    name = _pick_localized(doc.get("Name"))
+                    if name:
+                        entry["display_name"] = name
+                    summary = _pick_localized(doc.get("Summary"))
+                    if summary:
+                        entry["summary"] = summary
+                    desc = _pick_localized(doc.get("Description"))
+                    if desc:
+                        entry["description"] = xml_markup_convert_to_text(desc)
+                    comp_id = doc.get("ID")
+                    if comp_id:
+                        entry["icon_id"] = str(comp_id).removesuffix(".desktop")
+                    icon_field = doc.get("Icon")
+                    icons = {}
+                    if isinstance(icon_field, dict):
+                        if icon_field.get("stock"):
+                            entry["icon_id"] = str(icon_field["stock"])
+                        for cached in icon_field.get("cached") or []:
+                            if isinstance(cached, dict) and cached.get("name"):
+                                resolved = _resolve_cached_icon(cached["name"], cached.get("height"))
+                                if resolved:
+                                    icons[str(cached.get("height") or 128)] = resolved
+                    elif isinstance(icon_field, str) and icon_field:
+                        entry["icon_id"] = icon_field
+                    if icons:
+                        entry["icons"] = icons
+                    cats = doc.get("Categories")
+                    if isinstance(cats, list) and cats:
+                        entry["categories"] = [str(c) for c in cats]
+                    kws = _pick_localized(doc.get("Keywords"))
+                    if isinstance(kws, list) and kws:
+                        entry["keywords"] = ",".join(str(k) for k in kws)
+                    urls = doc.get("Url")
+                    if isinstance(urls, dict) and urls.get("homepage"):
+                        entry["homepage_url"] = str(urls["homepage"])
+                    dev = doc.get("Developer")
+                    dev_name = None
+                    if isinstance(dev, dict):
+                        dev_name = _pick_localized(dev.get("name")) if isinstance(dev.get("name"), dict) else dev.get("name")
+                    elif isinstance(dev, str):
+                        dev_name = dev
+                    if dev_name:
+                        entry["developer_name"] = str(dev_name)
+                    elif doc.get("DeveloperName"):
+                        entry["developer_name"] = str(doc["DeveloperName"])
+                    if entry:
+                        enrichment[pkgname] = entry
+        except Exception as e:
+            warn("AppStream: could not load DEP-11 metadata %s: %s" % (path, e))
+
+
+def _load_appstream_enrichment():
+    """Load native-package AppStream metadata keyed by package name.
+
+    Why: PackageKit only gives name/summary/version; AppStream adds
+    proper display names, descriptions, icons, keywords and urls.
+    Every source is optional: with no catalogs (or
+    MULTISHOP_NO_APPSTREAM=1) this returns {} and the catalog falls
+    back to PackageKit fields unchanged.
+    """
+    if os.environ.get("MULTISHOP_NO_APPSTREAM"):
+        return {}
+    enrichment = {}
+    try:
+        _load_appstream_xml_catalogs(enrichment)
+    except Exception as e:
+        warn("AppStream: XML catalogs unavailable:", e)
+    try:
+        _load_appstream_dep11(enrichment)
+    except Exception as e:
+        warn("AppStream: DEP-11 metadata unavailable:", e)
+    debug("AppStream: enriched %d native packages" % len(enrichment))
+    return enrichment
+
+
+def _apply_appstream_enrichment(pkginfo, enrichment):
+    """Copy AppStream fields onto a native pkginfo, when available."""
+    entry = enrichment.get(pkginfo.name) if pkginfo.name else None
+    if not entry:
+        return
+    if entry.get("display_name"):
+        pkginfo.display_name = entry["display_name"]
+    if entry.get("summary"):
+        pkginfo.summary = entry["summary"]
+    if entry.get("description"):
+        pkginfo.description = entry["description"]
+    if entry.get("keywords"):
+        pkginfo.keywords = entry["keywords"]
+    if entry.get("categories"):
+        pkginfo.appstream_categories = list(entry["categories"])
+    if entry.get("homepage_url"):
+        pkginfo.homepage_url = entry["homepage_url"]
+    if entry.get("developer_name"):
+        pkginfo.developer_name = entry["developer_name"]
+    icons = {}
+    if entry.get("icon_id"):
+        icons["id"] = entry["icon_id"]
+    icons.update(entry.get("icons") or {})
+    if icons:
+        pkginfo.icon = icons
+
+
 def process_full_apt_cache(cache):
     """
     Build the app catalog from PackageKit and mark installed state.
@@ -168,6 +480,7 @@ def process_full_apt_cache(cache):
     """
     sections = {}
     client = _get_pk_client()
+    enrichment = _load_appstream_enrichment()
 
     _refresh_installed_cache()
     with _installed_lock:
@@ -189,6 +502,7 @@ def process_full_apt_cache(cache):
                 pkginfo.version = pkg.get_version() or ""
                 pkginfo.arch = pkg.get_arch() or ""
                 pkginfo.installed = name in installed
+                _apply_appstream_enrichment(pkginfo, enrichment)
                 cache[pkginfo.pkg_hash] = pkginfo
                 sections[pkginfo.pkg_hash] = {"packages": 1.0}
     except Exception as e:
@@ -197,6 +511,7 @@ def process_full_apt_cache(cache):
             pkginfo = AptPkgInfo(pkg_hash=add_prefix(name), name=name)
             pkginfo.display_name = capitalize(name)
             pkginfo.installed = True
+            _apply_appstream_enrichment(pkginfo, enrichment)
             cache[pkginfo.pkg_hash] = pkginfo
             sections[pkginfo.pkg_hash] = {"packages": 1.0}
 
