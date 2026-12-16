@@ -44,6 +44,7 @@ from installer import installer
 from installer import dialogs
 from installer.pkgInfo import (is_native_pkg_hash, is_flatpak_pkg_hash,
                                normalize_native_pkg_hash)
+from installer.settings import get_settings
 import prefs
 import reviews
 import housekeeping
@@ -698,23 +699,9 @@ class Application(Gtk.Application):
         self._cache_refresh_retried = False
         self.start_time = time.time()
 
-        class _DummySettings:
-            def get_boolean(self, k, default=False): return False
-            def get_string(self, k): return ""
-            def get_strv(self, k): return []
-            def get_int(self, k): return 0
-            def set_boolean(self, k, v): pass
-            def set_string(self, k, v): pass
-            def set_strv(self, k, v): pass
-            def set_int(self, k, v): pass
-            def connect(self, *a, **k): return 0
-        schema_id = "com.linuxmint.install"
-        try:
-            source = Gio.SettingsSchemaSource.get_default()
-            schema = source.lookup(schema_id, True) if source else None
-            self.settings = Gio.Settings(schema_id=schema_id) if schema is not None else _DummySettings()
-        except Exception:
-            self.settings = _DummySettings()
+        # Own schema -> legacy Mint schema -> persistent JSON fallback
+        # (see installer/settings.py). Defaults match the Mint schema.
+        self.settings = get_settings()
         self.arch = platform.machine()
 
         print("MintInstall: Detected system architecture: '%s'" % self.arch)

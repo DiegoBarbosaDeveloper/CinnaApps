@@ -3,8 +3,15 @@
 import gettext
 from gi.repository import Gtk
 
-# GSettings schema - keep mint schema name for now (works on Mint/Ubuntu if installed)
-SCHEMA_ID = "com.linuxmint.install"
+# GSettings schema used by the XApp widgets below. Prefer MultiShop's
+# own schema when it is the active backend; fall back to Mint's legacy
+# schema (the widgets only exist where XApp is present, i.e. Mint,
+# where the legacy schema is installed).
+try:
+    from installer.settings import active_schema_id
+    SCHEMA_ID = active_schema_id() or "com.linuxmint.install"
+except Exception:
+    SCHEMA_ID = "com.linuxmint.install"
 
 SEARCH_IN_SUMMARY = "search-in-summary"
 SEARCH_IN_DESCRIPTION = "search-in-description"

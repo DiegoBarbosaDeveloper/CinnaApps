@@ -10,6 +10,7 @@ from gi.repository import GLib, GObject, Gio, Gtk
 
 from . import cache, _flatpak, _apt, dialogs
 from .pkgInfo import is_native_pkg_hash, is_flatpak_pkg_hash
+from .settings import get_settings
 from .misc import print_timing, check_ml, debug, warn
 
 PKG_TYPE_ALL = None
@@ -232,40 +233,9 @@ class Installer(GObject.Object):
         self.startup_timer = time.time()
 
     def _ensure_settings(self):
-        """Load GSettings with a safe fallback when schema is unavailable."""
-        if getattr(self, "settings", None) is not None:
-            return
-
-        class _DummySettings:
-            def get_boolean(self, k, default=False):
-                return False
-            def get_string(self, k):
-                return ""
-            def get_strv(self, k):
-                return []
-            def get_int(self, k):
-                return 0
-            def set_boolean(self, k, v):
-                pass
-            def set_string(self, k, v):
-                pass
-            def set_strv(self, k, v):
-                pass
-            def set_int(self, k, v):
-                pass
-            def connect(self, *a, **k):
-                return 0
-
-        schema_id = "com.linuxmint.install"
-        try:
-            source = Gio.SettingsSchemaSource.get_default()
-            schema = source.lookup(schema_id, True) if source else None
-            if schema is not None:
-                self.settings = Gio.Settings(schema_id=schema_id)
-            else:
-                self.settings = _DummySettings()
-        except Exception:
-            self.settings = _DummySettings()
+        """Load shared settings (own schema, legacy Mint schema, or JSON fallback)."""
+        if getattr(self, "settings", None) is None:
+            self.settings = get_settings()
 
     def _get_flatpak_status(self):
         try:
