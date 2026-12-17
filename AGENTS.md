@@ -19,7 +19,7 @@ CinnaInstaller (suite **CinnaApps**) es un fork/adaptación de `mintinstall` (Li
 - Identidad de marca centralizada en `installer/branding.py` (nombre, app-id, schema, rutas XDG).
 - Hay compatibilidad/dev parcial: guards para XApp, schema GSettings de Mint y carga local de `.glade`.
 - Se conservan a propósito el prefijo persistido `apt:`/`fp:`, el alias `AptPkgInfo = NativePkgInfo` y algunos servicios/rutas de Mint; los iconos propios ya son `cinna-*`.
-- Upstream `linuxmint/mintinstall` conectado vía remote `upstream` (solo lectura, sin push): sync manual y **selectivo** con `scripts/upstream-sync.sh`; baseline en `docs/upstream-baseline.txt` y flujo completo en `docs/upstream-sync.md`. Nunca mergear directo: el fork es snapshot sin historia compartida y este repo es sha256 (upstream sha1 ⇒ fetch directo imposible, se usa mirror bare en caché).
+- Upstreams `linuxmint/mintinstall` y `linuxmint/mintupdate` conectados vía remotes `upstream`/`upstream-mintupdate` (solo lectura, sin push): cada app (`cinna-installer/`, `cinna-updater/`) es espejo del árbol completo de su upstream, con sync manual y **selectivo por área** vía `scripts/upstream-sync.sh`; baselines en `docs/upstream-baseline.txt` y `docs/updater-baseline.txt`, flujo completo en `docs/upstream-sync.md`. Nunca mergear directo: los forks son snapshots sin historia compartida y este repo es sha256 (upstreams sha1 ⇒ fetch directo imposible, se usan mirrors bare en caché).
 
 ## Estructura clave
 - `cinna-installer/usr/bin/cinna-installer` -> launcher de desarrollo.

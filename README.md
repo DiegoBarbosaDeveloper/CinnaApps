@@ -96,10 +96,10 @@ El seguimiento de pendientes está en [`BACKLOG.md`](./BACKLOG.md).
 
 ## Sincronización con upstream
 
-CinnaInstaller sigue a [`linuxmint/mintinstall`](https://github.com/linuxmint/mintinstall) vía un remote `upstream` de solo lectura y sync **manual y selectivo** (diff por archivo + port, nunca merge directo). La baseline sincronizada vive en `docs/upstream-baseline.txt` y el flujo completo —mapeo de rutas, criterios de port y limitación sha256/sha1— en [`docs/upstream-sync.md`](./docs/upstream-sync.md). Para ver novedades:
+CinnaInstaller sigue a [`linuxmint/mintinstall`](https://github.com/linuxmint/mintinstall) y CinnaUpdater a [`linuxmint/mintupdate`](https://github.com/linuxmint/mintupdate), cada uno como espejo del árbol raíz completo de su upstream (no solo `usr/`), vía remotes de solo lectura y sync **manual y selectivo** por área (diff por archivo + port, nunca merge directo). Las baselines viven en `docs/upstream-baseline.txt` y `docs/updater-baseline.txt`; el flujo completo —mapeo por área, criterios de port y limitación sha256/sha1— está en [`docs/upstream-sync.md`](./docs/upstream-sync.md). Para ver novedades:
 
 ```bash
-./scripts/upstream-sync.sh            # o --stat para diffstat por commit
+./scripts/upstream-sync.sh            # ambas apps; o installer|updater, --stat
 ```
 
 ## Licencia y atribución
