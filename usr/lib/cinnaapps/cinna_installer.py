@@ -22,7 +22,6 @@ from operator import attrgetter
 
 import gi
 from gi.repository import GLib
-GLib.set_prgname("multishop")
 
 gi.require_version('Gtk', '3.0')
 try:
@@ -42,6 +41,7 @@ except Exception:
 
 from installer import installer
 from installer import dialogs
+from installer import branding
 from installer.pkgInfo import (is_native_pkg_hash, is_flatpak_pkg_hash,
                                normalize_native_pkg_hash)
 from installer.settings import get_settings
@@ -52,7 +52,8 @@ from misc import print_timing, networking_available
 import imaging
 from screenshot_window import ScreenshotWindow
 
-logger = logging.getLogger("multishop.mintinstall")
+GLib.set_prgname(branding.EXECUTABLE)
+logger = logging.getLogger(branding.LOG_NAME + ".cinna_installer")
 
 
 from math import pi
@@ -74,21 +75,21 @@ PACKAGE_TYPE_COMBO_SUMMARY = 2
 PACKAGE_TYPE_COMBO_ICON_NAME = 3
 PACKAGE_TYPE_COMBO_PKGINFO = 4
 
-# Don't let mintinstall run as root
+# Don't let CinnaInstaller run as root
 if os.getuid() == 0:
     logger.error("The software manager should not be run as root. Please run it in user mode.")
     sys.exit(1)
 
 # i18n
-APP = 'mintinstall'
+APP = branding.GETTEXT_DOMAIN
 
 def _resolve_locale_dir():
     """Pick the first existing locale directory for this distro.
 
     Why: the legacy Mint path does not exist elsewhere; fall back to
-    MultiShop's own locale dir, then the generic system dir.
+    CinnaApps' own locale dir, then the generic system dir.
     """
-    for candidate in ("/usr/share/multishop/locale", "/usr/share/locale",
+    for candidate in ("/usr/share/cinnaapps/locale", "/usr/share/locale",
                       "/usr/share/linuxmint/locale"):
         if os.path.isdir(candidate):
             return candidate
@@ -102,13 +103,13 @@ _ = gettext.gettext
 
 try:
     import setproctitle
-    setproctitle.setproctitle("multishop")
+    setproctitle.setproctitle(branding.EXECUTABLE)
 except Exception:
     pass
 
 libdir = os.path.dirname(os.path.abspath(__file__))
-_local_share = os.path.normpath(os.path.join(libdir, "..", "..", "share", "multishop"))
-SHARE_DIR = _local_share if os.path.isdir(_local_share) else "/usr/share/multishop"
+_local_share = os.path.normpath(os.path.join(libdir, "..", "..", "share", branding.CONFIG_DIR_NAME))
+SHARE_DIR = _local_share if os.path.isdir(_local_share) else "/usr/share/" + branding.CONFIG_DIR_NAME
 
 _icon_theme = Gtk.IconTheme.get_default()
 if _icon_theme is not None:
@@ -137,8 +138,8 @@ ALIASES['whatsapp-desktop'] = "WhatsApp"
 ALIASES['wine-installer'] = "Wine"
 
 _data_candidates = [
-    os.path.join(libdir, "apt_flatpak_match_data.info"),
-    "/usr/lib/multishop/apt_flatpak_match_data.info",
+    os.path.join(libdir, "native_flatpak_match_data.info"),
+    "/usr/lib/cinnaapps/native_flatpak_match_data.info",
 ]
 match_data = {"apt_flatpak_matches": {}}
 for _p in _data_candidates:
@@ -154,8 +155,8 @@ FLATPAK_EQUIVS = NATIVE_TO_FLATPAK
 DEB_EQUIVS = FLATPAK_TO_NATIVE
 
 pkg_tile_ui_candidates = [
-    os.path.join(SHARE_DIR, "mintinstall.gresource"),
-    "/usr/share/multishop/mintinstall.gresource",
+    os.path.join(SHARE_DIR, "cinna-installer.gresource"),
+    "/usr/share/cinnaapps/cinna-installer.gresource",
 ]
 for _p in pkg_tile_ui_candidates:
     if os.path.exists(_p):
@@ -439,7 +440,7 @@ class BannerTile(Gtk.FlowBoxChild):
         if self.is_flatpak:
             box_flatpak = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
             box_flatpak.get_style_context().add_provider(style_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
-            box_flatpak.pack_start(Gtk.Image.new_from_icon_name("mintinstall-package-flatpak-symbolic", Gtk.IconSize.MENU), False, False, 0)
+            box_flatpak.pack_start(Gtk.Image.new_from_icon_name("cinna-package-flatpak-symbolic", Gtk.IconSize.MENU), False, False, 0)
             label_flatpak = Gtk.Label(label="Flathub")
             label_flatpak.set_name("BannerFlatpakLabel")
             label_flatpak.get_style_context().add_provider(style_provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
@@ -524,7 +525,7 @@ class PackageTile(Gtk.FlowBoxChild):
                 if remote_info is None:
                     self.package_type_name.set_label(self.pkginfo.remote.capitalize())
 
-                self.package_type_emblem.set_from_icon_name("mintinstall-package-flatpak-symbolic", Gtk.IconSize.MENU)
+                self.package_type_emblem.set_from_icon_name("cinna-package-flatpak-symbolic", Gtk.IconSize.MENU)
                 self.package_type_box.show()
                 self.package_type_box.set_tooltip_text(_("This package is a Flatpak"))
             else:
@@ -548,7 +549,7 @@ class PackageTile(Gtk.FlowBoxChild):
         self.installed = self.installer.pkginfo_is_installed(self.pkginfo)
 
         if self.installed:
-            self.installed_mark.set_from_icon_name("mintinstall-installed", Gtk.IconSize.MENU)
+            self.installed_mark.set_from_icon_name("cinna-installed", Gtk.IconSize.MENU)
         else:
             self.installed_mark.clear()
 
@@ -631,7 +632,7 @@ class SubcategoryFlowboxChild(Gtk.FlowBoxChild):
         cat_icon = category.icon_name
         if is_all:
             cat_name = _("All")
-            cat_icon = "mintinstall-all-symbolic"
+            cat_icon = "cinna-all-symbolic"
 
         self.button = Gtk.ToggleButton(active=active)
 
@@ -674,7 +675,7 @@ def _load_builder(filename):
     """Load a Gtk.Builder from gresource when available, else from local/share files."""
     builder = Gtk.Builder()
     try:
-        builder.add_from_resource("/com/multishop/" + filename)
+        builder.add_from_resource(branding.RESOURCE_PREFIX + "/" + filename)
         return builder
     except Exception:
         pass
@@ -682,7 +683,7 @@ def _load_builder(filename):
     if os.path.exists(local):
         builder.add_from_file(local)
         return builder
-    builder.add_from_file("/usr/share/multishop/" + filename)
+    builder.add_from_file("/usr/share/" + branding.CONFIG_DIR_NAME + "/" + filename)
     return builder
 
 class Application(Gtk.Application):
@@ -697,7 +698,7 @@ class Application(Gtk.Application):
     PAGE_PREFS = "prefs"
 
     def __init__(self):
-        super(Application, self).__init__(application_id='com.linuxmint.mintinstall',
+        super(Application, self).__init__(application_id=branding.APP_ID,
                                           flags=Gio.ApplicationFlags.HANDLES_OPEN | Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
 
         self.gui_ready = False
@@ -899,7 +900,7 @@ class Application(Gtk.Application):
             return
 
         # Build the GUI
-        self.builder = _load_builder("mintinstall.glade")
+        self.builder = _load_builder("cinna-installer.glade")
 
         self.main_window = self.builder.get_object("main_window")
         imaging.set_scale_widget(self.main_window)
@@ -907,7 +908,7 @@ class Application(Gtk.Application):
         GLib.set_application_name(_("Software Manager"))
         self.set_default_window_size()
 
-        self.main_window.set_icon_name("mintinstall")
+        self.main_window.set_icon_name(branding.EXECUTABLE)
         self.main_window.connect("delete_event", self.close_application)
         self.main_window.connect("key-press-event", self.on_keypress)
         self.main_window.connect("button-press-event", self.on_buttonpress)
@@ -1844,8 +1845,8 @@ class Application(Gtk.Application):
         file = Gio.File.new_for_path(screenshot.path)
 
         try:
-            info = file.query_info("metadata::mintinstall-screenshot-source-url", Gio.FileQueryInfoFlags.NONE, None)
-            url = info.get_attribute_string("metadata::mintinstall-screenshot-source-url")
+            info = file.query_info("metadata::cinnaapps-screenshot-source-url", Gio.FileQueryInfoFlags.NONE, None)
+            url = info.get_attribute_string("metadata::cinnaapps-screenshot-source-url")
             if url is not None:
                 return url
         except GLib.Error as e:
@@ -1985,7 +1986,7 @@ class Application(Gtk.Application):
         dlg = Gtk.AboutDialog()
         dlg.set_transient_for(self.main_window)
         dlg.set_title(_("About"))
-        dlg.set_program_name("mintinstall")
+        dlg.set_program_name(branding.APP_NAME)
         dlg.set_comments(_("Software Manager"))
         try:
             with open('/usr/share/common-licenses/GPL', 'r') as h:
@@ -1995,8 +1996,8 @@ class Application(Gtk.Application):
             logger.warning("Could not read GPL license text: %s", e)
 
         dlg.set_version("__DEB_VERSION__")
-        dlg.set_icon_name("mintinstall")
-        dlg.set_logo_icon_name("mintinstall")
+        dlg.set_icon_name(branding.EXECUTABLE)
+        dlg.set_logo_icon_name(branding.EXECUTABLE)
 
         def close(w, res):
             if res == Gtk.ResponseType.CANCEL or res == Gtk.ResponseType.DELETE_EVENT:
@@ -2139,128 +2140,128 @@ class Application(Gtk.Application):
 
         self.active_tasks_category = Category(_("Currently working on the following packages"), None, None)
 
-        self.flatpak_category = Category("Flatpak", None, self.categories, "mintinstall-package-flatpak-symbolic")
+        self.flatpak_category = Category("Flatpak", None, self.categories, "cinna-package-flatpak-symbolic")
 
         # INTERNET
-        category = Category(_("Internet"), None, self.categories, "mintinstall-web-symbolic")
+        category = Category(_("Internet"), None, self.categories, "cinna-web-symbolic")
 
-        subcat = Category(_("Web"), category, self.categories, "mintinstall-web-symbolic")
+        subcat = Category(_("Web"), category, self.categories, "cinna-web-symbolic")
         self.sections["web"] = subcat
         self.sections["net"] = subcat
         subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "internet-web.list"))
 
-        subcat = Category(_("Email"), category, self.categories, "mintinstall-email-symbolic")
+        subcat = Category(_("Email"), category, self.categories, "cinna-email-symbolic")
         self.sections["mail"] = subcat
         subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "internet-email.list"))
 
-        subcat = Category(_("Chat"), category, self.categories, "mintinstall-chat-symbolic")
+        subcat = Category(_("Chat"), category, self.categories, "cinna-chat-symbolic")
         subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "internet-chat.list"))
 
-        subcat = Category(_("File sharing"), category, self.categories, "mintinstall-share-symbolic")
+        subcat = Category(_("File sharing"), category, self.categories, "cinna-share-symbolic")
         subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "internet-filesharing.list"))
 
         self.root_categories[category.name] = category
 
         # SOUND AND VIDEO
-        category = Category(_("Sound and video"), None, self.categories, "mintinstall-music-symbolic")
+        category = Category(_("Sound and video"), None, self.categories, "cinna-music-symbolic")
         category.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "sound-video.list"))
-        subcat = Category(_("Sound"), category, self.categories, "mintinstall-music-symbolic")
+        subcat = Category(_("Sound"), category, self.categories, "cinna-music-symbolic")
         self.sections["sound"] = subcat
-        subcat = Category(_("Video"), category, self.categories, "mintinstall-video-symbolic")
+        subcat = Category(_("Video"), category, self.categories, "cinna-video-symbolic")
         self.sections["video"] = subcat
         self.root_categories[category.name] = category
 
         # GRAPHICS
-        category = Category(_("Graphics"), None, self.categories, "mintinstall-drawing-symbolic")
+        category = Category(_("Graphics"), None, self.categories, "cinna-drawing-symbolic")
         self.sections["graphics"] = category
         category.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "graphics.list"))
 
-        subcat = Category(_("3D"), category, self.categories, "mintinstall-3d-symbolic")
+        subcat = Category(_("3D"), category, self.categories, "cinna-3d-symbolic")
         subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "graphics-3d.list"))
-        subcat = Category(_("Drawing"), category, self.categories, "mintinstall-drawing-symbolic")
+        subcat = Category(_("Drawing"), category, self.categories, "cinna-drawing-symbolic")
         subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "graphics-drawing.list"))
-        subcat = Category(_("Photography"), category, self.categories, "mintinstall-photo-symbolic")
+        subcat = Category(_("Photography"), category, self.categories, "cinna-photo-symbolic")
         subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "graphics-photography.list"))
-        subcat = Category(_("Publishing"), category, self.categories, "mintinstall-publishing-symbolic")
+        subcat = Category(_("Publishing"), category, self.categories, "cinna-publishing-symbolic")
         subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "graphics-publishing.list"))
-        subcat = Category(_("Scanning"), category, self.categories, "mintinstall-scanning-symbolic")
+        subcat = Category(_("Scanning"), category, self.categories, "cinna-scanning-symbolic")
         subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "graphics-scanning.list"))
-        subcat = Category(_("Viewers"), category, self.categories, "mintinstall-viewers-symbolic")
+        subcat = Category(_("Viewers"), category, self.categories, "cinna-viewers-symbolic")
         subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "graphics-viewers.list"))
         self.root_categories[category.name] = category
 
         # OFFICE
-        category = Category(_("Office"), None, self.categories, "mintinstall-office-symbolic")
+        category = Category(_("Office"), None, self.categories, "cinna-office-symbolic")
         self.sections["office"] = category
         self.sections["editors"] = category
         self.root_categories[category.name] = category
 
         # GAMES
-        category = Category(_("Games"), None, self.categories, "mintinstall-games-symbolic")
+        category = Category(_("Games"), None, self.categories, "cinna-games-symbolic")
         self.sections["games"] = category
         category.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "games.list"))
 
-        subcat = Category(_("Board games"), category, self.categories, "mintinstall-board-symbolic")
+        subcat = Category(_("Board games"), category, self.categories, "cinna-board-symbolic")
         subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "games-board.list"))
-        subcat = Category(_("First-person"), category, self.categories, "mintinstall-fps-symbolic")
+        subcat = Category(_("First-person"), category, self.categories, "cinna-fps-symbolic")
         subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "games-fps.list"))
-        subcat = Category(_("Real-time strategy"), category, self.categories, "mintinstall-rts-symbolic")
+        subcat = Category(_("Real-time strategy"), category, self.categories, "cinna-rts-symbolic")
         subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "games-rts.list"))
-        subcat = Category(_("Turn-based strategy"), category, self.categories, "mintinstall-tbs-symbolic")
+        subcat = Category(_("Turn-based strategy"), category, self.categories, "cinna-tbs-symbolic")
         subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "games-tbs.list"))
-        subcat = Category(_("Emulators"), category, self.categories, "mintinstall-emulator-symbolic")
+        subcat = Category(_("Emulators"), category, self.categories, "cinna-emulator-symbolic")
         subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "games-emulators.list"))
-        subcat = Category(_("Simulation and racing"), category, self.categories, "mintinstall-sim-symbolic")
+        subcat = Category(_("Simulation and racing"), category, self.categories, "cinna-sim-symbolic")
         subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "games-simulations.list"))
         self.root_categories[category.name] = category
 
         # ACCESSORIES
-        category = Category(_("Accessories"), None, self.categories, "mintinstall-accessories-symbolic")
+        category = Category(_("Accessories"), None, self.categories, "cinna-accessories-symbolic")
         self.sections["accessories"] = category
         self.sections["utils"] = category
         self.root_categories[category.name] = category
 
         # SYSTEM TOOLS
-        category = Category(_("System tools"), None, self.categories, "mintinstall-system-symbolic")
+        category = Category(_("System tools"), None, self.categories, "cinna-system-symbolic")
         self.sections["system"] = category
         self.sections["admin"] = category
         category.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "system-tools.list"))
         self.root_categories[category.name] = category
 
         # FONTS
-        category = Category(_("Fonts"), None, self.categories, "mintinstall-fonts-symbolic")
+        category = Category(_("Fonts"), None, self.categories, "cinna-fonts-symbolic")
         self.sections["fonts"] = category
         category.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "fonts.list"))
         self.root_categories[category.name] = category
 
         # EDUCATION
-        category = Category(_("Science and Education"), None, self.categories, "mintinstall-science-symbolic")
-        subcat = Category(_("Science"), category, self.categories, "mintinstall-science-symbolic")
+        category = Category(_("Science and Education"), None, self.categories, "cinna-science-symbolic")
+        subcat = Category(_("Science"), category, self.categories, "cinna-science-symbolic")
         self.sections["science"] = subcat
-        subcat = Category(_("Maths"), category, self.categories, "mintinstall-maths-symbolic")
+        subcat = Category(_("Maths"), category, self.categories, "cinna-maths-symbolic")
         self.sections["math"] = subcat
-        subcat = Category(_("Education"), category, self.categories, "mintinstall-education-symbolic")
+        subcat = Category(_("Education"), category, self.categories, "cinna-education-symbolic")
         self.sections["education"] = subcat
-        subcat = Category(_("Electronics"), category, self.categories, "mintinstall-electronic-symbolic")
+        subcat = Category(_("Electronics"), category, self.categories, "cinna-electronic-symbolic")
         self.sections["electronics"] = subcat
         category.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "education.list"))
         self.root_categories[category.name] = category
 
         # PROGRAMMING
-        category = Category(_("Programming"), None, self.categories, "mintinstall-programming-symbolic")
+        category = Category(_("Programming"), None, self.categories, "cinna-programming-symbolic")
         self.sections["devel"] = category
-        subcat = Category(_("Java"), category, self.categories, "mintinstall-java-symbolic")
+        subcat = Category(_("Java"), category, self.categories, "cinna-java-symbolic")
         self.sections["java"] = subcat
-        subcat = Category(_("PHP"), category, self.categories, "mintinstall-php-symbolic")
+        subcat = Category(_("PHP"), category, self.categories, "cinna-php-symbolic")
         self.sections["php"] = subcat
-        subcat = Category(_("Python"), category, self.categories, "mintinstall-python-symbolic")
+        subcat = Category(_("Python"), category, self.categories, "cinna-python-symbolic")
         self.sections["python"] = subcat
         subcat = Category(_("Essentials"), category, self.categories, "xsi-favorites-app-symbolic")
         subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "development-essentials.list"))
         self.root_categories[category.name] = category
 
         # ALL
-        self.all_category = Category(_("All Applications"), None, self.categories, "mintinstall-all-symbolic")
+        self.all_category = Category(_("All Applications"), None, self.categories, "cinna-all-symbolic")
         for cat in self.categories:
             self.all_category.matchingPackages.extend(cat.matchingPackages)
         sorted(self.all_category.matchingPackages)
@@ -2296,8 +2297,8 @@ class Application(Gtk.Application):
             fp_hashes = []
 
         try:
-            native_cache = installer._apt.get_native_cache()
-            native_hashes = [installer._apt.make_pkg_hash(pkg) for pkg in native_cache if pkg.installed]
+            native_cache = installer._native.get_native_cache()
+            native_hashes = [installer._native.make_pkg_hash(pkg) for pkg in native_cache if pkg.installed]
         except Exception:
             native_hashes = []
         return native_hashes + fp_hashes
@@ -2874,7 +2875,7 @@ class Application(Gtk.Application):
             for remote in self.installer.list_flatpak_remotes():
                 row_pkginfo = self.installer.find_pkginfo(a_flatpak.name, installer.PKG_TYPE_FLATPAK, remote=remote.name)
                 if row_pkginfo:
-                    row = [i, _("Flatpak (%s)") % remote.title, remote.summary, "mintinstall-package-flatpak-symbolic", row_pkginfo]
+                    row = [i, _("Flatpak (%s)") % remote.title, remote.summary, "cinna-package-flatpak-symbolic", row_pkginfo]
                     iter = self.package_type_store.append(row)
                     if pkginfo == row_pkginfo:
                         to_use_iter = iter
@@ -3135,7 +3136,7 @@ class Application(Gtk.Application):
             else:
                 action_button_label = _("Install")
                 if is_flatpak_pkg_hash(pkginfo.pkg_hash):
-                    action_button_icon = "mintinstall-package-flatpak-symbolic"
+                    action_button_icon = "cinna-package-flatpak-symbolic"
                 else:
                     action_button_icon = "linuxmint-logo-badge-symbolic"
 

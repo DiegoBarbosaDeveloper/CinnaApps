@@ -7,23 +7,25 @@ from concurrent.futures import ThreadPoolExecutor
 
 from gi.repository import GObject, Gtk, GLib, Gio, Gdk, GdkPixbuf
 
-SCREENSHOT_DIR = os.path.join(GLib.get_user_cache_dir(), "mintinstall", "screenshots")
+from installer import branding
+
+SCREENSHOT_DIR = os.path.join(GLib.get_user_cache_dir(), branding.CACHE_DIR_NAME, "screenshots")
 FLATHUB_MEDIA_BASE_URL = "https://dl.flathub.org/media/"
 DEBIAN_SCREENSHOTS_API_URL = "https://screenshots.debian.net/json/package/%s"
 MAX_SCREENSHOTS = 4
 
 def _fallback_package_icon_path():
-    """Resolve the fallback package icon shipped with MultiShop.
+    """Resolve the fallback package icon shipped with CinnaApps.
 
     Why: the hardcoded Mint path does not exist on Fedora/other distros,
     so every icon-less package repeatedly failed to load it (log spam
     and missing icons). Prefer the local share tree (dev mode), then
-    the installed MultiShop path, then the legacy Mint path.
+    the installed CinnaApps path, then the legacy Mint path.
     """
     libdir = os.path.dirname(os.path.abspath(__file__))
     candidates = (
-        os.path.normpath(os.path.join(libdir, "..", "..", "share", "multishop", "data", "fallback-package-icon.svg")),
-        "/usr/share/multishop/data/fallback-package-icon.svg",
+        os.path.normpath(os.path.join(libdir, "..", "..", "share", "cinnaapps", "data", "fallback-package-icon.svg")),
+        "/usr/share/cinnaapps/data/fallback-package-icon.svg",
         "/usr/share/linuxmint/mintinstall/data/fallback-package-icon.svg",
     )
     for candidate in candidates:
@@ -42,7 +44,7 @@ SCREENSHOT_WIDTH = 624
 
 MAX_THREADS = 2
 
-threadpool = ThreadPoolExecutor(max_workers=MAX_THREADS, thread_name_prefix="mintinstall-images")
+threadpool = ThreadPoolExecutor(max_workers=MAX_THREADS, thread_name_prefix="cinnaapps-images")
 icon_surface_cache = {}
 scale_widget = None
 
@@ -327,7 +329,7 @@ class ScreenshotDownloader():
 
         file = Gio.File.new_for_path(path)
         info = Gio.FileInfo.new()
-        info.set_attribute_string("metadata::mintinstall-screenshot-source-url", source_url)
+        info.set_attribute_string("metadata::cinnaapps-screenshot-source-url", source_url)
         try:
             file.set_attributes_from_info(info, Gio.FileQueryInfoFlags.NONE, None)
         except GLib.Error as e:

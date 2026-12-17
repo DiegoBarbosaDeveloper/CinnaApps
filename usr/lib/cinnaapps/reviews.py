@@ -11,17 +11,20 @@ from pathlib import Path
 from gi.repository import GLib, GObject
 
 from misc import print_timing
+from installer import branding
 
-logger = logging.getLogger("multishop.reviews")
+logger = logging.getLogger(branding.LOG_NAME + ".reviews")
 
-REVIEWS_CACHE = os.path.join(GLib.get_user_cache_dir(), "mintinstall", "reviews.json")
+REVIEWS_CACHE = os.path.join(GLib.get_user_cache_dir(), branding.CACHE_DIR_NAME, "reviews.json")
 
 # Reviews come from Linux Mint's community service and are keyed by
 # Deb package names. On non-Debian distros (no apt) they cannot match
 # anything, so skip the network update entirely there (a previously
 # downloaded local cache, if any, is still loaded). Force-disable
-# with MULTISHOP_NO_REVIEWS=1.
+# with CINNAAPPS_NO_REVIEWS=1 (the pre-rebrand MULTISHOP_NO_REVIEWS is
+# still honored).
 REVIEWS_ENABLED = (shutil.which("apt-get") is not None
+                   and not os.environ.get("CINNAAPPS_NO_REVIEWS")
                    and not os.environ.get("MULTISHOP_NO_REVIEWS"))
 
 class Review(object):

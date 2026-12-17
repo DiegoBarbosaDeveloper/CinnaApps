@@ -8,7 +8,7 @@ import gi
 gi.require_version('Gtk', '3.0')
 from gi.repository import GLib, GObject, Gio, Gtk
 
-from . import cache, _flatpak, _apt, dialogs
+from . import cache, _flatpak, _native, dialogs
 from .pkgInfo import is_native_pkg_hash, is_flatpak_pkg_hash
 from .settings import get_settings
 from .misc import print_timing, check_ml, debug, warn
@@ -248,7 +248,7 @@ class Installer(GObject.Object):
 
             return True
         except:
-            warn("No flatpak support, install flatpak and gir1.2-flatpak-1.0 and restart mintinstall to enable it.")
+            warn("No flatpak support, install flatpak and gir1.2-flatpak-1.0 and restart CinnaInstaller to enable it.")
 
         return False
 
@@ -417,7 +417,7 @@ class Installer(GObject.Object):
         task.as_pkg = self.get_appstream_pkg_for_pkginfo(pkginfo)
 
         if is_native_pkg_hash(pkginfo.pkg_hash):
-            _apt.select_packages(task)
+            _native.select_packages(task)
         else:
             _flatpak.select_packages(task)
 
@@ -505,7 +505,7 @@ class Installer(GObject.Object):
         """
         if self.inited:
             if is_native_pkg_hash(pkginfo.pkg_hash):
-                return _apt.pkginfo_is_installed(pkginfo)
+                return _native.pkginfo_is_installed(pkginfo)
             elif self.have_flatpak and is_flatpak_pkg_hash(pkginfo.pkg_hash):
                 return _flatpak.pkginfo_is_installed(pkginfo)
 
@@ -528,7 +528,7 @@ class Installer(GObject.Object):
         display info for packages.
         """
         # Open the native cache while we're in a thread.
-        _apt.get_native_cache()
+        _native.get_native_cache()
 
         if self.have_flatpak:
             _flatpak.initialize_appstream(cb=self.on_appstream_loaded)
@@ -549,7 +549,7 @@ class Installer(GObject.Object):
         backend_component = None
 
         if is_native_pkg_hash(pkginfo.pkg_hash):
-            backend_component = _apt.search_for_pkginfo_native_pkg(pkginfo)
+            backend_component = _native.search_for_pkginfo_native_pkg(pkginfo)
         else:
             backend_component = _flatpak.search_for_pkginfo_appstream_package(pkginfo)
 
@@ -754,7 +754,7 @@ class Installer(GObject.Object):
 
     def _native_post_task_update_thread(self, task):
         """Refresh native installed state after a task, then notify the client."""
-        _apt.sync_cache_installed_states()
+        _native.sync_cache_installed_states()
 
         # This needs to be called after reloading the native cache, otherwise our installed
         # apps don't update correctly

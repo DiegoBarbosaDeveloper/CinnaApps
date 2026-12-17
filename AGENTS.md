@@ -1,7 +1,7 @@
-# AGENTS.md - MultiShop
+# AGENTS.md - CinnaInstaller
 
 ## Objetivo
-MultiShop es un fork/adaptación de `mintinstall` (Linux Mint Software Manager) para funcionar en múltiples distros.
+CinnaInstaller (suite **CinnaApps**) es un fork/adaptación de `mintinstall` (Linux Mint Software Manager) para funcionar en múltiples distros con Cinnamon.
 
 - Backend nativo: **PackageKit** (`PackageKitGlib`). **NO** usar `python-apt`, `aptdaemon` ni `aptkit`.
 - Backend secundario: **Flatpak** (mantener).
@@ -12,26 +12,29 @@ MultiShop es un fork/adaptación de `mintinstall` (Linux Mint Software Manager) 
 - Respetar el orden del backlog: primero estabilizar el MVP (nativos + Flatpak).
 - Al completar una tarea, actualizar `BACKLOG.md` (`[x]` + nota corta/fecha si aplica).
 
-## Estado actual (MVP en progreso)
-- UI importada de `mintinstall` en `usr/lib/multishop/`.
-- Backend embebido desde `mintcommon` en `usr/lib/multishop/installer/`.
-- `installer/_apt.py` fue reescrito a PackageKit (se conserva el nombre por compatibilidad interna).
+## Estado actual (MVP funcional, en rebrand)
+- UI importada de `mintinstall` en `usr/lib/cinnaapps/`.
+- Backend embebido desde `mintcommon` en `usr/lib/cinnaapps/installer/`.
+- `installer/_native.py` es el backend nativo PackageKit (real APT no se usa).
+- Identidad de marca centralizada en `installer/branding.py` (nombre, app-id, schema, rutas XDG).
 - Hay compatibilidad/dev parcial: guards para XApp, schema GSettings de Mint y carga local de `.glade`.
+- Se conservan a propósito el prefijo persistido `apt:`/`fp:`, el alias `AptPkgInfo = NativePkgInfo` y algunos servicios/rutas de Mint; los iconos propios ya son `cinna-*`.
 
 ## Estructura clave
-- `usr/bin/multishop` -> launcher de desarrollo.
-- `usr/lib/multishop/mintinstall.py` -> UI principal (GTK3).
-- `usr/lib/multishop/installer/` -> backend:
-  - `_apt.py` = backend nativo PackageKit (no APT real)
+- `usr/bin/cinna-installer` -> launcher de desarrollo.
+- `usr/lib/cinnaapps/cinna_installer.py` -> UI principal (GTK3).
+- `usr/lib/cinnaapps/installer/` -> backend:
+  - `_native.py` = backend nativo PackageKit (no APT real)
   - `_flatpak.py` = backend Flatpak
   - `installer.py` = orquestador de tareas
   - `cache.py` / `pkgInfo.py` = catálogo/modelo
   - `dialogs.py` = diálogos/progreso
-- `usr/share/multishop/` -> recursos (`.glade`, `.gresource.xml`).
+  - `branding.py` = identidad de la suite/app (fuente única)
+- `usr/share/cinnaapps/` -> recursos (`.glade`, `.gresource.xml`).
 
 ## Cómo ejecutar (dev)
 ```bash
-python3 usr/bin/multishop
+python3 usr/bin/cinna-installer
 ```
 Dependencias típicas (Fedora): `python3-gobject gtk3 PackageKit-glib flatpak`.
 
@@ -44,6 +47,7 @@ Dependencias típicas (Fedora): `python3-gobject gtk3 PackageKit-glib flatpak`.
   python3 -m py_compile <archivos_tocados>
   ```
 - Si falta una dependencia de entorno (XApp, schema GSettings, etc.), usar fallback seguro; no romper el arranque.
+- Mantener las rutas de datos previas al rebrand como fallback de lectura (caché `multishop`, schema `com.multishop.MultiShop`) para no perder catálogo ni preferencias.
 - No agregar reviews/ratings/screenshots hasta que el MVP esté sólido.
 
 ## Prioridades

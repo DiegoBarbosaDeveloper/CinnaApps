@@ -6,21 +6,28 @@ import threading
 
 from gi.repository import GLib, GObject
 
-from . import _apt
+from . import _native
 from . import _flatpak
+from . import branding
 from ._flatpak import FlatpakRemoteInfo
 from .pkgInfo import (FlatpakPkgInfo, NativePkgInfo, is_native_pkg_hash,
                       is_flatpak_pkg_hash)
 from .misc import print_timing, debug, warn
 from typing import Optional
 
-SYS_CACHE_PATH = "/var/cache/multishop/pkginfo.json"
-USER_CACHE_PATH = os.path.join(GLib.get_user_cache_dir(), "multishop", "pkginfo.json")
+SYS_CACHE_PATH = "/var/cache/%s/pkginfo.json" % branding.CACHE_DIR_NAME
+USER_CACHE_PATH = os.path.join(GLib.get_user_cache_dir(), branding.CACHE_DIR_NAME, "pkginfo.json")
+
+# Pre-rebrand cache locations. They are read when the new path has no
+# cache yet, so the first start after the rebrand doesn't spend minutes
+# regenerating the catalog; saves always go to the new path.
+PREVIOUS_SYS_CACHE_PATH = "/var/cache/multishop/pkginfo.json"
+PREVIOUS_USER_CACHE_PATH = os.path.join(GLib.get_user_cache_dir(), "multishop", "pkginfo.json")
 
 MAX_AGE = 7 * (60 * 60 * 24) # days
 
 # v4: persist pkginfo.installed (was dropped on save); regenerate once.
-# v5: regenerate after the PackageKit installed-info fix in _apt.py
+# v5: regenerate after the PackageKit installed-info fix in _native.py
 # (v4 caches marked every native package as installed on Fedora).
 # v6: canonical native hash prefix pk: (was legacy apt:); regenerate once.
 # v7: persist AppStream-enriched native fields; regenerate once.
@@ -149,26 +156,30 @@ class PkgCache(object):
             cache, flatpak_remote_infos = _flatpak.process_full_flatpak_installation(cache)
 
         if self.cache_content in ("a", None) or self.status == self.STATUS_EMPTY:
-            cache, sections = _apt.process_full_native_cache(cache)
+            cache, sections = _native.process_full_native_cache(cache)
 
         return cache, sections, flatpak_remote_infos
 
     def _get_best_load_path(self):
         # If a custom path is set, always regenerate the cache.
         if self.custom_cache_path is not None:
-            return None 
+            return None
+
+        # Read the pre-rebrand cache until a new one has been saved.
+        sys_cache = self._existing(SYS_CACHE_PATH, PREVIOUS_SYS_CACHE_PATH)
+        user_cache = self._existing(USER_CACHE_PATH, PREVIOUS_USER_CACHE_PATH)
 
         try:
-            sys_mtime = os.path.getmtime(SYS_CACHE_PATH)
+            sys_mtime = os.path.getmtime(sys_cache)
 
-            if ((time.time() - MAX_AGE) > sys_mtime) or not os.access(SYS_CACHE_PATH, os.R_OK):
+            if ((time.time() - MAX_AGE) > sys_mtime) or not os.access(sys_cache, os.R_OK):
                 debug("Installer: System pkgcache too old or not accessible, skipping")
                 sys_mtime = 0
         except OSError:
             sys_mtime = 0
 
         try:
-            user_mtime = os.path.getmtime(USER_CACHE_PATH)
+            user_mtime = os.path.getmtime(user_cache)
 
             if (time.time() - MAX_AGE) > user_mtime:
                 debug("Installer: User pkgcache too old, skipping")
@@ -184,13 +195,24 @@ class PkgCache(object):
 
         # Select the most recent
         if sys_mtime > user_mtime:
-            most_recent = SYS_CACHE_PATH
+            most_recent = sys_cache
             debug("Installer: System pkgcache is most recent, using it.")
         else:
-            most_recent = USER_CACHE_PATH
+            most_recent = user_cache
             debug("Installer: User pkgcache is most recent, using it.")
 
         return Path(most_recent)
+
+    @staticmethod
+    def _existing(path, previous):
+        """Return *previous* when *path* is absent but *previous* exists.
+
+        Why: the rebrand moved the cache directory; reading the old file
+        avoids a full catalog regeneration on the first run.
+        """
+        if not os.path.exists(path) and os.path.exists(previous):
+            return previous
+        return path
 
     @print_timing
     def _load_cache(self):
@@ -260,7 +282,7 @@ class PkgCache(object):
 
         # If we're refreshing only a specific package type, don't destroy existing
         # items of the other type (otherwise if the cache is refreshed by mintupdate's
-        # flatpak updater mintinstall will end up starting without any apt package info
+        # flatpak updater will end up starting without any native package info
         # and look broken).
         with self._item_lock:
             if self.cache_content == "f":
@@ -372,9 +394,9 @@ class PkgCache(object):
         initial_status = [x[9:] for x in installer_log if x.startswith("Package: ")]
         if not initial_status:
             return None
-        from . import _apt
+        from . import _native
         pkgcache = [x.split(":", 1)[-1] for x in self.get_subset_of_type("a")]
-        current_status = [_apt.make_pkg_hash(pkg) for pkg in _apt.get_native_cache() if
+        current_status = [_native.make_pkg_hash(pkg) for pkg in _native.get_native_cache() if
             (pkg.installed and
             not pkg.is_auto_installed and
             pkg.shortname not in initial_status and

@@ -1,10 +1,9 @@
 #!/usr/bin/python3
 """Regenerate the package cache (system-wide when run as root).
 
-Why: mintupdate on Mint (and packaging hooks) call this to refresh
-the shared pkginfo cache. It uses MultiShop's embedded installer
-backend — never the system mintcommon package, which does not exist
-outside Mint.
+Why: update tools (and packaging hooks) call this to refresh the shared
+pkginfo cache. It uses CinnaApps' embedded installer backend — never the
+system mintcommon package, which does not exist outside Mint.
 """
 
 import os
@@ -28,5 +27,5 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except Exception as e:
-        print("mintinstall-update-pkgcache: %s" % e)
+        print("cinna-update-pkgcache: %s" % e)
         sys.exit(1)

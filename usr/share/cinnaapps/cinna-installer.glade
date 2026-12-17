@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated with glade 3.40.0 -->
-<interface domain="mintinstall">
+<interface domain="cinna-installer">
   <requires lib="gtk+" version="3.22"/>
   <object class="GtkSizeGroup"/>
   <object class="GtkSizeGroup"/>
@@ -293,7 +293,7 @@
               <object class="GtkImage">
                 <property name="visible">True</property>
                 <property name="can-focus">False</property>
-                <property name="icon-name">mintinstall-package-flatpak-symbolic</property>
+                <property name="icon-name">cinna-package-flatpak-symbolic</property>
                 <property name="icon_size">3</property>
               </object>
               <packing>
@@ -969,7 +969,7 @@
                                     <property name="can-focus">False</property>
                                     <property name="valign">center</property>
                                     <property name="pixel-size">12</property>
-                                    <property name="icon-name">mintinstall-unverified</property>
+                                    <property name="icon-name">cinna-unverified</property>
                                     <property name="icon_size">1</property>
                                   </object>
                                   <packing>

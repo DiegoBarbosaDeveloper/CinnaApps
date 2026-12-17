@@ -5,7 +5,9 @@ from gi.repository import GLib, Gtk
 import gettext
 import locale
 
-APP = 'multishop'
+from . import branding
+
+APP = branding.GETTEXT_DOMAIN
 LOCALE_DIR = "/usr/share/locale"
 try:
     t = gettext.translation(APP, LOCALE_DIR, fallback=True)
