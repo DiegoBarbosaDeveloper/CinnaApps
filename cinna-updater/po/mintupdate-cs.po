@@ -1,0 +1,1208 @@
+# Czech translation for linuxmint
+# Copyright (c) 2009 Rosetta Contributors and Canonical Ltd 2009
+# This file is distributed under the same license as the linuxmint package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2009.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: linuxmint\n"
+"Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
+"POT-Creation-Date: 2026-11-12 11:46+0000\n"
+"PO-Revision-Date: 2026-12-05 11:17+0000\n"
+"Last-Translator: Marek Hladík <mhladik@seznam.cz>\n"
+"Language-Team: Czech <cs@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:41+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
+"Language: cs\n"
+
+#: usr/lib/linuxmint/mintUpdate/aptUpdater.py:351
+#, python-format
+msgid "Linux kernel %s"
+msgstr "Linuxové jádro %s"
+
+#: usr/lib/linuxmint/mintUpdate/aptUpdater.py:352
+msgid "The Linux kernel."
+msgstr "Linuxové jádro"
+
+#: usr/lib/linuxmint/mintUpdate/aptUpdater.py:353
+msgid ""
+"The Linux Kernel is responsible for hardware and drivers support. Note that "
+"this update will not remove your existing kernel. You will still be able to "
+"boot with the current kernel by choosing the advanced options in your boot "
+"menu. Please be cautious though.. kernel regressions can affect your ability "
+"to connect to the Internet or to log in graphically. DKMS modules are "
+"compiled for the most recent kernels installed on your computer. If you are "
+"using proprietary drivers and you want to use an older kernel, you will need "
+"to remove the new one first."
+msgstr ""
+"Linuxové jádro odpovídá za podporu hardwaru a jeho ovladačů. Poznamenejme, "
+"že tato aktualizace neodstraní stávající jádro. Stále budete moci spustit "
+"počítač s původním jádrem zvolením rozšířených možností v nabídce při "
+"spouštění. Buďte ale opatrní, regrese jádra může ovlivnit fungování "
+"připojení k Internetu nebo přihlašování v grafickém režimu. Dále DKMS moduly "
+"jsou sestavována pouze pro nejnovější v systému nainstalované jádro. Pokud "
+"tedy používáte proprietární ovladače chcete použít starší jádro, bude třeba "
+"nejprve odebrat to novější."
+
+#: usr/lib/linuxmint/mintUpdate/Classes.py:390
+msgid "Installing"
+msgstr "Instalace"
+
+#: usr/lib/linuxmint/mintUpdate/Classes.py:436
+msgid "A Flatpak runtime package"
+msgstr "Běhový balíček Flatpak"
+
+#: usr/lib/linuxmint/mintUpdate/flatpak-update-worker.py:37
+#: usr/lib/linuxmint/mintUpdate/preferences.py:159
+msgid "Flatpak updates"
+msgstr "Aktualizace flatpak balíčků"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:74
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:251
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:621
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1611
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2157 generate_desktop_files:25
+msgid "Update Manager"
+msgstr "Správa aktualizací"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:86
+msgid "B"
+msgstr "B"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:86
+msgid "KB"
+msgstr "KB"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:86
+msgid "MB"
+msgstr "MB"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:86
+msgid "GB"
+msgstr "GB"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:274
+msgid "Upgrade"
+msgstr "Povýšit"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:279
+msgid "Name"
+msgstr "Název"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:283
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:461
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1477
+msgid "Old Version"
+msgstr "Stará verze"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:287
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:467
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1480
+msgid "New Version"
+msgstr "Nová verze"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:291
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:479
+msgid "Size"
+msgstr "Velikost"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:295
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:449
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1471
+msgid "Type"
+msgstr "Typ"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:299
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:473
+msgid "Origin"
+msgstr "Původ"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:356
+#: usr/share/linuxmint/mintupdate/main.ui.h:3
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:3
+msgid "Refresh"
+msgstr "Obnovit"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:360
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:442
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1428
+#: usr/share/linuxmint/mintupdate/main.ui.h:20
+msgid "Information"
+msgstr "Informace"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:364
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:399
+#: usr/lib/linuxmint/mintUpdate/preferences.py:33
+msgid "Preferences"
+msgstr "Předvolby"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:368
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:389
+msgid "Quit"
+msgstr "Ukončit"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:378
+msgid "_File"
+msgstr "_Soubor"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:382
+msgid "Close window"
+msgstr "Zavřít okno"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:395
+msgid "_Edit"
+msgstr "_Upravit"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:404
+msgid "System Snapshots"
+msgstr "Zachycené stavy systému"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:409
+msgid "Software Sources"
+msgstr "Zdroje softwaru"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:431
+#, python-format
+msgid "Upgrade to %s"
+msgstr "Přejít na verzi %s"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:435
+msgid "_View"
+msgstr "_Zobrazit"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:439
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1459
+msgid "History of Updates"
+msgstr "Historie aktualizací"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:445
+msgid "Visible Columns"
+msgstr "Viditelné sloupce"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:455
+msgid "Package"
+msgstr "Balíček"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:487
+msgid "Show Descriptions"
+msgstr "Zobrazit popisy"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:495
+msgid "_Help"
+msgstr "_Nápověda"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:500
+msgid "Welcome Screen"
+msgstr "Uvítací obrazovka"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:505
+msgid "Keyboard Shortcuts"
+msgstr "Klávesové zkratky"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:509
+msgid "Contents"
+msgstr "Obsah"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:515
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1609
+msgid "About"
+msgstr "O aplikaci"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:619
+msgid "Cannot Proceed"
+msgstr "Nelze pokračovat"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:620
+msgid ""
+"Another process is currently using the package management system. Please "
+"wait for it to finish and then try again."
+msgstr ""
+"Systém správy balíčků je nyní využíván jiným procesem. Vyčkejte než bude "
+"dokončeno a zkuste to znovu."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:628
+#: usr/share/linuxmint/mintupdate/main.ui.h:15
+msgid "OK"
+msgstr "OK"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:652
+msgid "Yes"
+msgstr "Ano"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:653
+msgid "No"
+msgstr "Ne"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:686
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:828
+#, python-format
+msgid "%(selected)d update selected (%(size)s)"
+msgid_plural "%(selected)d updates selected (%(size)s)"
+msgstr[0] "vybrána %(selected)d aktualizace o velikosti (%(size)s)"
+msgstr[1] "vybrány %(selected)d aktualizace o velikosti (%(size)s)"
+msgstr[2] "vybráno %(selected)d aktualizací o velikosti (%(size)s)"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:693
+#, python-format
+msgid "%d update available"
+msgid_plural "%d updates available"
+msgstr[0] "Je k dispozici %d aktualizace"
+msgstr[1] "Je k dispozici %d aktualizace"
+msgstr[2] "Je k dispozici %d aktualizací"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:702
+#: usr/share/linuxmint/mintupdate/main.ui.h:19
+msgid "Your system is up to date"
+msgstr "Váš systém je aktuální"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:706
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1870
+msgid "Restart required"
+msgstr "Vyžadován restart"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:728
+#, python-format
+msgid "%d security update"
+msgid_plural "%d security updates"
+msgstr[0] "%d aktualizace zabezpečení"
+msgstr[1] "%d aktualizace zabezpečení"
+msgstr[2] "%d aktualizací zabezpečení"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:729
+#, python-format
+msgid "%d software update"
+msgid_plural "%d software updates"
+msgstr[0] "%d aktualizace software"
+msgstr[1] "%d aktualizace software"
+msgstr[2] "%d aktualizací software"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:735
+msgid "Apply them to keep your operating system safe and up to date."
+msgstr "Nainstalujte je, aby byl váš operační systém bezpečný a aktuální."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:739
+msgid "Updates are available"
+msgstr "Jsou k dispozici aktualizace"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:742
+msgid "View updates"
+msgstr "Zobrazit aktualizace"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:743
+msgid "Enable automatic updates"
+msgstr "Zapnout automatické aktualizace"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:825
+msgid "No updates selected"
+msgstr "Nebyly vybrány žádné aktualizace"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:891
+#: usr/share/linuxmint/mintupdate/main.ui.h:5
+msgid "Welcome to the Update Manager"
+msgstr "Vítejte ve správě aktualizací"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:983
+msgid "Most recent change"
+msgstr "Poslední změna"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:992
+#, python-format
+msgid "Website: %s"
+msgstr "Webové stránka: %s"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1114
+msgid "Downloading changelog..."
+msgstr "Stahování seznamu změn…"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1116
+msgid "No changelog available"
+msgstr "Není k dispozici žádný seznam změn"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1288
+msgid "Total size: <"
+msgstr "Celková velikost: <"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1293
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1323
+msgid "Total size:"
+msgstr "Celková velikost:"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1296
+msgid "This update affects the following installed package:"
+msgid_plural "This update affects the following installed packages:"
+msgstr[0] "Tato aktualizace se týká následujícího balíčku:"
+msgstr[1] "Tato aktualizace se týká následujících balíčků:"
+msgstr[2] "Tato aktualizace se týká následujících balíčků:"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1306
+msgid "Select a single update to view its description and changelog."
+msgstr ""
+"Vyberte konkrétní aktualizaci, chcete-li zobrazit její popis a seznam změn."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1318
+msgid "The selected updates affect the following installed package:"
+msgid_plural "The selected updates affect the following installed packages:"
+msgstr[0] ""
+"Vybrané aktualizace se týkají následujícího nainstalovaného balíčku:"
+msgstr[1] ""
+"Vybrané aktualizace se týkají následujících nainstalovaných balíčků:"
+msgstr[2] ""
+"Vybrané aktualizace se týkají následujících nainstalovaných balíčků:"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1359
+msgid "Ignore the current update for this package"
+msgid_plural "Ignore the current updates for these packages"
+msgstr[0] "Ignorovat aktuální aktualizaci pro tento balíček"
+msgstr[1] "Ignorovat aktuální aktualizaci pro tyto balíčky"
+msgstr[2] "Ignorovat aktuální aktualizaci pro tyto balíčky"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1363
+msgid "Ignore all future updates for this package"
+msgid_plural "Ignore all future updates for these packages"
+msgstr[0] "Ignorovat všechny budoucí aktualizace tohoto balíčku"
+msgstr[1] "Ignorovat všechny budoucí aktualizace těchto balíčků"
+msgstr[2] "Ignorovat všechny budoucí aktualizace těchto balíčků"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1468
+msgid "Date"
+msgstr "Datum"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1474
+msgid "Update"
+msgstr "Aktualizace"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1519
+msgid "package"
+msgstr "balíček"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1749
+msgid "Do you want to switch to a local mirror?"
+msgstr "Chcete raději používat místní zrcadlo?"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1750
+msgid "Local mirrors are usually faster than packages.linuxmint.com."
+msgstr "Zrcadla poblíž obvykle bývají rychlejší než packages.linuxmint.com."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1761
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1771
+msgid "Please switch to another mirror"
+msgstr "Přepněte na jiné zrcadlo"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1762
+#, python-format
+msgid "%s is unreachable."
+msgstr "%s není dostupné."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1772
+#, python-format
+msgid "The last update on %(mirror)s was %(days)d day ago."
+msgid_plural "The last update on %(mirror)s was %(days)d days ago."
+msgstr[0] "Poslední aktualizace na %(mirror)s byla před %(days)d dnem."
+msgstr[1] "Poslední aktualizace na %(mirror)s byla před %(days)d dny."
+msgstr[2] "Poslední aktualizace na %(mirror)s byla před %(days)d dny."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1862
+msgid "Checking for updates"
+msgstr "Kontrola aktualizací"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1871
+msgid ""
+"You have installed updates that require a restart to take effect. Please "
+"restart your system as soon as possible."
+msgstr ""
+"Nainstalovali jste aktualizace, které se projeví až po restartování. "
+"Restartujte prosím systém co nejdříve."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1875
+msgid "Restart"
+msgstr "Restartovat"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1959
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1967
+msgid "Your APT configuration is corrupt."
+msgstr "Vaše nastavení pro ATP je poškozené."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1960
+msgid ""
+"Do not install or update anything - doing so could break your operating "
+"system!"
+msgstr ""
+"Nic neinstalujte ani neaktualizujte – mohlo by to poškodit váš operační "
+"systém!"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1961
+msgid ""
+"To switch to a different Linux Mint mirror and solve this problem, click OK."
+msgstr ""
+"Pro přepnutí na jiné instalační zrcadlo Linux Mint a vyřešení tohoto "
+"problému, klikněte na OK"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1963
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1964
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1987
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1988
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1996
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1997
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2137
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2138
+#: usr/share/linuxmint/mintupdate/main.ui.h:16
+msgid "Could not refresh the list of updates"
+msgstr "Nedaří se znovu načíst seznam aktualizací"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1966
+msgid "Please switch to another Linux Mint mirror"
+msgstr "Použijte jiné zrcadlo repozitářů pro Linux Mint"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1985
+msgid "Run 'apt update' in a terminal window to address this"
+msgstr "Napravte to spuštěním příkazu „apt update“ v terminálovém okně"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2034
+msgid "Security update"
+msgstr "Bezpečnostní aktualizace"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2038
+msgid "Kernel update"
+msgstr "Aktualizace jádra"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2042
+msgid ""
+"Unstable software. Only apply this update to help developers beta-test new "
+"software."
+msgstr ""
+"Nedoladěný software. Použijte pouze tehdy pokud chcete vývojářům pomoci "
+"testovat nové funkce."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2046
+msgid "Software update"
+msgstr "Aktualizace softwaru"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2049
+msgid "3rd-party update"
+msgstr "Aktualizace od třetí strany"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2073
+msgid "Flatpak application"
+msgstr "Aplikace Flatpak"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2075
+msgid "Flatpak runtime"
+msgstr "Flatpak běhové prostředí"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2098
+msgid "Cinnamon applet"
+msgstr "Applet prostředí Cinnamon"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2100
+msgid "Cinnamon desklet"
+msgstr "Miniaplikace plochy prostředí Cinnamon"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2105
+msgid "Nemo action"
+msgstr "Nemo akce"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2107
+msgid "Cinnamon theme"
+msgstr "Motiv vzhledu prostředí Cinnamon"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2109
+msgid "Cinnamon extension"
+msgstr "Rozšíření pro prostředí Cinnamon"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2124
+#, python-format
+msgid "Error checking for flatpak updates: %s"
+msgstr "Chyba při kontrole aktualizací Flatpak: %s"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2227
+msgid "Installing updates"
+msgstr "Instalace aktualizací"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2241
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2242
+msgid "Could not install the security updates"
+msgstr "Nedaří se nainstalovat bezpečnostní aktualizace"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2271
+msgid "Updating Cinnamon Spices"
+msgstr "Aktualizují se doplňky pro prostředí Cinnamon"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2284
+msgid "Could not update Cinnamon Spices"
+msgstr "Nelze aktualizovat Cinnamon Spices"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:51
+msgid "Options"
+msgstr "Možnosti"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:52
+#: usr/share/linuxmint/mintupdate/main.ui.h:21
+msgid "Packages"
+msgstr "Balíčky"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:53
+msgid "Automation"
+msgstr "Automatizace"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:69
+msgid "Interface"
+msgstr "Rozhraní"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:70
+msgid "Hide the update manager after applying updates"
+msgstr "Po nainstalování aktualizací skrýt správu aktualizací"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:72
+msgid "Only show a tray icon when updates are available or in case of errors"
+msgstr ""
+"Zobrazovat ikonu v oznamovací oblasti pouze pokud jsou dostupné aktualizace "
+"nebo v případě chyby"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:75
+msgid "Auto-refresh"
+msgstr "Automatické obnovování"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:76
+msgid "Refresh the list of updates automatically"
+msgstr "Znovunačíst seznam aktualizací automaticky"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:88
+msgid "days"
+msgstr "dnů"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:89
+msgid "hours"
+msgstr "hodin"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:90
+msgid "minutes"
+msgstr "minut"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:91
+msgid "First, refresh the list of updates after:"
+msgstr "Po spuštění obnovit seznam aktualizací po uplynutí:"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:95
+msgid "Then, refresh the list of updates every:"
+msgstr "Poté obnovovat seznam aktualizací každých:"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:106
+msgid ""
+"Note: The list only gets refreshed while the Update Manager window is closed "
+"(in system tray mode)."
+msgstr ""
+"Poznámka: Seznam se aktualizuje pouze při zavřeném okně Správce aktualizací "
+"(v režimu systémové lišty)."
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:110
+msgid "Notifications"
+msgstr "Upozornění"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:116
+msgid "Only show notifications for security and kernel updates"
+msgstr ""
+"Zobrazovat upozornění pouze ohledně aktualizací zabezpečení a jádra systému"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:119
+msgid ""
+"Show a notification if an update has been available for (in logged-in days):"
+msgstr ""
+"Zobrazit oznámení, pokud aktualizace byla k dispozici (v počtu dnů, po které "
+"je uživatel přihlášený):"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:122
+msgid "Show a notification if an update is older than (in days):"
+msgstr "Zobrazit oznámení, pokud je aktualizace starší než (dnů):"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:125
+msgid ""
+"Don't show notifications if an update was applied in the last (in days):"
+msgstr ""
+"Nezobrazovat oznámení, pokud byla aktualizace provedena za uplynulých (dnů):"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:154
+msgid "Update types"
+msgstr "Typy aktualizací"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:154
+msgid "In addition to system packages, check for:"
+msgstr "Kromě systémových balíčků zkontrolovat:"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:156
+msgid "Cinnamon spice updates"
+msgstr "Aktualizace doplňků prostředí Cinnamon"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:168
+msgid "Ignored Updates"
+msgstr "Ignorované aktualizace"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:191
+msgid "Package Updates"
+msgstr "Aktualizace balíčků"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:191
+msgid "Performed as root on a daily basis"
+msgstr "Prováděno každý den, pod účtem správce (root)"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:192
+msgid "Apply updates automatically"
+msgstr "Instalovat aktualizace automaticky"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:196
+msgid "Export blacklist to /etc/mintupdate.blacklist"
+msgstr "Exportovat seznam vyloučených do /etc/mintupdate.blacklist"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:200
+msgid ""
+"Click this button to make automatic updates use your current blacklist."
+msgstr ""
+"Klepnutím na toto tlačítko nastavíte automatické aktualizace na vaši "
+"aktuální černou listinu."
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:206
+msgid "Update Cinnamon spices automatically"
+msgstr "Automaticky aktualizovat doplňky pro prostředí Cinnamon"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:209
+msgid "Update Flatpaks automatically"
+msgstr "Aktualizovat balíčky Flatpak automaticky"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:212
+msgid "Other Updates"
+msgstr "Ostatní aktualizace"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:212
+msgid "Performed when you log in"
+msgstr "Provést při přihlášení"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:251
+msgid ""
+"Please specify the source package name of the update to ignore (wildcards "
+"are supported) and optionally the version:"
+msgstr ""
+"Zadejte název zdrojového balíčku aktualizace, kterou ignorovat (je možné "
+"použít i zástupné znaky) a případně i verzi:"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:252
+msgid "Ignore an Update"
+msgstr "Ignorovat aktualizaci"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:260
+msgid "Name:"
+msgstr "Název:"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:262
+msgid "Version:"
+msgstr "Verze:"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:264
+msgid "(optional)"
+msgstr "(volitelné)"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:22
+msgid "System Upgrade"
+msgstr "Přechod na novější verzi systému"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:34
+msgid "Introduction"
+msgstr "Úvod"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:38
+msgid ""
+"Your system is missing critical components. A package corresponding to your "
+"edition of Linux Mint should provide the virtual package 'mint-info' and the "
+"file /etc/linuxmint/info."
+msgstr ""
+"Vaše instalace systému postrádá kritické součásti. Balíček odpovídající "
+"tomuto vydání Linux Mint by měl poskytovat virtuální balíček „mint-info“ a "
+"soubor /etc/linuxmint/info."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:55
+msgid "No upgrades were found."
+msgstr "Nebyly nalezeny žádné novější verze."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:64
+msgid "A new version of Linux Mint is available!"
+msgstr "Je k dispozici nová verze Linux Mint!"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:85
+#, python-format
+msgid "An upgrade was found but it is not available yet for the %s edition."
+msgstr ""
+"Byla nalezena novější verze, ale ještě není k dispozici pro vydání/variantu "
+"%s."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:94
+msgid "Release notes"
+msgstr "Poznámky k vydání"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:101
+msgid ""
+"Please read the release notes before upgrading. They explain all the known "
+"issues, workarounds and solutions associated with the new version."
+msgstr ""
+"Než se pustíte do přechodu na novou verzi, určitě si přečtěte poznámky k "
+"vydání. Vysvětlují problémy o který se ví, způsoby jejich obejití a řešení "
+"související s novou verzí."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:105
+#, python-format
+msgid "Release notes for %s"
+msgstr "Poznámky k vydání k %s"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:108
+msgid "Click on the link to open the release notes."
+msgstr "Kliknutím na odkaz otevřete poznámky k vydání."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:116
+msgid "New features"
+msgstr "Nové funkce"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:123
+msgid "Please look at the new features introduced in the new version."
+msgstr "Podívejte se na nové funkce, které v této verzi přibyly."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:127
+#, python-format
+msgid "New features in %s"
+msgstr "Nové funkce v %s"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:130
+msgid "Click on the link to browse the new features."
+msgstr "Kliknutím na odkaz si projdete nové funkce."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:138
+msgid "Requirements"
+msgstr "Požadavky"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:147
+#, python-format
+msgid "The package %s needs to be installed before upgrading."
+msgstr ""
+"Pro provedení přechodu na novější verzi systému je nejprve třeba "
+"nainstalovat balíček %s."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:151
+#, python-format
+msgid "Install %s"
+msgstr "Nainstalovat %s"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:156
+msgid "Click on the button to install the missing package."
+msgstr "Kliknutím na toto tlačítko nainstalujete chybějící balíček."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:170
+msgid ""
+"New releases provide bug fixes and new features but they also sometimes "
+"introduce new issues. Upgrading always represents a risk. Your data is safe "
+"but new issues can potentially affect your operating system."
+msgstr ""
+"Nová vydání opravují stávající chyby, ale někdy přinesou i nějaké nové. "
+"Přechod na novější verzi tak vždy představuje riziko. Uživatelská data jsou "
+"sice v bezpečí, ale případné nové problémy mohou postihnout fungování "
+"operačního systému."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:174
+#, python-format
+msgid "I understand the risk. I want to upgrade to %s."
+msgstr "Chápu riziko. Přesto chci povýšit verzi na %s."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:184
+msgid "Summary"
+msgstr "Shrnutí"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:254
+msgid ""
+"The upgrade did not succeed. Make sure you are connected to the Internet and "
+"try to upgrade again."
+msgstr ""
+"Přechod na novější verzi se nezdařil. Ověřte, že jste připojení k Internetu "
+"a zkuste to znovu."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:263
+msgid ""
+"Your operating system was successfully upgraded. Please reboot your computer "
+"for all changes to take effect."
+msgstr ""
+"Vaše instalace operačního systému byla úspěšně povýšena na novější verzi. "
+"Aby se všechny změny projevily, restartuje ještě počítač."
+
+#: usr/lib/linuxmint/mintUpdate/session_automatic_upgrades.py:42
+msgid "The following spices were automatically updated:"
+msgstr "Následující doplňky pro prostředí byly automaticky aktualizovány:"
+
+#: usr/lib/linuxmint/mintUpdate/session_automatic_upgrades.py:57
+msgid "Cinnamon was restarted"
+msgstr "Prostředí Cinnamon bylo restartováno"
+
+#: generate_desktop_files:26
+msgid "Show and install available updates"
+msgstr "Zobrazit a nainstalovat dostupné aktualizace"
+
+#: usr/share/linuxmint/mintupdate/history.ui.h:1
+#: usr/share/linuxmint/mintupdate/information.ui.h:3
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:2
+msgid "Close"
+msgstr "Zavřít"
+
+#: usr/share/linuxmint/mintupdate/information.ui.h:1
+msgid "Process ID:"
+msgstr "Identifikátor procesu:"
+
+#: usr/share/linuxmint/mintupdate/information.ui.h:2
+msgid "Log file:"
+msgstr "Soubor se záznamem událostí:"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:1
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:6
+msgid "Clear"
+msgstr "Zrušit výběr"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:2
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:7
+msgid "Select All"
+msgstr "Vybrat vše"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:4
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:4
+msgid "Install Updates"
+msgstr "Nainstalovat aktualizace"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:6
+msgid ""
+"This tool provides your operating system with software and security updates."
+msgstr ""
+"Tento nástroj dodává systému nejnovější softwarové a bezpečnostní "
+"aktualizace."
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:7
+msgid "Security updates"
+msgstr "Aktualizace zabezpečení"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:8
+msgid ""
+"Apply security updates to patch vulnerabilities and keep your computer safe."
+msgstr ""
+"Instalovat aktualizace zabezpečení, opravující zranitelnosti a chránit tak "
+"počítač."
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:9
+msgid "Software updates"
+msgstr "Aktualizace software"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:10
+msgid "Apply software updates to fix bugs in your computer."
+msgstr "Instalovat aktualizace software, opravující chyby v aplikacích."
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:11
+msgid "System snapshots"
+msgstr "Zachycené stavy systému"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:12
+msgid ""
+"Set up system snapshots to protect yourself from mistakes and regressions. "
+"If anything breaks simply restore the last snapshot."
+msgstr ""
+"Nastavte pořizování zachycených stavů systému a chraňte se tak před omyly a "
+"regresemi. Pokud se cokoli pokazí, jednoduše obnovte z předchozího bodu "
+"obnovení."
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:13
+msgid ""
+"Linux Mint recommends to set up automated system snapshots and to apply all "
+"available updates. This way, your computer is always secure and you can go "
+"back in time and recover from any potential regression."
+msgstr ""
+"Vývojáři Linux Mint doporučují nastavit automatické pořizování zachycených "
+"stavů a instalaci všech aktualizací, které jsou k dispozici. Tímto způsobem "
+"je váš počítač vždy zabezpečený a přitom se můžete vrátit zpět v čase a "
+"zotavit z případné regrese."
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:14
+msgid "Help"
+msgstr "Nápověda"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:17
+msgid "A new version of the Update Manager is available"
+msgstr "Je k dispozici nová verze Správy aktualizací"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:18
+msgid "Apply the Update"
+msgstr "Nainstalovat aktualizaci"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:22
+msgid "Changelog"
+msgstr "Seznam změn"
+
+#: usr/share/linuxmint/mintupdate/preferences.ui.h:1
+msgid "Changes made here will not affect automation."
+msgstr "Tyto provedené změny neovlivní automatizaci."
+
+#: usr/share/linuxmint/mintupdate/preferences.ui.h:2
+msgid "Blocked packages"
+msgstr "Blokované balíčky"
+
+#: usr/share/linuxmint/mintupdate/preferences.ui.h:3
+msgid ""
+"Packages listed here will never receive updates. Use this option to block "
+"updates that you know cause issues on your system."
+msgstr ""
+"Zde uvedené balíčky nebudou nikdy aktualizovány. Pomocí této volby je možné "
+"blokovat aktualizace o kterých víte, že ve vašem systému způsobují potíže."
+
+#: usr/share/linuxmint/mintupdate/preferences.ui.h:4
+msgid ""
+"It is recommended to add packages to this list by right-clicking them in the "
+"updates listing."
+msgstr ""
+"Je doporučeno přidat balíčky do tohoto seznamu kliknutím pravým tlačítkem."
+
+#: usr/share/linuxmint/mintupdate/preferences.ui.h:5
+msgid ""
+"Make sure your system snapshots are properly configured before enabling "
+"automation."
+msgstr ""
+"Před povolením automatizace se ujistěte, že jsou snímky systému správně "
+"nakonfigurovány."
+
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:1
+msgid "Window"
+msgstr "Okno"
+
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:5
+msgid "Selection"
+msgstr "Výběr"
+
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:8
+msgid "Select Security Updates"
+msgstr "Vybrat aktualizace zabezpečení"
+
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:9
+msgid "Select Kernel Updates"
+msgstr "Vybrat aktualizace jádra"
+
+#~ msgid "Description"
+#~ msgstr "Popis"
+
+#~ msgid "Auto-Refresh"
+#~ msgstr "Automatická obnova"
+
+#~ msgid "Safe?"
+#~ msgstr "Bezpečné?"
+
+#~ msgid "Visible?"
+#~ msgstr "Viditelné?"
+
+#~ msgid "Update is complete"
+#~ msgstr "Aktualizace je dokončena"
+
+#~ msgid "Checking the connection to the Internet..."
+#~ msgstr "Kontrola připojení k internetu..."
+
+#~ msgid "Could not connect to the Internet"
+#~ msgstr "Nelze se připojit k internetu"
+
+#~ msgid "Downloading safety level rules..."
+#~ msgstr "Stahování úrovní bezpečnosti..."
+
+#~ msgid "Could not download safety rules"
+#~ msgstr "Nelze stáhnout úrovně bezpečnosti"
+
+#~ msgid "Linux Mint or Romeo"
+#~ msgstr "Linux Mint nebo Romeo"
+
+#~ msgid "Refresh the list of updates every:"
+#~ msgstr "Obnovit seznam aktualizací každých:"
+
+#~ msgid "Update Method"
+#~ msgstr "Způsob aktualizace"
+
+#~ msgid "Status"
+#~ msgstr "Stav"
+
+#~ msgid "Icon"
+#~ msgstr "Ikona"
+
+#~ msgid "Icons"
+#~ msgstr "Ikony"
+
+#~ msgid "Updates available"
+#~ msgstr "Aktualizace k dispozici"
+
+#~ msgid "System up-to-date"
+#~ msgstr "Systém je aktuální"
+
+#~ msgid "Busy"
+#~ msgstr "Zaneprázdněn"
+
+#~ msgid "New Icon"
+#~ msgstr "Nová ikona"
+
+#~ msgid "Startup delay (in seconds):"
+#~ msgstr "Zpoždění zahájení (v sekundách):"
+
+#~ msgid "Error"
+#~ msgstr "Chyba"
+
+#~ msgid "HTTP Proxy:"
+#~ msgstr "HTTP proxy:"
+
+#~ msgid "FTP Proxy:"
+#~ msgstr "FTP proxy:"
+
+#~ msgid "Gopher Proxy:"
+#~ msgstr "Gopher proxy:"
+
+#~ msgid "Port:"
+#~ msgstr "Port:"
+
+#~ msgid "Internet check (domain name or IP address):"
+#~ msgstr "Test internetu (název domény nebo IP adresa):"
+
+#~ msgid "Proxy"
+#~ msgstr "Proxy"
+
+#~ msgid "Manual proxy configuration"
+#~ msgstr "Ruční nastavení proxy"
+
+#~ msgid "Use the same proxy for all protocols"
+#~ msgstr "Používat shodnou proxy pro všechny protokoly"
+
+#~ msgid "History of updates"
+#~ msgstr "Historie aktualizací"
+
+#~ msgid "Please enter your password to start mintUpdate"
+#~ msgstr "Vložte heslo a zahajte aktualizaci"
+
+#~ msgid "Log file"
+#~ msgstr "Soubor se záznamem"
+
+#~ msgid "Old version"
+#~ msgstr "Původní verze"
+
+#~ msgid "New version"
+#~ msgstr "Nová verze"
+
+#~ msgid "Permissions:"
+#~ msgstr "Oprávnění:"
+
+#~ msgid "Warnings"
+#~ msgstr "Varování"
+
+#~ msgid "Extra Info"
+#~ msgstr "Další informace"
+
+#~ msgid "Software sources"
+#~ msgstr "Zdroje software"
+
+#~ msgid "Visible columns"
+#~ msgstr "Viditelné sloupce"
+
+#~ msgid "Tested?"
+#~ msgstr "Testované?"
+
+#~ msgid "Ubuntu or 3rd party"
+#~ msgstr "Ubuntu nebo třetí strana"
+
+#~ msgid "Software Updates"
+#~ msgstr "Aktualizace software"
+
+#~ msgid "Satisfy changing dependencies using dist-upgrade?"
+#~ msgstr ""
+#~ "Brát v úvahu změny závislostí při použití aktualizace distribuce (dist-"
+#~ "upgrade)?"
+
+#, python-format
+#~ msgid "%(recommended)d recommended updates available, %(ignored)d ignored"
+#~ msgstr ""
+#~ "%(recommended)d doporučených aktualizací k dispozici, %(ignored)d "
+#~ "aktualizací ignorováno"
+
+#, python-format
+#~ msgid "%d recommended updates available"
+#~ msgstr "%d doporučených aktualizací k dispozici"
+
+#~ msgid "Could not refresh the list of packages"
+#~ msgstr "Nelze obnovit seznam balíčků"
+
+#~ msgid ""
+#~ "Dangerous packages. Known to affect the stability of the systems depending "
+#~ "on certain specs or hardware."
+#~ msgstr ""
+#~ "Nebezpečné balíčky. Je známo, že ovlivňují stabilitu systémů v závislosti na "
+#~ "konkrétní specifikaci nebo hardware."
+
+#~ msgid "Please enter a package name:"
+#~ msgstr "Vložte název balíčku:"
+
+#~ msgid "Package name:"
+#~ msgstr "Název balíčku:"
+
+#~ msgid "Ignore a package"
+#~ msgstr "Ignorovat balíček"
+
+#~ msgid "All available upgrades for this package will be ignored."
+#~ msgstr "Všechny dostupné aktualizace tohoto balíčku budou ignorovány."
+
+#~ msgid ""
+#~ "Unsafe packages. Could potentially affect the stability of the system."
+#~ msgstr "Nejisté balíčky. Mohly by případně ovlivnit stabilitu systému."
+
+#~ msgid "Safe packages. Not tested but believed to be safe."
+#~ msgstr "Bezpečné balíčky. Netestovány, ale důvěryhodné."
+
+#~ msgid ""
+#~ "Certified packages. Tested through Romeo or directly maintained by Linux "
+#~ "Mint."
+#~ msgstr ""
+#~ "Certifikované balíčky. Testovány v Romeu nebo přímo vytvořeny v Linuxu Mint."
+
+#~ msgid "Recommended packages. Tested and approved by Linux Mint."
+#~ msgstr "Doporučené balíčky. Testovány a prověřeny v Linuxu Mint."
+
+#~ msgid ""
+#~ "Note: The dist-upgrade option, in addition to performing the function of "
+#~ "upgrade, also intelligently handles changing dependencies with new versions "
+#~ "of packages. Without this option, only the latest versions of any out-of-"
+#~ "date packages on your system are installed. Packages that are not yet "
+#~ "installed don't get installed automatically and newer versions of packages "
+#~ "which dependencies require such installations are simply ignored."
+#~ msgstr ""
+#~ "Poznámka: Zvolíte-li aktualizaci distribuce (dist-upgrade), budou "
+#~ "inteligentně provedeny změny závislostí pro všechny nové verze balíčků. Bez "
+#~ "této volby budou instalovány pouze poslední verze prošlých balíčků, už "
+#~ "nainstalovaných ve vašem systému. Nenainstalované balíčky nebudou "
+#~ "automaticky doplněny, a novější verze balíčků se závislostmi, vyžadujícími "
+#~ "další instalace, budou jednoduše ignorovány."
+
+#~ msgid ""
+#~ "Note: The list only gets refreshed while the mintUpdate window is closed "
+#~ "(system tray mode)."
+#~ msgstr ""
+#~ "Poznámka: Seznam je aktualizován, pokud je okno mintUpdate zavřeno (je v "
+#~ "systémové liště)."
+
+#~ msgid "Ignored packages"
+#~ msgstr "Ignorované balíčky"
+
+#~ msgid "Please wait, this can take some time"
+#~ msgstr "Vyčkejte prosím, tato operace může trvat delší dobu"
+
+#~ msgid "Starting refresh..."
+#~ msgstr "Zahajování opětovného načtení…"
+
+#~ msgid "Another application is using APT"
+#~ msgstr "Správa balíčků APT je právě používána jinou aplikací"
+
+#~ msgid "Finding the list of updates..."
+#~ msgstr "Hledání seznamu aktualizací…"
+
+#~ msgid "Level"
+#~ msgstr "Stupeň"
+
+#~ msgid "Levels"
+#~ msgstr "Stupně"

@@ -11,8 +11,8 @@ Aplicación de la suite **CinnaApps**: fork/adaptación de `mintinstall` (Linux 
 
 ## Qué hace ahora (MVP)
 
-- Base importada desde `linuxmint/mintinstall` + backend `installer` de `linuxmint/mintcommon` (embebido en `usr/lib/cinnaapps/installer/`).
-- Backend nativo reescrito a PackageKit (`usr/lib/cinnaapps/installer/_native.py`) para:
+- Base importada desde `linuxmint/mintinstall` + backend `installer` de `linuxmint/mintcommon` (embebido en `cinna-installer/usr/lib/cinnaapps/installer/`).
+- Backend nativo reescrito a PackageKit (`cinna-installer/usr/lib/cinnaapps/installer/_native.py`) para:
   - resolver paquetes,
   - listar paquetes instalados/disponibles,
   - instalar / desinstalar.
@@ -21,10 +21,10 @@ Aplicación de la suite **CinnaApps**: fork/adaptación de `mintinstall` (Linux 
 
 ## Estructura
 
-- `usr/bin/cinna-installer` — launcher de desarrollo.
-- `usr/lib/cinnaapps/cinna_installer.py` — UI principal (GTK3).
-- `usr/lib/cinnaapps/installer/` — backend embebido (PackageKit + Flatpak) e identidad de marca (`branding.py`).
-- `usr/share/cinnaapps/` — recursos de UI.
+- `cinna-installer/usr/bin/cinna-installer` — launcher de desarrollo.
+- `cinna-installer/usr/lib/cinnaapps/cinna_installer.py` — UI principal (GTK3).
+- `cinna-installer/usr/lib/cinnaapps/installer/` — backend embebido (PackageKit + Flatpak) e identidad de marca (`branding.py`).
+- `cinna-installer/usr/share/cinnaapps/` — recursos de UI.
 - `AGENTS.md` — instrucciones para agentes.
 - `BACKLOG.md` — registro de pendientes.
 
@@ -65,22 +65,22 @@ sudo apt install gir1.2-xapp-1.0 python3-setproctitle
 
 ```bash
 # Compilación de todos los módulos Python
-find usr -name "*.py" | xargs python3 -m py_compile
+find cinna-installer/usr -name "*.py" | xargs python3 -m py_compile
 
 # Arranque de la GUI (requiere sesión gráfica)
-python3 usr/bin/cinna-installer
+python3 cinna-installer/usr/bin/cinna-installer
 ```
 
 ## Ejecutar en desarrollo
 
 ```bash
-python3 usr/bin/cinna-installer
+python3 cinna-installer/usr/bin/cinna-installer
 ```
 
 o
 
 ```bash
-python3 usr/lib/cinnaapps/cinna_installer.py
+python3 cinna-installer/usr/lib/cinnaapps/cinna_installer.py
 ```
 
 ## Limitaciones conocidas (MVP)
@@ -93,6 +93,14 @@ python3 usr/lib/cinnaapps/cinna_installer.py
 ## Backlog
 
 El seguimiento de pendientes está en [`BACKLOG.md`](./BACKLOG.md).
+
+## Sincronización con upstream
+
+CinnaInstaller sigue a [`linuxmint/mintinstall`](https://github.com/linuxmint/mintinstall) y CinnaUpdater a [`linuxmint/mintupdate`](https://github.com/linuxmint/mintupdate), cada uno como espejo del árbol raíz completo de su upstream (no solo `usr/`), vía remotes de solo lectura y sync **manual y selectivo** por área (diff por archivo + port, nunca merge directo). Las baselines viven en `docs/upstream-baseline.txt` y `docs/updater-baseline.txt`; el flujo completo —mapeo por área, criterios de port y limitación sha256/sha1— está en [`docs/upstream-sync.md`](./docs/upstream-sync.md). Para ver novedades:
+
+```bash
+./scripts/upstream-sync.sh            # ambas apps; o installer|updater, --stat
+```
 
 ## Licencia y atribución
 

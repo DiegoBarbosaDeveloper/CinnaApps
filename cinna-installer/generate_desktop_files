@@ -1,0 +1,57 @@
+#!/usr/bin/python3
+"""Regenerate the CinnaInstaller desktop file.
+
+Why: upstream mintinstall used mintcommon.additionalfiles to localize its
+desktop entries at build time. CinnaInstaller is cross-distro and has no
+mintcommon, so this portable version writes the single Cinnamon desktop
+entry directly, translating Name/Comment through the cinna-installer
+gettext domain when catalogs are available. The KDE variant is dropped:
+the target desktop is Cinnamon.
+
+Run from the cinna-installer/ directory (or anywhere; paths are relative
+to this script).
+"""
+
+import gettext
+import os
+
+DOMAIN = "cinna-installer"
+KEYWORDS = "program,software,store,repository,package,add,install,uninstall,remove,apps,applications,games,flatpak"
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+LOCALE_CANDIDATES = [
+    os.path.join(SCRIPT_DIR, "usr", "share", "cinnaapps", "locale"),
+    "/usr/share/cinnaapps/locale",
+    "/usr/share/locale",
+]
+OUTPUT = os.path.join(
+    SCRIPT_DIR,
+    "usr", "share", "applications",
+    "io.github.diegobarbosadeveloper.CinnaInstaller.desktop",
+)
+
+os.environ.setdefault("LANGUAGE", "en_US.UTF-8")
+for localedir in LOCALE_CANDIDATES:
+    if os.path.isdir(localedir):
+        gettext.install(DOMAIN, localedir)
+        break
+else:
+    gettext.install(DOMAIN, fallback=True)
+
+content = """[Desktop Entry]
+Name=CinnaInstaller
+GenericName=%s
+Comment=%s
+Exec=cinna-installer
+Icon=cinna-installer
+Terminal=false
+Type=Application
+Categories=System;PackageManager;
+Keywords=%s;
+StartupNotify=true
+""" % (_("Software Manager"), _("Install, remove and update applications"), KEYWORDS.replace(",", ";"))
+
+with open(OUTPUT, "w") as f:
+    f.write(content)
+
+print("Wrote %s" % OUTPUT)
