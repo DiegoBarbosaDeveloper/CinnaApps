@@ -22,7 +22,6 @@ from operator import attrgetter
 
 import gi
 from gi.repository import GLib
-GLib.set_prgname("multishop")
 
 gi.require_version('Gtk', '3.0')
 try:
@@ -42,6 +41,7 @@ except Exception:
 
 from installer import installer
 from installer import dialogs
+from installer import branding
 from installer.pkgInfo import (is_native_pkg_hash, is_flatpak_pkg_hash,
                                normalize_native_pkg_hash)
 from installer.settings import get_settings
@@ -52,7 +52,8 @@ from misc import print_timing, networking_available
 import imaging
 from screenshot_window import ScreenshotWindow
 
-logger = logging.getLogger("multishop.mintinstall")
+GLib.set_prgname(branding.EXECUTABLE)
+logger = logging.getLogger(branding.LOG_NAME + ".cinna_installer")
 
 
 from math import pi
@@ -74,21 +75,21 @@ PACKAGE_TYPE_COMBO_SUMMARY = 2
 PACKAGE_TYPE_COMBO_ICON_NAME = 3
 PACKAGE_TYPE_COMBO_PKGINFO = 4
 
-# Don't let mintinstall run as root
+# Don't let CinnaInstaller run as root
 if os.getuid() == 0:
     logger.error("The software manager should not be run as root. Please run it in user mode.")
     sys.exit(1)
 
 # i18n
-APP = 'mintinstall'
+APP = branding.GETTEXT_DOMAIN
 
 def _resolve_locale_dir():
     """Pick the first existing locale directory for this distro.
 
     Why: the legacy Mint path does not exist elsewhere; fall back to
-    MultiShop's own locale dir, then the generic system dir.
+    CinnaApps' own locale dir, then the generic system dir.
     """
-    for candidate in ("/usr/share/multishop/locale", "/usr/share/locale",
+    for candidate in ("/usr/share/cinnaapps/locale", "/usr/share/locale",
                       "/usr/share/linuxmint/locale"):
         if os.path.isdir(candidate):
             return candidate
@@ -102,13 +103,13 @@ _ = gettext.gettext
 
 try:
     import setproctitle
-    setproctitle.setproctitle("multishop")
+    setproctitle.setproctitle(branding.EXECUTABLE)
 except Exception:
     pass
 
 libdir = os.path.dirname(os.path.abspath(__file__))
-_local_share = os.path.normpath(os.path.join(libdir, "..", "..", "share", "multishop"))
-SHARE_DIR = _local_share if os.path.isdir(_local_share) else "/usr/share/multishop"
+_local_share = os.path.normpath(os.path.join(libdir, "..", "..", "share", branding.CONFIG_DIR_NAME))
+SHARE_DIR = _local_share if os.path.isdir(_local_share) else "/usr/share/" + branding.CONFIG_DIR_NAME
 
 _icon_theme = Gtk.IconTheme.get_default()
 if _icon_theme is not None:
@@ -138,7 +139,7 @@ ALIASES['wine-installer'] = "Wine"
 
 _data_candidates = [
     os.path.join(libdir, "apt_flatpak_match_data.info"),
-    "/usr/lib/multishop/apt_flatpak_match_data.info",
+    "/usr/lib/cinnaapps/apt_flatpak_match_data.info",
 ]
 match_data = {"apt_flatpak_matches": {}}
 for _p in _data_candidates:
@@ -154,8 +155,8 @@ FLATPAK_EQUIVS = NATIVE_TO_FLATPAK
 DEB_EQUIVS = FLATPAK_TO_NATIVE
 
 pkg_tile_ui_candidates = [
-    os.path.join(SHARE_DIR, "mintinstall.gresource"),
-    "/usr/share/multishop/mintinstall.gresource",
+    os.path.join(SHARE_DIR, "cinna-installer.gresource"),
+    "/usr/share/cinnaapps/cinna-installer.gresource",
 ]
 for _p in pkg_tile_ui_candidates:
     if os.path.exists(_p):
@@ -674,7 +675,7 @@ def _load_builder(filename):
     """Load a Gtk.Builder from gresource when available, else from local/share files."""
     builder = Gtk.Builder()
     try:
-        builder.add_from_resource("/com/multishop/" + filename)
+        builder.add_from_resource(branding.RESOURCE_PREFIX + "/" + filename)
         return builder
     except Exception:
         pass
@@ -682,7 +683,7 @@ def _load_builder(filename):
     if os.path.exists(local):
         builder.add_from_file(local)
         return builder
-    builder.add_from_file("/usr/share/multishop/" + filename)
+    builder.add_from_file("/usr/share/" + branding.CONFIG_DIR_NAME + "/" + filename)
     return builder
 
 class Application(Gtk.Application):
@@ -697,7 +698,7 @@ class Application(Gtk.Application):
     PAGE_PREFS = "prefs"
 
     def __init__(self):
-        super(Application, self).__init__(application_id='com.linuxmint.mintinstall',
+        super(Application, self).__init__(application_id=branding.APP_ID,
                                           flags=Gio.ApplicationFlags.HANDLES_OPEN | Gio.ApplicationFlags.HANDLES_COMMAND_LINE)
 
         self.gui_ready = False
@@ -899,7 +900,7 @@ class Application(Gtk.Application):
             return
 
         # Build the GUI
-        self.builder = _load_builder("mintinstall.glade")
+        self.builder = _load_builder("cinna-installer.glade")
 
         self.main_window = self.builder.get_object("main_window")
         imaging.set_scale_widget(self.main_window)
@@ -907,7 +908,7 @@ class Application(Gtk.Application):
         GLib.set_application_name(_("Software Manager"))
         self.set_default_window_size()
 
-        self.main_window.set_icon_name("mintinstall")
+        self.main_window.set_icon_name(branding.EXECUTABLE)
         self.main_window.connect("delete_event", self.close_application)
         self.main_window.connect("key-press-event", self.on_keypress)
         self.main_window.connect("button-press-event", self.on_buttonpress)
@@ -1844,8 +1845,8 @@ class Application(Gtk.Application):
         file = Gio.File.new_for_path(screenshot.path)
 
         try:
-            info = file.query_info("metadata::mintinstall-screenshot-source-url", Gio.FileQueryInfoFlags.NONE, None)
-            url = info.get_attribute_string("metadata::mintinstall-screenshot-source-url")
+            info = file.query_info("metadata::cinnaapps-screenshot-source-url", Gio.FileQueryInfoFlags.NONE, None)
+            url = info.get_attribute_string("metadata::cinnaapps-screenshot-source-url")
             if url is not None:
                 return url
         except GLib.Error as e:
@@ -1985,7 +1986,7 @@ class Application(Gtk.Application):
         dlg = Gtk.AboutDialog()
         dlg.set_transient_for(self.main_window)
         dlg.set_title(_("About"))
-        dlg.set_program_name("mintinstall")
+        dlg.set_program_name(branding.APP_NAME)
         dlg.set_comments(_("Software Manager"))
         try:
             with open('/usr/share/common-licenses/GPL', 'r') as h:
@@ -1995,8 +1996,8 @@ class Application(Gtk.Application):
             logger.warning("Could not read GPL license text: %s", e)
 
         dlg.set_version("__DEB_VERSION__")
-        dlg.set_icon_name("mintinstall")
-        dlg.set_logo_icon_name("mintinstall")
+        dlg.set_icon_name(branding.EXECUTABLE)
+        dlg.set_logo_icon_name(branding.EXECUTABLE)
 
         def close(w, res):
             if res == Gtk.ResponseType.CANCEL or res == Gtk.ResponseType.DELETE_EVENT:

@@ -1086,7 +1086,7 @@ def _pkginfo_from_file_thread(cache, file, callback):
                     rpool = appstream_pool.Pool(remote)
                     _process_remote(cache, rpool, fp_sys, remote, Flatpak.get_default_arch())
 
-                # Add the ref to the cache, so we can work with it like any other in mintinstall
+                # Add the ref to the cache, so we can work with it like any other in CinnaInstaller
                 pkginfo = _add_package_to_cache(cache, rpool, ref, remote.get_url(), False)
 
                 # Some flatpakref files will have a pointer to a runtime .flatpakrepo file

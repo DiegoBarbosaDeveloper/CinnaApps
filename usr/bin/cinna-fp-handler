@@ -1,4 +1,11 @@
 #!/usr/bin/python3
+"""Mime handler that forwards Flatpak refs/URLs to CinnaInstaller.
+
+Why: the desktop entry registers this for application/vnd.flatpak.ref,
+application/vnd.flatpak.repo and the flatpak+http(s) URI schemes. Local
+files are passed through; remote URLs are downloaded to a temporary
+file first, which is removed afterwards.
+"""
 
 import os
 import subprocess
@@ -7,8 +14,13 @@ import tempfile
 
 import gi
 gi.require_version('Gio', '2.0')
-gi.require_version('XApp', '1.0')
-from gi.repository import Gio, GLib, XApp
+from gi.repository import Gio, GLib
+
+
+def _launcher_path():
+    """Return the sibling cinna-installer launcher (dev or installed)."""
+    sibling = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cinna-installer")
+    return sibling if os.path.exists(sibling) else "cinna-installer"
 
 
 def main():
@@ -24,7 +36,7 @@ def main():
             suffix = ".flatpakref"
 
         try:
-            fd, tmp_path = tempfile.mkstemp(suffix=suffix, prefix="mintinstall-", dir=XApp.get_tmp_dir())
+            fd, tmp_path = tempfile.mkstemp(suffix=suffix, prefix="cinna-installer-")
             os.close(fd)
 
             src = Gio.File.new_for_uri(url)
@@ -33,11 +45,11 @@ def main():
 
             args = [tmp_path]
         except GLib.Error as e:
-            print("mintinstall-fp-handler: Failed to download %s: %s" % (url, e.message), file=sys.stderr)
+            print("cinna-fp-handler: Failed to download %s: %s" % (url, e.message), file=sys.stderr)
             sys.exit(1)
 
     try:
-        subprocess.call(["/usr/lib/linuxmint/mintinstall/mintinstall.py", "install"] + args)
+        subprocess.call([_launcher_path(), "install"] + args)
     finally:
         if tmp_path:
             try:

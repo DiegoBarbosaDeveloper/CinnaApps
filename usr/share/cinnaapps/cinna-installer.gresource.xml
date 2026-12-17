@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gresources>
-  <gresource prefix="/com/multishop">
-    <file>mintinstall.glade</file>
+  <gresource prefix="/io/github/diegobarbosadeveloper/CinnaInstaller">
+    <file>cinna-installer.glade</file>
     <file>package-tile.glade</file>
   </gresource>
 </gresources>

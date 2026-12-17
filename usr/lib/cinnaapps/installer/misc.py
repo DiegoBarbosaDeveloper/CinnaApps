@@ -9,6 +9,8 @@ import sys
 import html2text
 import html2text.config
 
+from . import branding
+
 def _env_flag(name):
     """Return True when env var *name* is set to a truthy value.
 
@@ -21,16 +23,16 @@ DEBUG_MODE = _env_flag("DEBUG")
 DEBUG_QUERIES = _env_flag("DEBUG_QUERIES")
 
 def setup_logging():
-    """Configure the shared 'multishop' logger (idempotent).
+    """Configure the shared suite logger (idempotent).
 
     Why: one handler/level for the whole app instead of ad-hoc
     prints with mint-common/MintInstall prefixes scattered around.
-    Level comes from DEBUG; child loggers (multishop.<module>)
+    Level comes from DEBUG; child loggers (<branding.LOG_NAME>.<module>)
     propagate here.
     """
     if getattr(setup_logging, "_done", False):
         return
-    logger = logging.getLogger("multishop")
+    logger = logging.getLogger(branding.LOG_NAME)
     handler = logging.StreamHandler(sys.stderr)
     handler.setFormatter(logging.Formatter("%(levelname)s %(name)s: %(message)s"))
     logger.handlers = [handler]
@@ -39,7 +41,7 @@ def setup_logging():
     setup_logging._done = True
 
 setup_logging()
-logger = logging.getLogger("multishop.installer.misc")
+logger = logging.getLogger(branding.LOG_NAME + ".installer.misc")
 
 class dash_match_dummy():
     def sub(self, a, b):

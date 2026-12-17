@@ -514,10 +514,10 @@ def _load_appstream_enrichment():
     Why: PackageKit only gives name/summary/version; AppStream adds
     proper display names, descriptions, icons, keywords and urls.
     Every source is optional: with no catalogs (or
-    MULTISHOP_NO_APPSTREAM=1) this returns {} and the catalog falls
+    CINNAAPPS_NO_APPSTREAM=1) this returns {} and the catalog falls
     back to PackageKit fields unchanged.
     """
-    if os.environ.get("MULTISHOP_NO_APPSTREAM"):
+    if os.environ.get("CINNAAPPS_NO_APPSTREAM") or os.environ.get("MULTISHOP_NO_APPSTREAM"):
         return {}
     enrichment = {}
     try:
@@ -532,7 +532,7 @@ def _load_appstream_enrichment():
     return enrichment
 
 
-# PackageKit group -> mintinstall section names (Debian-style keys used
+# PackageKit group -> CinnaInstaller section names (Debian-style keys used
 # by Application.sections). Several sections can share one category.
 PK_GROUP_SECTIONS = {
     "ACCESSORIES": ("accessories", "utils"),
@@ -579,7 +579,7 @@ APPSTREAM_SECTIONS = {
 
 
 def _sections_for_package(group, appstream_categories):
-    """Return the mintinstall section names that a package belongs to.
+    """Return the CinnaInstaller section names that a package belongs to.
 
     Why: categories are driven by Debian-style section keys, but the
     native backend is PackageKit; map its group enum (and AppStream

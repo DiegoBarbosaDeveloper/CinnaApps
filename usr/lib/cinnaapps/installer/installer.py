@@ -248,7 +248,7 @@ class Installer(GObject.Object):
 
             return True
         except:
-            warn("No flatpak support, install flatpak and gir1.2-flatpak-1.0 and restart mintinstall to enable it.")
+            warn("No flatpak support, install flatpak and gir1.2-flatpak-1.0 and restart CinnaInstaller to enable it.")
 
         return False
 

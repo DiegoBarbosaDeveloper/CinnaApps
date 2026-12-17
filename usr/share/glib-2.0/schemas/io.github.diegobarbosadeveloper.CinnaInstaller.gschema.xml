@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <!-- MultiShop settings. Keys and defaults intentionally mirror
+  <!-- CinnaInstaller settings. Keys and defaults intentionally mirror
        com.linuxmint.install so behavior is identical when this
        schema replaces the legacy Mint one. -->
-  <schema id="com.multishop.MultiShop" path="/com/multishop/multishop/">
+  <schema id="io.github.diegobarbosadeveloper.CinnaInstaller" path="/io/github/diegobarbosadeveloper/CinnaInstaller/">
     <key name="search-in-summary" type="b">
       <default>true</default>
       <summary>Search in package summaries</summary>

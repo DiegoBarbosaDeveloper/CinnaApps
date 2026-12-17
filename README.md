@@ -1,17 +1,18 @@
-# MultiShop
+# CinnaInstaller
 
-Fork/adaptación de `mintinstall` (Linux Mint Software Manager) para funcionar en múltiples distros.
+Aplicación de la suite **CinnaApps**: fork/adaptación de `mintinstall` (Linux Mint Software Manager) para funcionar en múltiples distros con Cinnamon.
 
 - **Backend nativo:** PackageKit (`PackageKitGlib`) en lugar de `python-apt`/`aptkit`.
 - **Backend secundario:** Flatpak.
-- **Estado:** MVP en progreso (Fase 0/1).
+- **App-id:** `io.github.diegobarbosadeveloper.CinnaInstaller`.
+- **Estado:** MVP funcional; en fase de rebrand y pulido.
 
 > Objetivo inmediato: que funcione bien en **Mint/Ubuntu y Fedora**. Luego ampliar a más distros.
 
 ## Qué hace ahora (MVP)
 
-- Base importada desde `linuxmint/mintinstall` + backend `installer` de `linuxmint/mintcommon` (embebido en `usr/lib/multishop/installer/`).
-- Backend nativo reescrito a PackageKit (`usr/lib/multishop/installer/_apt.py`) para:
+- Base importada desde `linuxmint/mintinstall` + backend `installer` de `linuxmint/mintcommon` (embebido en `usr/lib/cinnaapps/installer/`).
+- Backend nativo reescrito a PackageKit (`usr/lib/cinnaapps/installer/_apt.py`) para:
   - resolver paquetes,
   - listar paquetes instalados/disponibles,
   - instalar / desinstalar.
@@ -20,10 +21,10 @@ Fork/adaptación de `mintinstall` (Linux Mint Software Manager) para funcionar e
 
 ## Estructura
 
-- `usr/bin/multishop` — launcher de desarrollo.
-- `usr/lib/multishop/mintinstall.py` — UI principal (GTK3).
-- `usr/lib/multishop/installer/` — backend embebido (PackageKit + Flatpak).
-- `usr/share/multishop/` — recursos de UI.
+- `usr/bin/cinna-installer` — launcher de desarrollo.
+- `usr/lib/cinnaapps/cinna_installer.py` — UI principal (GTK3).
+- `usr/lib/cinnaapps/installer/` — backend embebido (PackageKit + Flatpak) e identidad de marca (`branding.py`).
+- `usr/share/cinnaapps/` — recursos de UI.
 - `AGENTS.md` — instrucciones para agentes.
 - `BACKLOG.md` — registro de pendientes.
 
@@ -67,26 +68,26 @@ sudo apt install gir1.2-xapp-1.0 python3-setproctitle
 find usr -name "*.py" | xargs python3 -m py_compile
 
 # Arranque de la GUI (requiere sesión gráfica)
-python3 usr/bin/multishop
+python3 usr/bin/cinna-installer
 ```
 
 ## Ejecutar en desarrollo
 
 ```bash
-python3 usr/bin/multishop
+python3 usr/bin/cinna-installer
 ```
 
 o
 
 ```bash
-python3 usr/lib/multishop/mintinstall.py
+python3 usr/lib/cinnaapps/cinna_installer.py
 ```
 
 ## Limitaciones conocidas (MVP)
 
 - Catálogo/metadata nativa aún en ajuste (integración AppStream + PackageKit por pulir).
 - UX de transacciones PackageKit básica (progreso/errores/confirmación mejorable).
-- Aún hay remanentes de Mint (schema GSettings, textos/rutas apt-specific, reviews/housekeeping) con fallbacks parciales.
+- Aún hay remanentes de Mint (nombres de iconos, schema GSettings legado, textos/rutas apt-specific, reviews/housekeeping) con fallbacks parciales.
 - Sin reviews/ratings/screenshots por ahora (planificado para después del MVP).
 
 ## Backlog

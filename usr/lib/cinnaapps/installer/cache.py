@@ -8,14 +8,21 @@ from gi.repository import GLib, GObject
 
 from . import _apt
 from . import _flatpak
+from . import branding
 from ._flatpak import FlatpakRemoteInfo
 from .pkgInfo import (FlatpakPkgInfo, NativePkgInfo, is_native_pkg_hash,
                       is_flatpak_pkg_hash)
 from .misc import print_timing, debug, warn
 from typing import Optional
 
-SYS_CACHE_PATH = "/var/cache/multishop/pkginfo.json"
-USER_CACHE_PATH = os.path.join(GLib.get_user_cache_dir(), "multishop", "pkginfo.json")
+SYS_CACHE_PATH = "/var/cache/%s/pkginfo.json" % branding.CACHE_DIR_NAME
+USER_CACHE_PATH = os.path.join(GLib.get_user_cache_dir(), branding.CACHE_DIR_NAME, "pkginfo.json")
+
+# Pre-rebrand cache locations. They are read when the new path has no
+# cache yet, so the first start after the rebrand doesn't spend minutes
+# regenerating the catalog; saves always go to the new path.
+PREVIOUS_SYS_CACHE_PATH = "/var/cache/multishop/pkginfo.json"
+PREVIOUS_USER_CACHE_PATH = os.path.join(GLib.get_user_cache_dir(), "multishop", "pkginfo.json")
 
 MAX_AGE = 7 * (60 * 60 * 24) # days
 
@@ -156,19 +163,23 @@ class PkgCache(object):
     def _get_best_load_path(self):
         # If a custom path is set, always regenerate the cache.
         if self.custom_cache_path is not None:
-            return None 
+            return None
+
+        # Read the pre-rebrand cache until a new one has been saved.
+        sys_cache = self._existing(SYS_CACHE_PATH, PREVIOUS_SYS_CACHE_PATH)
+        user_cache = self._existing(USER_CACHE_PATH, PREVIOUS_USER_CACHE_PATH)
 
         try:
-            sys_mtime = os.path.getmtime(SYS_CACHE_PATH)
+            sys_mtime = os.path.getmtime(sys_cache)
 
-            if ((time.time() - MAX_AGE) > sys_mtime) or not os.access(SYS_CACHE_PATH, os.R_OK):
+            if ((time.time() - MAX_AGE) > sys_mtime) or not os.access(sys_cache, os.R_OK):
                 debug("Installer: System pkgcache too old or not accessible, skipping")
                 sys_mtime = 0
         except OSError:
             sys_mtime = 0
 
         try:
-            user_mtime = os.path.getmtime(USER_CACHE_PATH)
+            user_mtime = os.path.getmtime(user_cache)
 
             if (time.time() - MAX_AGE) > user_mtime:
                 debug("Installer: User pkgcache too old, skipping")
@@ -184,13 +195,24 @@ class PkgCache(object):
 
         # Select the most recent
         if sys_mtime > user_mtime:
-            most_recent = SYS_CACHE_PATH
+            most_recent = sys_cache
             debug("Installer: System pkgcache is most recent, using it.")
         else:
-            most_recent = USER_CACHE_PATH
+            most_recent = user_cache
             debug("Installer: User pkgcache is most recent, using it.")
 
         return Path(most_recent)
+
+    @staticmethod
+    def _existing(path, previous):
+        """Return *previous* when *path* is absent but *previous* exists.
+
+        Why: the rebrand moved the cache directory; reading the old file
+        avoids a full catalog regeneration on the first run.
+        """
+        if not os.path.exists(path) and os.path.exists(previous):
+            return previous
+        return path
 
     @print_timing
     def _load_cache(self):
@@ -260,7 +282,7 @@ class PkgCache(object):
 
         # If we're refreshing only a specific package type, don't destroy existing
         # items of the other type (otherwise if the cache is refreshed by mintupdate's
-        # flatpak updater mintinstall will end up starting without any apt package info
+        # flatpak updater will end up starting without any native package info
         # and look broken).
         with self._item_lock:
             if self.cache_content == "f":

@@ -5,10 +5,11 @@ Why: the app historically used Mint's GSettings schema
 every preference outside Mint and ignored schema defaults. This
 module picks, in order:
 
-1. MultiShop's own schema (com.multishop.MultiShop) when installed
+1. CinnaInstaller's own schema (branding.SCHEMA_ID) when installed
    by packaging,
-2. Mint's legacy schema (keeps existing Mint users' preferences),
-3. a persistent JSON store under XDG_CONFIG_HOME — stable defaults
+2. the pre-rebrand MultiShop schema (com.multishop.MultiShop),
+3. Mint's legacy schema (keeps existing Mint users' preferences),
+4. a persistent JSON store under XDG_CONFIG_HOME — stable defaults
    and persistence on any distro, no schema required.
 
 The JSON store mirrors the Gio.Settings surface the app uses
@@ -18,14 +19,18 @@ keys and defaults, so behavior is consistent across distros.
 
 import json
 import os
+import shutil
 
 from gi.repository import Gio, GLib
 
-OWN_SCHEMA_ID = "com.multishop.MultiShop"
+from . import branding
+
+OWN_SCHEMA_ID = branding.SCHEMA_ID
+PREVIOUS_OWN_SCHEMA_ID = "com.multishop.MultiShop"
 LEGACY_SCHEMA_ID = "com.linuxmint.install"
 
 # Keys and defaults identical to com.linuxmint.install (see
-# usr/share/glib-2.0/schemas/com.multishop.MultiShop.gschema.xml).
+# usr/share/glib-2.0/schemas/<branding.SCHEMA_ID>.gschema.xml).
 DEFAULTS = {
     "search-in-summary": True,
     "search-in-description": False,
@@ -44,7 +49,8 @@ class JsonSettings:
         """Load settings from *path* (default: XDG config dir)."""
         if path is None:
             config_dir = GLib.get_user_config_dir()
-            path = os.path.join(config_dir, "multishop", "settings.json")
+            path = os.path.join(config_dir, branding.CONFIG_DIR_NAME, "settings.json")
+            _migrate_previous_json(path)
         self._path = path
         self._values = {}
         self._callbacks = []
@@ -145,6 +151,23 @@ class JsonSettings:
         return len(self._callbacks)
 
 
+def _migrate_previous_json(path):
+    """Copy the pre-rebrand JSON settings to *path* when missing.
+
+    Why: users coming from MultiShop keep their preferences
+    (installed-apps list, search flags) instead of silently resetting
+    to defaults on first start after the rebrand.
+    """
+    previous = os.path.join(GLib.get_user_config_dir(), "multishop", "settings.json")
+    if os.path.exists(path) or not os.path.exists(previous):
+        return
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        shutil.copy2(previous, path)
+    except OSError:
+        pass
+
+
 _settings = None
 _active_schema_id = None
 
@@ -154,7 +177,7 @@ def get_settings():
     global _settings, _active_schema_id
     if _settings is not None:
         return _settings
-    for schema_id in (OWN_SCHEMA_ID, LEGACY_SCHEMA_ID):
+    for schema_id in (OWN_SCHEMA_ID, PREVIOUS_OWN_SCHEMA_ID, LEGACY_SCHEMA_ID):
         try:
             source = Gio.SettingsSchemaSource.get_default()
             if source is not None and source.lookup(schema_id, True) is not None:

@@ -12,10 +12,11 @@ import multiprocessing
 from pathlib import Path
 
 import misc  # noqa: F401  (importing it runs installer.misc.setup_logging)
+from installer import branding
 
-logger = logging.getLogger("multishop.housekeeping")
+logger = logging.getLogger(branding.LOG_NAME + ".housekeeping")
 
-SCREENSHOT_DIR = os.path.join(GLib.get_user_cache_dir(), "mintinstall", "screenshots")
+SCREENSHOT_DIR = os.path.join(GLib.get_user_cache_dir(), branding.CACHE_DIR_NAME, "screenshots")
 
 MAX_AGE = 14 * (60 * 60 * 24) # days
 
