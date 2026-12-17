@@ -1,0 +1,1211 @@
+# Polish translation for linuxmint
+# Copyright (c) 2009 Rosetta Contributors and Canonical Ltd 2009
+# This file is distributed under the same license as the linuxmint package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2009.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: linuxmint\n"
+"Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
+"POT-Creation-Date: 2026-11-12 11:46+0000\n"
+"PO-Revision-Date: 2026-11-12 13:30+0000\n"
+"Last-Translator: Marek Adamski <Unknown>\n"
+"Language-Team: Polish <pl@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2;\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:41+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
+
+#: usr/lib/linuxmint/mintUpdate/aptUpdater.py:351
+#, python-format
+msgid "Linux kernel %s"
+msgstr "Jądro Linuksa %s"
+
+#: usr/lib/linuxmint/mintUpdate/aptUpdater.py:352
+msgid "The Linux kernel."
+msgstr "Jądro Linuksa."
+
+#: usr/lib/linuxmint/mintUpdate/aptUpdater.py:353
+msgid ""
+"The Linux Kernel is responsible for hardware and drivers support. Note that "
+"this update will not remove your existing kernel. You will still be able to "
+"boot with the current kernel by choosing the advanced options in your boot "
+"menu. Please be cautious though.. kernel regressions can affect your ability "
+"to connect to the Internet or to log in graphically. DKMS modules are "
+"compiled for the most recent kernels installed on your computer. If you are "
+"using proprietary drivers and you want to use an older kernel, you will need "
+"to remove the new one first."
+msgstr ""
+"Jądro Linuksa odpowiedzialne jest za sprzęt oraz obsługę sterowników. Należy "
+"pamiętać, że ta aktualizacja nie usuwa bieżących jąder. Nadal będzie można "
+"uruchomić system z bieżącym jądrem poprzez wybór zaawansowanych opcji w menu "
+"rozruchu. Proszę być ostrożnym... błędy regresji jąder mogą mieć wpływ na "
+"łączenie się z Internetem lub logowanie graficzne. Moduły DKMS są "
+"skompilowane dla najnowszych jąder zainstalowanych na komputerze. Jeśli "
+"używasz sterowników własnościowych i chcesz używać starszego jądra, trzeba "
+"będzie najpierw usunąć najnowszy."
+
+#: usr/lib/linuxmint/mintUpdate/Classes.py:390
+msgid "Installing"
+msgstr "Instalowanie"
+
+#: usr/lib/linuxmint/mintUpdate/Classes.py:436
+msgid "A Flatpak runtime package"
+msgstr "Pakiet środowiska wykonawczego Flatpak"
+
+#: usr/lib/linuxmint/mintUpdate/flatpak-update-worker.py:37
+#: usr/lib/linuxmint/mintUpdate/preferences.py:159
+msgid "Flatpak updates"
+msgstr "Aktualizacje Flatpak"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:74
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:251
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:621
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1611
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2157 generate_desktop_files:25
+msgid "Update Manager"
+msgstr "Menedżer aktualizacji"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:86
+msgid "B"
+msgstr "B"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:86
+msgid "KB"
+msgstr "KB"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:86
+msgid "MB"
+msgstr "MB"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:86
+msgid "GB"
+msgstr "GB"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:274
+msgid "Upgrade"
+msgstr "Aktualizuj"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:279
+msgid "Name"
+msgstr "Nazwa"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:283
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:461
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1477
+msgid "Old Version"
+msgstr "Stara wersja"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:287
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:467
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1480
+msgid "New Version"
+msgstr "Nowa wersja"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:291
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:479
+msgid "Size"
+msgstr "Rozmiar"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:295
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:449
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1471
+msgid "Type"
+msgstr "Rodzaj"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:299
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:473
+msgid "Origin"
+msgstr "Pochodzenie"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:356
+#: usr/share/linuxmint/mintupdate/main.ui.h:3
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:3
+msgid "Refresh"
+msgstr "Odśwież"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:360
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:442
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1428
+#: usr/share/linuxmint/mintupdate/main.ui.h:20
+msgid "Information"
+msgstr "Informacje"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:364
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:399
+#: usr/lib/linuxmint/mintUpdate/preferences.py:33
+msgid "Preferences"
+msgstr "Właściwości"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:368
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:389
+msgid "Quit"
+msgstr "Wyjdź"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:378
+msgid "_File"
+msgstr "_Plik"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:382
+msgid "Close window"
+msgstr "Zamknij okno"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:395
+msgid "_Edit"
+msgstr "_Edycja"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:404
+msgid "System Snapshots"
+msgstr "System migawek"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:409
+msgid "Software Sources"
+msgstr "Zasoby oprogramowania"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:431
+#, python-format
+msgid "Upgrade to %s"
+msgstr "Zaktualizuj do %s"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:435
+msgid "_View"
+msgstr "_Widok"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:439
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1459
+msgid "History of Updates"
+msgstr "Historia aktualizacji"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:445
+msgid "Visible Columns"
+msgstr "Widoczne kolumny"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:455
+msgid "Package"
+msgstr "Pakiet"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:487
+msgid "Show Descriptions"
+msgstr "Pokaż opisy"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:495
+msgid "_Help"
+msgstr "_Pomoc"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:500
+msgid "Welcome Screen"
+msgstr "Ekran powitalny"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:505
+msgid "Keyboard Shortcuts"
+msgstr "Skróty klawiaturowe"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:509
+msgid "Contents"
+msgstr "Zawartość"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:515
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1609
+msgid "About"
+msgstr "O programie"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:619
+msgid "Cannot Proceed"
+msgstr "Nie można kontynuować"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:620
+msgid ""
+"Another process is currently using the package management system. Please "
+"wait for it to finish and then try again."
+msgstr ""
+"Inny proces korzysta obecnie z systemu zarządzania pakietami. Zaczekaj, aż "
+"skończy, a następnie spróbuj ponownie."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:628
+#: usr/share/linuxmint/mintupdate/main.ui.h:15
+msgid "OK"
+msgstr "OK"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:652
+msgid "Yes"
+msgstr "Tak"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:653
+msgid "No"
+msgstr "Nie"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:686
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:828
+#, python-format
+msgid "%(selected)d update selected (%(size)s)"
+msgid_plural "%(selected)d updates selected (%(size)s)"
+msgstr[0] "Wybrano %(selected)d aktualizację (%(size)s)"
+msgstr[1] "Wybrano %(selected)d aktualizacje (%(size)s)"
+msgstr[2] "Wybrano %(selected)d aktualizacji (%(size)s)"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:693
+#, python-format
+msgid "%d update available"
+msgid_plural "%d updates available"
+msgstr[0] "%d dostępna aktualizacja"
+msgstr[1] "%d dostępne aktualizacje"
+msgstr[2] "%d dostępnych aktualizacji"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:702
+#: usr/share/linuxmint/mintupdate/main.ui.h:19
+msgid "Your system is up to date"
+msgstr "System jest aktualny"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:706
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1870
+msgid "Restart required"
+msgstr "Wymagane jest ponowne uruchomienie"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:728
+#, python-format
+msgid "%d security update"
+msgid_plural "%d security updates"
+msgstr[0] "%d aktualizacja bezpieczeństwa"
+msgstr[1] "%d aktualizacje bezpieczeństwa"
+msgstr[2] "%d aktualizacji bezpieczeństwa"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:729
+#, python-format
+msgid "%d software update"
+msgid_plural "%d software updates"
+msgstr[0] "%d aktualizacja oprogramowania"
+msgstr[1] "%d aktualizacje oprogramowania"
+msgstr[2] "%d aktualizacji oprogramowania"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:735
+msgid "Apply them to keep your operating system safe and up to date."
+msgstr "Zastosuj je, aby system operacyjny pozostał bezpieczny i aktualny."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:739
+msgid "Updates are available"
+msgstr "Dostępne są aktualizacje"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:742
+msgid "View updates"
+msgstr "Pokaż aktualizacje"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:743
+msgid "Enable automatic updates"
+msgstr "Włącz automatyczne aktualizacje"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:825
+msgid "No updates selected"
+msgstr "Nie została zaznaczona żadna aktualizacja"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:891
+#: usr/share/linuxmint/mintupdate/main.ui.h:5
+msgid "Welcome to the Update Manager"
+msgstr "Witamy w menedżerze aktualizacji"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:983
+msgid "Most recent change"
+msgstr "Ostatnia zmiana"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:992
+#, python-format
+msgid "Website: %s"
+msgstr "Strona internetowa: %s"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1114
+msgid "Downloading changelog..."
+msgstr "Pobieranie listy zmian..."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1116
+msgid "No changelog available"
+msgstr "Lista zmian niedostępna"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1288
+msgid "Total size: <"
+msgstr "Całkowity rozmiar: <"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1293
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1323
+msgid "Total size:"
+msgstr "Całkowity rozmiar:"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1296
+msgid "This update affects the following installed package:"
+msgid_plural "This update affects the following installed packages:"
+msgstr[0] "Ta aktualizacja ma wpływ na zainstalowany pakiet:"
+msgstr[1] "Ta aktualizacja ma wpływ na następujące zainstalowane pakiety:"
+msgstr[2] "Ta aktualizacja ma wpływ na następujące zainstalowane pakiety:"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1306
+msgid "Select a single update to view its description and changelog."
+msgstr ""
+"Wybierz pojedynczą aktualizację, aby wyświetlić jej opis oraz listę zmian."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1318
+msgid "The selected updates affect the following installed package:"
+msgid_plural "The selected updates affect the following installed packages:"
+msgstr[0] ""
+"Wybrane aktualizacje dotyczą następującego zainstalowanego pakietu:"
+msgstr[1] ""
+"Wybrane aktualizacje dotyczą następujących zainstalowanych pakietów:"
+msgstr[2] ""
+"Wybrane aktualizacje dotyczą następujących zainstalowanych pakietów:"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1359
+msgid "Ignore the current update for this package"
+msgid_plural "Ignore the current updates for these packages"
+msgstr[0] "Ignoruj ​​bieżącą aktualizację tego pakietu"
+msgstr[1] "Ignoruj ​​bieżące aktualizacje tych pakietów"
+msgstr[2] "Ignoruj ​​bieżące aktualizacje tych pakietów"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1363
+msgid "Ignore all future updates for this package"
+msgid_plural "Ignore all future updates for these packages"
+msgstr[0] "Ignoruj ​​wszystkie przyszłe aktualizacje tego pakietu"
+msgstr[1] "Ignoruj ​​wszystkie przyszłe aktualizacje tych pakietów"
+msgstr[2] "Ignoruj ​​wszystkie przyszłe aktualizacje tych pakietów"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1468
+msgid "Date"
+msgstr "Data"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1474
+msgid "Update"
+msgstr "Aktualizuj"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1519
+msgid "package"
+msgstr "pakiet"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1749
+msgid "Do you want to switch to a local mirror?"
+msgstr "Czy chcesz przełączyć się na lokalny serwer zwierciadlany?"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1750
+msgid "Local mirrors are usually faster than packages.linuxmint.com."
+msgstr ""
+"Lokalne serwery lustrzane są zazwyczaj szybsze niż packages.linuxmint.com."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1761
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1771
+msgid "Please switch to another mirror"
+msgstr "Prosimy o przełączenie na inny serwer zwierciadlany"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1762
+#, python-format
+msgid "%s is unreachable."
+msgstr "%s jest niedostępny."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1772
+#, python-format
+msgid "The last update on %(mirror)s was %(days)d day ago."
+msgid_plural "The last update on %(mirror)s was %(days)d days ago."
+msgstr[0] ""
+"Ostatnia aktualizacja %(mirror)s miała miejsce %(days)d dzień temu."
+msgstr[1] "Ostatnia aktualizacja %(mirror)s miała miejsce %(days)d dni temu."
+msgstr[2] "Ostatnia aktualizacja %(mirror)s miała miejsce %(days)d dni temu."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1862
+msgid "Checking for updates"
+msgstr "Sprawdzanie dostępności aktualizacji"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1871
+msgid ""
+"You have installed updates that require a restart to take effect. Please "
+"restart your system as soon as possible."
+msgstr ""
+"Zainstalowano aktualizacje, które wymagają ponownego uruchomienia, aby "
+"zaczęły obowiązywać. Uruchom ponownie system tak szybko, jak to możliwe."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1875
+msgid "Restart"
+msgstr "Uruchom ponownie"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1959
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1967
+msgid "Your APT configuration is corrupt."
+msgstr "Twoja konfiguracja APT jest uszkodzona."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1960
+msgid ""
+"Do not install or update anything - doing so could break your operating "
+"system!"
+msgstr ""
+"Nie instaluj ani nie aktualizuj niczego – może to spowodować uszkodzenie "
+"systemu operacyjnego!"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1961
+msgid ""
+"To switch to a different Linux Mint mirror and solve this problem, click OK."
+msgstr ""
+"Kliknij OK, by przełączyć się na inny serwer lustrzany Linux Mint i "
+"rozwiązać ten problem."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1963
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1964
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1987
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1988
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1996
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1997
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2137
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2138
+#: usr/share/linuxmint/mintupdate/main.ui.h:16
+msgid "Could not refresh the list of updates"
+msgstr "Nie można odświeżyć listy aktualizacji"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1966
+msgid "Please switch to another Linux Mint mirror"
+msgstr "Prosimy przełączyć się na inny serwer zwierciadlany Linux Mint"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1985
+msgid "Run 'apt update' in a terminal window to address this"
+msgstr "Uruchom „apt update” w terminalu, aby rozwiązać ten problem"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2034
+msgid "Security update"
+msgstr "Aktualizacja bezpieczeństwa"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2038
+msgid "Kernel update"
+msgstr "Aktualizacja jądra"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2042
+msgid ""
+"Unstable software. Only apply this update to help developers beta-test new "
+"software."
+msgstr ""
+"Niestabilne oprogramowanie. Stosuj te aktualizacje, aby pomóc programistom w "
+"beta-testach nowego oprogramowania."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2046
+msgid "Software update"
+msgstr "Aktualizacja oprogramowania"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2049
+msgid "3rd-party update"
+msgstr "Aktualizacja strony trzeciej:"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2073
+msgid "Flatpak application"
+msgstr "Aplikacja Flatpak"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2075
+msgid "Flatpak runtime"
+msgstr "Środowisko wykonawcze Flatpak"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2098
+msgid "Cinnamon applet"
+msgstr "Aplet środowiska Cinnamon"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2100
+msgid "Cinnamon desklet"
+msgstr "Desklet środowiska Cinnamon"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2105
+msgid "Nemo action"
+msgstr "Działanie Nemo"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2107
+msgid "Cinnamon theme"
+msgstr "Motyw środowiska Cinnamon"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2109
+msgid "Cinnamon extension"
+msgstr "Rozszerzenie środowiska Cinnamon"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2124
+#, python-format
+msgid "Error checking for flatpak updates: %s"
+msgstr "Błąd podczas sprawdzania aktualizacji aplikacji Flatpak: %s"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2227
+msgid "Installing updates"
+msgstr "Instalowanie aktualizacji"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2241
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2242
+msgid "Could not install the security updates"
+msgstr "Instalacja aktualizacji bezpieczeństwa nie powiodła się"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2271
+msgid "Updating Cinnamon Spices"
+msgstr "Aktualizacje dodatków Cinnamona"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2284
+msgid "Could not update Cinnamon Spices"
+msgstr "Nie można zaktualizować dodatków Cinnamona"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:51
+msgid "Options"
+msgstr "Opcje"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:52
+#: usr/share/linuxmint/mintupdate/main.ui.h:21
+msgid "Packages"
+msgstr "Pakiety"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:53
+msgid "Automation"
+msgstr "Automatyzacja"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:69
+msgid "Interface"
+msgstr "Interfejs"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:70
+msgid "Hide the update manager after applying updates"
+msgstr "Ukryj menedżer aktualizacji po zastosowaniu aktualizacji"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:72
+msgid "Only show a tray icon when updates are available or in case of errors"
+msgstr ""
+"Pokazuj ikonę w zasobniku tylko w przypadku dostępnych aktualizacji lub "
+"wystąpienia błędu"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:75
+msgid "Auto-refresh"
+msgstr "Automatyczne odświeżanie"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:76
+msgid "Refresh the list of updates automatically"
+msgstr "Odśwież listę aktualizacji automatycznie"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:88
+msgid "days"
+msgstr "dni"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:89
+msgid "hours"
+msgstr "godziny"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:90
+msgid "minutes"
+msgstr "minuty"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:91
+msgid "First, refresh the list of updates after:"
+msgstr "Najpierw odśwież listę aktualizacji po:"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:95
+msgid "Then, refresh the list of updates every:"
+msgstr "Następnie odśwież listę aktualizacji co:"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:106
+msgid ""
+"Note: The list only gets refreshed while the Update Manager window is closed "
+"(in system tray mode)."
+msgstr ""
+"Uwaga: lista jest odświeżana tylko wtedy, gdy okno Menedżera aktualizacji "
+"jest zamknięte (w trybie zasobnika systemowego)."
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:110
+msgid "Notifications"
+msgstr "Powiadomienia"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:116
+msgid "Only show notifications for security and kernel updates"
+msgstr "Pokazuj powiadomienia tylko dla aktualizacji bezpieczeństwa i jądra"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:119
+msgid ""
+"Show a notification if an update has been available for (in logged-in days):"
+msgstr ""
+"Pokaż powiadomienie, jeśli aktualizacja była dostępna przez (w dniach "
+"zalogowania):"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:122
+msgid "Show a notification if an update is older than (in days):"
+msgstr "Pokaż powiadomienie, jeśli aktualizacja jest starsza niż (w dniach):"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:125
+msgid ""
+"Don't show notifications if an update was applied in the last (in days):"
+msgstr ""
+"Nie pokazuj powiadomień, jeśli aktualizacja została zastosowana w trakcie "
+"ostatnich (dni):"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:154
+msgid "Update types"
+msgstr "Typy aktualizacji"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:154
+msgid "In addition to system packages, check for:"
+msgstr "Oprócz pakietów systemowych sprawdź:"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:156
+msgid "Cinnamon spice updates"
+msgstr "Aktualizacje dodatków Cinnamona"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:168
+msgid "Ignored Updates"
+msgstr "Ignorowane aktualizacje"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:191
+msgid "Package Updates"
+msgstr "Aktualizacje pakietów"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:191
+msgid "Performed as root on a daily basis"
+msgstr "Wykonywane jako administrator raz dziennie"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:192
+msgid "Apply updates automatically"
+msgstr "Zastosuj aktualizacje automatycznie"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:196
+msgid "Export blacklist to /etc/mintupdate.blacklist"
+msgstr "Eksportuj czarną listę do /etc/mintupdate.blacklist"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:200
+msgid ""
+"Click this button to make automatic updates use your current blacklist."
+msgstr ""
+"Kliknij ten przycisk, aby aktualizacje automatyczne korzystały z bieżącej "
+"czarnej listy."
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:206
+msgid "Update Cinnamon spices automatically"
+msgstr "Automatycznie aktualizuj dodatki Cinnamona"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:209
+msgid "Update Flatpaks automatically"
+msgstr "Aktualizuj automatycznie aplikacje Flatpak"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:212
+msgid "Other Updates"
+msgstr "Inne aktualizacje"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:212
+msgid "Performed when you log in"
+msgstr "Wykonywane po zalogowaniu"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:251
+msgid ""
+"Please specify the source package name of the update to ignore (wildcards "
+"are supported) and optionally the version:"
+msgstr ""
+"Wpisz nazwę pakietu aktualizacji do zignorowania (znaki specjalne są "
+"wspierane) i opcjonalnie wersję:"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:252
+msgid "Ignore an Update"
+msgstr "Ignoruj aktualizację"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:260
+msgid "Name:"
+msgstr "Nazwa:"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:262
+msgid "Version:"
+msgstr "Wersja:"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:264
+msgid "(optional)"
+msgstr "(opcjonalnie)"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:22
+msgid "System Upgrade"
+msgstr "Aktualizacja systemu"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:34
+msgid "Introduction"
+msgstr "Wprowadzenie"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:38
+msgid ""
+"Your system is missing critical components. A package corresponding to your "
+"edition of Linux Mint should provide the virtual package 'mint-info' and the "
+"file /etc/linuxmint/info."
+msgstr ""
+"W Twoim systemie brakuje bardzo ważnych komponentów. Pakiet odpowiadający "
+"Twojej edycji Linuksa Mint powinien dostarczać wirtualny pakiet 'mint-info' "
+"i plik /etc/linuxmint/info."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:55
+msgid "No upgrades were found."
+msgstr "Nie odnaleziono aktualizacji."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:64
+msgid "A new version of Linux Mint is available!"
+msgstr "Dostępna jest nowa wersja Linux Mint!"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:85
+#, python-format
+msgid "An upgrade was found but it is not available yet for the %s edition."
+msgstr ""
+"Została znaleziona aktualizacja, ale nie jest ona jeszcze dostępna dla "
+"edycji %s."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:94
+msgid "Release notes"
+msgstr "Informacje o wydaniu"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:101
+msgid ""
+"Please read the release notes before upgrading. They explain all the known "
+"issues, workarounds and solutions associated with the new version."
+msgstr ""
+"Przed aktualizacją prosimy o przeczytanie informacji o wydaniu.\r\n"
+"Wyjaśniają one wszystkie znane problemy, obejścia i rozwiązania kłopotów "
+"związanych z nową wersją."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:105
+#, python-format
+msgid "Release notes for %s"
+msgstr "Informacje o wydaniu dla %s"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:108
+msgid "Click on the link to open the release notes."
+msgstr "Kliknij odnośnik, aby otworzyć informacje o wydaniu."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:116
+msgid "New features"
+msgstr "Nowe możliwości"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:123
+msgid "Please look at the new features introduced in the new version."
+msgstr ""
+"Prosimy o zapoznanie się z nowymi możliwościami wprowadzonymi w nowej wersji."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:127
+#, python-format
+msgid "New features in %s"
+msgstr "Nowe możliwości w %s"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:130
+msgid "Click on the link to browse the new features."
+msgstr "Kliknij odnośnik, aby przejrzeć nowe funkcje."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:138
+msgid "Requirements"
+msgstr "Wymagania"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:147
+#, python-format
+msgid "The package %s needs to be installed before upgrading."
+msgstr "Konieczne jest zainstalowanie pakietu %s przed aktualizacją."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:151
+#, python-format
+msgid "Install %s"
+msgstr "Zainstaluj %s"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:156
+msgid "Click on the button to install the missing package."
+msgstr "Kliknij przycisk, aby zainstalować brakujący pakiet."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:170
+msgid ""
+"New releases provide bug fixes and new features but they also sometimes "
+"introduce new issues. Upgrading always represents a risk. Your data is safe "
+"but new issues can potentially affect your operating system."
+msgstr ""
+"Nowe wydania dostarczają napraw błędów i nowych możliwości, ale czasem "
+"wprowadzają także nowe problemy. Aktualizacja zawsze wiąże się z pewnym "
+"ryzykiem. Twoje dane są bezpieczne, ale nowe problemy potencjalnie mogą "
+"wpłynąć na Twój system operacyjny."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:174
+#, python-format
+msgid "I understand the risk. I want to upgrade to %s."
+msgstr "Rozumiem zagrożenie. Chcę zaktualizować do %s."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:184
+msgid "Summary"
+msgstr "Podsumowanie"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:254
+msgid ""
+"The upgrade did not succeed. Make sure you are connected to the Internet and "
+"try to upgrade again."
+msgstr ""
+"Aktualizacja nie powiodła się. Upewnij się, że jesteś połączony z Internetem "
+"i spróbuj zaktualizować ponownie."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:263
+msgid ""
+"Your operating system was successfully upgraded. Please reboot your computer "
+"for all changes to take effect."
+msgstr ""
+"Twój system operacyjny został pomyślnie zaktualizowany. Prosimy o ponowne "
+"uruchomienie swojego komputera, aby wszystkie zmiany przyniosły efekt."
+
+#: usr/lib/linuxmint/mintUpdate/session_automatic_upgrades.py:42
+msgid "The following spices were automatically updated:"
+msgstr "Następujące dodatki zostały automatycznie zaktualizowane:"
+
+#: usr/lib/linuxmint/mintUpdate/session_automatic_upgrades.py:57
+msgid "Cinnamon was restarted"
+msgstr "Środowisko Cinnamon zostało zrestartowane"
+
+#: generate_desktop_files:26
+msgid "Show and install available updates"
+msgstr "Wyświetl i zainstaluj dostępne aktualizacje"
+
+#: usr/share/linuxmint/mintupdate/history.ui.h:1
+#: usr/share/linuxmint/mintupdate/information.ui.h:3
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:2
+msgid "Close"
+msgstr "Zamknij"
+
+#: usr/share/linuxmint/mintupdate/information.ui.h:1
+msgid "Process ID:"
+msgstr "ID procesu:"
+
+#: usr/share/linuxmint/mintupdate/information.ui.h:2
+msgid "Log file:"
+msgstr "Plik dziennika:"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:1
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:6
+msgid "Clear"
+msgstr "Wyczyść"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:2
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:7
+msgid "Select All"
+msgstr "Zaznacz wszystko"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:4
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:4
+msgid "Install Updates"
+msgstr "Zainstaluj aktualizacje"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:6
+msgid ""
+"This tool provides your operating system with software and security updates."
+msgstr ""
+"To narzędzie zapewnia aktualizacje oprogramowania oraz zabezpieczeń dla "
+"Twojego systemu."
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:7
+msgid "Security updates"
+msgstr "Aktualizacje bezpieczeństwa"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:8
+msgid ""
+"Apply security updates to patch vulnerabilities and keep your computer safe."
+msgstr ""
+"Zastosuj aktualizacje bezpieczeństwa, by załatać podatności i utrzymać swój "
+"komputer bezpiecznym."
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:9
+msgid "Software updates"
+msgstr "Aktualizacje oprogramowania"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:10
+msgid "Apply software updates to fix bugs in your computer."
+msgstr ""
+"Zastosuj aktualizacje oprogramowania, by naprawić problemy swojego komputera."
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:11
+msgid "System snapshots"
+msgstr "Migawki systemu"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:12
+msgid ""
+"Set up system snapshots to protect yourself from mistakes and regressions. "
+"If anything breaks simply restore the last snapshot."
+msgstr ""
+"Ustaw migawki systemu, aby uchronić się przed błędami i regresjami. Jeśli "
+"coś się popsuje, po prostu przywrócisz ostatnią migawkę."
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:13
+msgid ""
+"Linux Mint recommends to set up automated system snapshots and to apply all "
+"available updates. This way, your computer is always secure and you can go "
+"back in time and recover from any potential regression."
+msgstr ""
+"Linux Mint zaleca ustawienie automatycznych migawek systemu oraz "
+"instalowanie wszystkich aktualizacji. Dzięki temu Twój system będzie zawsze "
+"bezpieczny, a Ty będziesz mieć możliwość wycofania zmian i przywrócenia "
+"poprzedniego stanu z jakiejkolwiek potencjalnej regresji."
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:14
+msgid "Help"
+msgstr "Pomoc"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:17
+msgid "A new version of the Update Manager is available"
+msgstr "Nowa wersja Menedżera aktualizacji jest dostępna"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:18
+msgid "Apply the Update"
+msgstr "Zastosuj aktualizację"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:22
+msgid "Changelog"
+msgstr "Lista zmian"
+
+#: usr/share/linuxmint/mintupdate/preferences.ui.h:1
+msgid "Changes made here will not affect automation."
+msgstr "Zmiany wprowadzone tutaj nie wpłyną na automatyzację."
+
+#: usr/share/linuxmint/mintupdate/preferences.ui.h:2
+msgid "Blocked packages"
+msgstr "Zablokowane pakiety"
+
+#: usr/share/linuxmint/mintupdate/preferences.ui.h:3
+msgid ""
+"Packages listed here will never receive updates. Use this option to block "
+"updates that you know cause issues on your system."
+msgstr ""
+"Wymienione tutaj pakiety nigdy nie będą aktualizowane. Użyj tej opcji, aby "
+"zablokować aktualizacje, które powodują problemy w Twoim systemie."
+
+#: usr/share/linuxmint/mintupdate/preferences.ui.h:4
+msgid ""
+"It is recommended to add packages to this list by right-clicking them in the "
+"updates listing."
+msgstr ""
+"Zaleca się dodawanie pakietów do tej listy poprzez kliknięcie ich prawym "
+"przyciskiem myszy na liście aktualizacji."
+
+#: usr/share/linuxmint/mintupdate/preferences.ui.h:5
+msgid ""
+"Make sure your system snapshots are properly configured before enabling "
+"automation."
+msgstr ""
+"Przed włączeniem automatyzacji upewnij się, że migawki systemowe są "
+"prawidłowo skonfigurowane."
+
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:1
+msgid "Window"
+msgstr "Okno"
+
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:5
+msgid "Selection"
+msgstr "Zaznaczanie"
+
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:8
+msgid "Select Security Updates"
+msgstr "Wybierz aktualizacje bezpieczeństwa"
+
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:9
+msgid "Select Kernel Updates"
+msgstr "Wybierz aktualizacje jądra"
+
+#~ msgid "Update is complete"
+#~ msgstr "Aktualizacja zakończona"
+
+#~ msgid "Checking the connection to the Internet..."
+#~ msgstr "Sprawdzanie połączenia internetowego..."
+
+#~ msgid "Could not refresh the list of packages"
+#~ msgstr "Nie można odświeżyć listy pakietów"
+
+#~ msgid "Finding the list of updates..."
+#~ msgstr "Szukanie listy aktualizacji..."
+
+#~ msgid "Safe?"
+#~ msgstr "Bezpieczne?"
+
+#~ msgid "Tested?"
+#~ msgstr "Testowane?"
+
+#~ msgid ""
+#~ "Unsafe packages. Could potentially affect the stability of the system."
+#~ msgstr ""
+#~ "Niebezpieczne pakiety. Mogą negatywnie wpłynąć na stabilność systemu."
+
+#~ msgid "Linux Mint or Romeo"
+#~ msgstr "Linux Mint lub Romeo"
+
+#~ msgid ""
+#~ "Dangerous packages. Known to affect the stability of the systems depending "
+#~ "on certain specs or hardware."
+#~ msgstr ""
+#~ "Niebezpieczne pakiety. Mogą różnie wpływać na stabilność systemu w "
+#~ "zależności od specyfikacji sprzętowej."
+
+#~ msgid "Visible?"
+#~ msgstr "Widoczne?"
+
+#~ msgid "Recommended packages. Tested and approved by Linux Mint."
+#~ msgstr "Zalecane pakiety. Przetestowane i zatwierdzone przez Linux Mint."
+
+#~ msgid ""
+#~ "Note: The dist-upgrade option, in addition to performing the function of "
+#~ "upgrade, also intelligently handles changing dependencies with new versions "
+#~ "of packages. Without this option, only the latest versions of any out-of-"
+#~ "date packages on your system are installed. Packages that are not yet "
+#~ "installed don't get installed automatically and newer versions of packages "
+#~ "which dependencies require such installations are simply ignored."
+#~ msgstr ""
+#~ "Uwaga: Opcja dist-upgrade, oprócz wykonania aktualizacji obsługuje także "
+#~ "inteligentne zmienianie zależności w nowych wersjach pakietów. Bez tej "
+#~ "opcji, w systemie zostaną zainstalowane tylko najnowsze wersje nieaktualnych "
+#~ "już pakietów. Pakiety które nie są jeszcze zainstalowane nie będą "
+#~ "instalowane automatycznie, a nowsze wersje pakietów, które potrzebują "
+#~ "zależności są po prostu ignorowane."
+
+#~ msgid "Update Method"
+#~ msgstr "Metoda aktualizacji"
+
+#~ msgid ""
+#~ "Note: The list only gets refreshed while the mintUpdate window is closed "
+#~ "(system tray mode)."
+#~ msgstr ""
+#~ "Uwaga: Lista zostanie odświeżona tylko wtedy, gdy okno mintUpdate będzie "
+#~ "zamknięte (zasobnik systemowy)."
+
+#~ msgid "New Icon"
+#~ msgstr "Nowa ikona"
+
+#~ msgid "FTP Proxy:"
+#~ msgstr "FTP Proxy:"
+
+#~ msgid "Gopher Proxy:"
+#~ msgstr "Gopher Proxy:"
+
+#~ msgid "Use the same proxy for all protocols"
+#~ msgstr "Użyj tego samego proxy dla wszystkich protokołów"
+
+#~ msgid "Satisfy changing dependencies using dist-upgrade?"
+#~ msgstr "Użyć dist-upgrade do zmiany zależności?"
+
+#~ msgid "Ignored packages"
+#~ msgstr "Ignorowane pakiety"
+
+#~ msgid "Please enter a package name:"
+#~ msgstr "Proszę podać nazwę pakietu:"
+
+#~ msgid "Ignore a package"
+#~ msgstr "Ignoruj pakiet"
+
+#~ msgid "Old version"
+#~ msgstr "Stara wersja"
+
+#~ msgid "History of updates"
+#~ msgstr "Historia aktualizacji"
+
+#~ msgid "Please enter your password to start mintUpdate"
+#~ msgstr "Proszę podać hasło do uruchomienia mintUpdate"
+
+#~ msgid "Starting refresh..."
+#~ msgstr "Odświeżanie..."
+
+#~ msgid "Level"
+#~ msgstr "Poziom"
+
+#~ msgid "Description"
+#~ msgstr "Opis"
+
+#~ msgid "Levels"
+#~ msgstr "Poziomy"
+
+#~ msgid "Auto-Refresh"
+#~ msgstr "Autoodświeżanie"
+
+#~ msgid "Safe packages. Not tested but believed to be safe."
+#~ msgstr "Bezpieczne pakiety. Nie testowane, ale uważane za bezpieczne."
+
+#~ msgid "Ubuntu or 3rd party"
+#~ msgstr "Ubuntu lub inne"
+
+#~ msgid "Refresh the list of updates every:"
+#~ msgstr "Odświeżaj listę aktualizacji co:"
+
+#~ msgid "Status"
+#~ msgstr "Stan"
+
+#~ msgid "Icon"
+#~ msgstr "Ikona"
+
+#~ msgid "Icons"
+#~ msgstr "Ikony"
+
+#~ msgid "Busy"
+#~ msgstr "Zajęty"
+
+#~ msgid "Error"
+#~ msgstr "Błąd"
+
+#~ msgid "Port:"
+#~ msgstr "Port:"
+
+#~ msgid "Package name:"
+#~ msgstr "Nazwa pakietu:"
+
+#~ msgid "Log file"
+#~ msgstr "Plik dziennika"
+
+#~ msgid "New version"
+#~ msgstr "Nowa wersja"
+
+#~ msgid "Permissions:"
+#~ msgstr "Prawa dostępu:"
+
+#~ msgid "Visible columns"
+#~ msgstr "Widoczne kolumny"
+
+#~ msgid "Warnings"
+#~ msgstr "Ostrzeżenia"
+
+#~ msgid "Extra Info"
+#~ msgstr "Dodatkowe informacje"
+
+#~ msgid "Software Updates"
+#~ msgstr "Aktualizacje oprogramowania"
+
+#~ msgid "Please wait, this can take some time"
+#~ msgstr "Proszę czekać, to może trochę potrwać"
+
+#~ msgid "Could not connect to the Internet"
+#~ msgstr "Nie można nawiązać połączenia z internetem"
+
+#~ msgid "Could not download safety rules"
+#~ msgstr "Nie można pobrać zasad bezpieczeństwa"
+
+#~ msgid "Downloading safety level rules..."
+#~ msgstr "Pobieranie reguł poziomu bezpieczeństwa..."
+
+#~ msgid ""
+#~ "Certified packages. Tested through Romeo or directly maintained by Linux "
+#~ "Mint."
+#~ msgstr ""
+#~ "Uwierzytelnione pakiety. Sprawdzone przez Romeo lub utrzymywane bezpośrednio "
+#~ "przez Linux Mint."
+
+#~ msgid "HTTP Proxy:"
+#~ msgstr "HTTP Proxy:"
+
+#~ msgid "Proxy"
+#~ msgstr "Pośrednik (Proxy)"
+
+#~ msgid "Manual proxy configuration"
+#~ msgstr "Ręczna konfiguracja pośrednika (proxy)"
+
+#~ msgid "Updates available"
+#~ msgstr "Dostępne aktualizacje"
+
+#~ msgid "Software sources"
+#~ msgstr "Źródła oprogramowania"
+
+#~ msgid "System up-to-date"
+#~ msgstr "System jest aktualny"
+
+#, python-format
+#~ msgid "%d recommended updates available"
+#~ msgstr "Dostępnych rekomendowanych aktualizacji: %d"
+
+#, python-format
+#~ msgid "%(recommended)d recommended updates available, %(ignored)d ignored"
+#~ msgstr ""
+#~ "%(recommended)d zalecanych, dostępnych aktualizacji, %(ignored)d "
+#~ "zignorowanych"
+
+#~ msgid "Startup delay (in seconds):"
+#~ msgstr "Opóźnienie uruchomienia (w sekundach):"
+
+#~ msgid "All available upgrades for this package will be ignored."
+#~ msgstr ""
+#~ "Wszystkie dostępne aktualizacje dla tego pakietu zostaną zignorowane."
+
+#~ msgid "Internet check (domain name or IP address):"
+#~ msgstr "Sprawdź połączenie (nazwa domeny lub adres IP):"
+
+#~ msgid "Another application is using APT"
+#~ msgstr "Inny program obecnie używa APT"

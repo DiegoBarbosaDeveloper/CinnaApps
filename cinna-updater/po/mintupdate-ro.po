@@ -1,0 +1,1208 @@
+# Romanian translation for linuxmint
+# Copyright (c) 2009 Rosetta Contributors and Canonical Ltd 2009
+# This file is distributed under the same license as the linuxmint package
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2009
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: linuxmint\n"
+"Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
+"POT-Creation-Date: 2026-11-12 11:46+0000\n"
+"PO-Revision-Date: 2026-12-03 14:53+0000\n"
+"Last-Translator: Elias Barbu <Unknown>\n"
+"Language-Team: Romanian <ro@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0: (((n % 100 > 19) || ((n % 100 "
+"== 0) && (n != 0))) ? 2: 1));\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:41+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
+"Language: Romanian\n"
+
+#: usr/lib/linuxmint/mintUpdate/aptUpdater.py:351
+#, python-format
+msgid "Linux kernel %s"
+msgstr "Nucleu Linux %s"
+
+#: usr/lib/linuxmint/mintUpdate/aptUpdater.py:352
+msgid "The Linux kernel."
+msgstr "Nucleul Linux"
+
+#: usr/lib/linuxmint/mintUpdate/aptUpdater.py:353
+msgid ""
+"The Linux Kernel is responsible for hardware and drivers support. Note that "
+"this update will not remove your existing kernel. You will still be able to "
+"boot with the current kernel by choosing the advanced options in your boot "
+"menu. Please be cautious though.. kernel regressions can affect your ability "
+"to connect to the Internet or to log in graphically. DKMS modules are "
+"compiled for the most recent kernels installed on your computer. If you are "
+"using proprietary drivers and you want to use an older kernel, you will need "
+"to remove the new one first."
+msgstr ""
+"Nucleul Linux este responsabil pentru suportul hardware și al driverelor. "
+"Rețineți că această actualizare nu va șterge nucleul existent. Veți putea "
+"porni în continuare sistemul cu nucleul curent, prin alegerea opțiunilor "
+"avansate din meniul de pornire. Însă fiți atenți, pentru că regresiile "
+"nucleului pot afecta posibilitatea de conectare la internet sau de "
+"autentificare în mediul grafic. Modulele DKMS sunt compilate pentru cele mai "
+"recente nuclee instalate pe calculatorul tău. Dacă folosiți drivere "
+"proprietărești și doriți să folosiți un nucleu mai vechi, va trebui să îl "
+"ștergeți pe cel nou mai întâi."
+
+#: usr/lib/linuxmint/mintUpdate/Classes.py:390
+msgid "Installing"
+msgstr "Se instalează"
+
+#: usr/lib/linuxmint/mintUpdate/Classes.py:436
+msgid "A Flatpak runtime package"
+msgstr "Un pachet runtime Flatpak"
+
+#: usr/lib/linuxmint/mintUpdate/flatpak-update-worker.py:37
+#: usr/lib/linuxmint/mintUpdate/preferences.py:159
+msgid "Flatpak updates"
+msgstr "Actualizări Flatpak"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:74
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:251
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:621
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1611
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2157 generate_desktop_files:25
+msgid "Update Manager"
+msgstr "Administrator de actualizări"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:86
+msgid "B"
+msgstr "O"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:86
+msgid "KB"
+msgstr "KO"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:86
+msgid "MB"
+msgstr "MO"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:86
+msgid "GB"
+msgstr "GO"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:274
+msgid "Upgrade"
+msgstr "Înnoiește"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:279
+msgid "Name"
+msgstr "Nume"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:283
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:461
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1477
+msgid "Old Version"
+msgstr "Versiune veche"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:287
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:467
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1480
+msgid "New Version"
+msgstr "Versiune nouă"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:291
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:479
+msgid "Size"
+msgstr "Dimensiune"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:295
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:449
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1471
+msgid "Type"
+msgstr "Tip"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:299
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:473
+msgid "Origin"
+msgstr "Origine"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:356
+#: usr/share/linuxmint/mintupdate/main.ui.h:3
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:3
+msgid "Refresh"
+msgstr "Reîncarcă"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:360
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:442
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1428
+#: usr/share/linuxmint/mintupdate/main.ui.h:20
+msgid "Information"
+msgstr "Informații"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:364
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:399
+#: usr/lib/linuxmint/mintUpdate/preferences.py:33
+msgid "Preferences"
+msgstr "Preferințe"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:368
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:389
+msgid "Quit"
+msgstr "Închide"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:378
+msgid "_File"
+msgstr "_Fișier"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:382
+msgid "Close window"
+msgstr "Închide fereastra"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:395
+msgid "_Edit"
+msgstr "_Editare"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:404
+msgid "System Snapshots"
+msgstr "Instantanee de sistem"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:409
+msgid "Software Sources"
+msgstr "Surse pentru aplicații (software)"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:431
+#, python-format
+msgid "Upgrade to %s"
+msgstr "Actualizează la %s"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:435
+msgid "_View"
+msgstr "_Vizualizare"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:439
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1459
+msgid "History of Updates"
+msgstr "Istoricul actualizărilor"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:445
+msgid "Visible Columns"
+msgstr "Coloane vizibile"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:455
+msgid "Package"
+msgstr "Pachet"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:487
+msgid "Show Descriptions"
+msgstr "Afișare Descrieri"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:495
+msgid "_Help"
+msgstr "_Ajutor"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:500
+msgid "Welcome Screen"
+msgstr "Bun venit"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:505
+msgid "Keyboard Shortcuts"
+msgstr "Scurtături de tastatură"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:509
+msgid "Contents"
+msgstr "Conținut"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:515
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1609
+msgid "About"
+msgstr "Despre"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:619
+msgid "Cannot Proceed"
+msgstr "Nu se poate continua"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:620
+msgid ""
+"Another process is currently using the package management system. Please "
+"wait for it to finish and then try again."
+msgstr ""
+"Un alt proces utilizează în prezent sistemul de management al pachetelor. "
+"Așteptați să se termine și apoi încercați din nou."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:628
+#: usr/share/linuxmint/mintupdate/main.ui.h:15
+msgid "OK"
+msgstr "OK"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:652
+msgid "Yes"
+msgstr "Da"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:653
+msgid "No"
+msgstr "Nu"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:686
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:828
+#, python-format
+msgid "%(selected)d update selected (%(size)s)"
+msgid_plural "%(selected)d updates selected (%(size)s)"
+msgstr[0] "%(selected)d actualizare selectată (%(size)s)"
+msgstr[1] "%(selected)d actualizări selectate (%(size)s)"
+msgstr[2] "%(selected)d de actualizări selectate (%(size)s)"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:693
+#, python-format
+msgid "%d update available"
+msgid_plural "%d updates available"
+msgstr[0] "%d actualizare disponibilă"
+msgstr[1] "%d actualizări disponibile"
+msgstr[2] "%d de actualizări disponibile"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:702
+#: usr/share/linuxmint/mintupdate/main.ui.h:19
+msgid "Your system is up to date"
+msgstr "Sistemul este actualizat"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:706
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1870
+msgid "Restart required"
+msgstr "Repornire necesară"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:728
+#, python-format
+msgid "%d security update"
+msgid_plural "%d security updates"
+msgstr[0] "%d actualizare de securitate"
+msgstr[1] "%d actualizări de securitate"
+msgstr[2] "%d de actualizări de securitate"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:729
+#, python-format
+msgid "%d software update"
+msgid_plural "%d software updates"
+msgstr[0] "%d actualizare software"
+msgstr[1] "%d actualizări software"
+msgstr[2] "%d de actualizări software"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:735
+msgid "Apply them to keep your operating system safe and up to date."
+msgstr ""
+"Aplică-le pentru siguranța și actualitatea sistemului tău de operare."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:739
+msgid "Updates are available"
+msgstr "Există actualizări disponibile"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:742
+msgid "View updates"
+msgstr "Vezi actualizările"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:743
+msgid "Enable automatic updates"
+msgstr "Activează actualizările automate"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:825
+msgid "No updates selected"
+msgstr "Nicio actualizare selectată"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:891
+#: usr/share/linuxmint/mintupdate/main.ui.h:5
+msgid "Welcome to the Update Manager"
+msgstr "Bine ați venit la Administratorul de actualizări"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:983
+msgid "Most recent change"
+msgstr "Cea mai recentă modificare"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:992
+#, python-format
+msgid "Website: %s"
+msgstr "Site web: %s"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1114
+msgid "Downloading changelog..."
+msgstr "Se descarcă jurnalul de modificări..."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1116
+msgid "No changelog available"
+msgstr "Jurnalul modificărilor nu este disponibil"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1288
+msgid "Total size: <"
+msgstr "Dimensiunea totală: <"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1293
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1323
+msgid "Total size:"
+msgstr "Dimensiune totală:"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1296
+msgid "This update affects the following installed package:"
+msgid_plural "This update affects the following installed packages:"
+msgstr[0] "Această actualizare afectează următorul pachet instalat:"
+msgstr[1] "Această actualizare afectează următoarele pachete instalate:"
+msgstr[2] "Această actualizare afectează următorul pachet instalat:"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1306
+msgid "Select a single update to view its description and changelog."
+msgstr ""
+"Selectați o singură actualizare pentru a vizualiza descrierea și jurnalul de "
+"modificări ale acesteia."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1318
+msgid "The selected updates affect the following installed package:"
+msgid_plural "The selected updates affect the following installed packages:"
+msgstr[0] "Actualizările selectate afectează următorul pachet instalat:"
+msgstr[1] "Actualizările selectate afectează următoarele pachete instalate:"
+msgstr[2] "Actualizările selectate afectează următoarele pachete instalate:"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1359
+msgid "Ignore the current update for this package"
+msgid_plural "Ignore the current updates for these packages"
+msgstr[0] "Ignoră actualizarea curentă pentru acest pachet"
+msgstr[1] "Ignoră actualizările curente pentru aceste pachete"
+msgstr[2] "Ignoră actualizările curente pentru aceste pachete"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1363
+msgid "Ignore all future updates for this package"
+msgid_plural "Ignore all future updates for these packages"
+msgstr[0] "Ignoră toate actualizările viitoare pentru acest pachet"
+msgstr[1] "Ignoră toate actualizările viitoare pentru aceste pachete"
+msgstr[2] "Ignoră toate actualizările viitoare pentru aceste pachete"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1468
+msgid "Date"
+msgstr "Dată"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1474
+msgid "Update"
+msgstr "Actualizează"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1519
+msgid "package"
+msgstr "pachet"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1749
+msgid "Do you want to switch to a local mirror?"
+msgstr "Doriți să treceți la un sait alternativ local?"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1750
+msgid "Local mirrors are usually faster than packages.linuxmint.com."
+msgstr ""
+"Saiturile alternative locale sunt, de obicei, mai rapide decât "
+"packages.linuxmint.com."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1761
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1771
+msgid "Please switch to another mirror"
+msgstr "Alegeți un sait alternativ"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1762
+#, python-format
+msgid "%s is unreachable."
+msgstr "%s nu este disponibil."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1772
+#, python-format
+msgid "The last update on %(mirror)s was %(days)d day ago."
+msgid_plural "The last update on %(mirror)s was %(days)d days ago."
+msgstr[0] "Ultima actualizare pe %(mirror)s a fost acum %(days)d zi."
+msgstr[1] "Ultima actualizare pe %(mirror)s a fost acum %(days)d zi."
+msgstr[2] "Ultima actualizare pe %(mirror)s a fost acum %(days)d de zile."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1862
+msgid "Checking for updates"
+msgstr "Se caută actualizări"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1871
+msgid ""
+"You have installed updates that require a restart to take effect. Please "
+"restart your system as soon as possible."
+msgstr ""
+"Ai instalat actualizări care necesită o repornire pentru a avea efect. Te "
+"rugăm să repornești sistemul cât mai curând posibil."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1875
+msgid "Restart"
+msgstr "Repornește"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1959
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1967
+msgid "Your APT configuration is corrupt."
+msgstr "Configurația ta APT este coruptă"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1960
+msgid ""
+"Do not install or update anything - doing so could break your operating "
+"system!"
+msgstr ""
+"Nu instala sau actualiza nimic - ar putea strica sistemul tău de operare!"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1961
+msgid ""
+"To switch to a different Linux Mint mirror and solve this problem, click OK."
+msgstr ""
+"Pentru comutarea la un sait alternativ Linux Mint și rezolvarea acestei "
+"probleme, apăsați OK."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1963
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1964
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1987
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1988
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1996
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1997
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2137
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2138
+#: usr/share/linuxmint/mintupdate/main.ui.h:16
+msgid "Could not refresh the list of updates"
+msgstr "Nu s-a putut reîncărca lista de actualizări"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1966
+msgid "Please switch to another Linux Mint mirror"
+msgstr "Treceți la un alt sait alternativ Linux Mint"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1985
+msgid "Run 'apt update' in a terminal window to address this"
+msgstr ""
+"Rulați 'apt update' într-o fereastră de terminal pentru a aborda acest lucru"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2034
+msgid "Security update"
+msgstr "Actualizare de securitate"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2038
+msgid "Kernel update"
+msgstr "Actualizare nucleu"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2042
+msgid ""
+"Unstable software. Only apply this update to help developers beta-test new "
+"software."
+msgstr ""
+"Software instabil. Aplicați această actualizare doar pentru a ajuta "
+"dezvoltatorii să testeze versiuni beta de software."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2046
+msgid "Software update"
+msgstr "Actualizare software"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2049
+msgid "3rd-party update"
+msgstr "actualizare de la un terț"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2073
+msgid "Flatpak application"
+msgstr "Aplicație Flatpak"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2075
+msgid "Flatpak runtime"
+msgstr "Runtime Flatpak"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2098
+msgid "Cinnamon applet"
+msgstr "Applet Cinnamon"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2100
+msgid "Cinnamon desklet"
+msgstr "Desklet Cinnamon"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2105
+msgid "Nemo action"
+msgstr "Acțiune Nemo"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2107
+msgid "Cinnamon theme"
+msgstr "Temă Cinnamon"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2109
+msgid "Cinnamon extension"
+msgstr "Extensie Cinnamon"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2124
+#, python-format
+msgid "Error checking for flatpak updates: %s"
+msgstr "Nu s-au putut căuta actualizări Flatpak: %s"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2227
+msgid "Installing updates"
+msgstr "Se instalează actualizările"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2241
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2242
+msgid "Could not install the security updates"
+msgstr "Nu s-au putut instala actualizările de securitate"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2271
+msgid "Updating Cinnamon Spices"
+msgstr "Se actualizează adițiile Cinnamon"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2284
+msgid "Could not update Cinnamon Spices"
+msgstr "Nu s-au putut actualiza Cinnamon Spices"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:51
+msgid "Options"
+msgstr "Opțiuni"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:52
+#: usr/share/linuxmint/mintupdate/main.ui.h:21
+msgid "Packages"
+msgstr "Pachete"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:53
+msgid "Automation"
+msgstr "Automatizare"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:69
+msgid "Interface"
+msgstr "Interfața"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:70
+msgid "Hide the update manager after applying updates"
+msgstr "Ascunde administratorul de actualizări după aplicarea actualizărilor"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:72
+msgid "Only show a tray icon when updates are available or in case of errors"
+msgstr ""
+"Arată numai o pictogramă în bara de activități, atunci când sunt disponibile "
+"actualizări sau în caz de erori."
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:75
+msgid "Auto-refresh"
+msgstr "Auto-reîncărcare"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:76
+msgid "Refresh the list of updates automatically"
+msgstr "Reîmprospătarea listei actualizărilor automate"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:88
+msgid "days"
+msgstr "zile"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:89
+msgid "hours"
+msgstr "ore"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:90
+msgid "minutes"
+msgstr "minute"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:91
+msgid "First, refresh the list of updates after:"
+msgstr "Mai întâi, împrospătează lista de actualizări după:"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:95
+msgid "Then, refresh the list of updates every:"
+msgstr "Apoi, împrospătează lista de actualizări după fiecare:"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:106
+msgid ""
+"Note: The list only gets refreshed while the Update Manager window is closed "
+"(in system tray mode)."
+msgstr ""
+"Notâ: Lista este actualizată doar când fereastra administratorului de "
+"actualizări este închisă (în modul sertar)."
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:110
+msgid "Notifications"
+msgstr "Notificări"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:116
+msgid "Only show notifications for security and kernel updates"
+msgstr "Arată notificări doar pentru actualizările de securitate și nucleu"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:119
+msgid ""
+"Show a notification if an update has been available for (in logged-in days):"
+msgstr ""
+"Arată o notificare dacă o actualizare a fost disponibilă timp de (în zile de "
+"la autentificare):"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:122
+msgid "Show a notification if an update is older than (in days):"
+msgstr ""
+"Arată o notificare dacă o actualizare este mai veche decât (în zile):"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:125
+msgid ""
+"Don't show notifications if an update was applied in the last (in days):"
+msgstr ""
+"Nu arăta notificări dacă s-au aplicat actualizări în ultimele (în zile):"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:154
+msgid "Update types"
+msgstr "Tipuri de actualizări"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:154
+msgid "In addition to system packages, check for:"
+msgstr "În plus față de pachetele de sistem, verifică și pentru:"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:156
+msgid "Cinnamon spice updates"
+msgstr "Actualizări ale adaosurilor Cinnamon"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:168
+msgid "Ignored Updates"
+msgstr "Actualizări ignorate"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:191
+msgid "Package Updates"
+msgstr "Actualizări de pachete"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:191
+msgid "Performed as root on a daily basis"
+msgstr "Efectuate ca root, zilnic"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:192
+msgid "Apply updates automatically"
+msgstr "Aplică automat actualizările"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:196
+msgid "Export blacklist to /etc/mintupdate.blacklist"
+msgstr "Export listă neagră la /etc/mintupdate.blacklist"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:200
+msgid ""
+"Click this button to make automatic updates use your current blacklist."
+msgstr ""
+"Apasă butonul pentru a face actualizările automate să folosească lista ta "
+"neagră actuală."
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:206
+msgid "Update Cinnamon spices automatically"
+msgstr "Actualizează automat adițiile Cinnamon"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:209
+msgid "Update Flatpaks automatically"
+msgstr "Actualizează pachetele Flatpak automat"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:212
+msgid "Other Updates"
+msgstr "Alte actualizări"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:212
+msgid "Performed when you log in"
+msgstr "Efectuate când te autentifici"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:251
+msgid ""
+"Please specify the source package name of the update to ignore (wildcards "
+"are supported) and optionally the version:"
+msgstr ""
+"Vă rugăm să specificați numele pachetului sursă al actualizării care trebuie "
+"ignorat (asteriscurile sunt acceptate) și opțional versiunea:"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:252
+msgid "Ignore an Update"
+msgstr "Ignorare o actualizare"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:260
+msgid "Name:"
+msgstr "Nume:"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:262
+msgid "Version:"
+msgstr "Versiune:"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:264
+msgid "(optional)"
+msgstr "(opțional)"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:22
+msgid "System Upgrade"
+msgstr "Actualizare sistem"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:34
+msgid "Introduction"
+msgstr "Introducere"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:38
+msgid ""
+"Your system is missing critical components. A package corresponding to your "
+"edition of Linux Mint should provide the virtual package 'mint-info' and the "
+"file /etc/linuxmint/info."
+msgstr ""
+"Sistemului dumneavoastră îi lipsesc componente critice. Un pachet care "
+"corespunde cu ediția  dumneavoastră de Linux Mint ar trebui să ofere "
+"pachetul virtual „mint-info” și fișierul  /etc/linuxmint/info."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:55
+msgid "No upgrades were found."
+msgstr "Nu s-a găsit nicio actualizare."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:64
+msgid "A new version of Linux Mint is available!"
+msgstr "O nouă versiune de Linux Mint este disponibilă!"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:85
+#, python-format
+msgid "An upgrade was found but it is not available yet for the %s edition."
+msgstr ""
+"O actualizare a fost găsită, dar nu este încă disponibilă pentru ediția %s."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:94
+msgid "Release notes"
+msgstr "Notițe de lansare"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:101
+msgid ""
+"Please read the release notes before upgrading. They explain all the known "
+"issues, workarounds and solutions associated with the new version."
+msgstr ""
+"Citiți notițele de lansare înainte de actualizare. Ele explică toate "
+"problemele cunoscute și soluțiile asociate noii versiuni.."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:105
+#, python-format
+msgid "Release notes for %s"
+msgstr "Notițe de lansare pentru %s"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:108
+msgid "Click on the link to open the release notes."
+msgstr "Dați clic pe legătură pentru a deschide notițele de lansare."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:116
+msgid "New features"
+msgstr "Caracteristici noi"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:123
+msgid "Please look at the new features introduced in the new version."
+msgstr "Uitați-vă la noile caracteristici introduse de noua versiune."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:127
+#, python-format
+msgid "New features in %s"
+msgstr "Caracteristici noi în %s"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:130
+msgid "Click on the link to browse the new features."
+msgstr "Dați clic pe legătură pentru a răsfoi noile caracteristici."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:138
+msgid "Requirements"
+msgstr "Cerințe"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:147
+#, python-format
+msgid "The package %s needs to be installed before upgrading."
+msgstr "Pachetul %s trebuie să fie instalat înainte de actualizare."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:151
+#, python-format
+msgid "Install %s"
+msgstr "Instalează %s"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:156
+msgid "Click on the button to install the missing package."
+msgstr "Dați clic pe buton pentru instalarea pachetului lipsă."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:170
+msgid ""
+"New releases provide bug fixes and new features but they also sometimes "
+"introduce new issues. Upgrading always represents a risk. Your data is safe "
+"but new issues can potentially affect your operating system."
+msgstr ""
+"Versiunile noi oferă remedieri și caracteristici noi, dar, de asemenea, "
+"uneori apar noi probleme. Actualizarea reprezintă întotdeauna un risc. "
+"Datele dumneavoastră sunt în siguranță, dar noile probleme potențiale pot "
+"afecta sistemul de operare."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:174
+#, python-format
+msgid "I understand the risk. I want to upgrade to %s."
+msgstr "Înțeleg riscul. Doresc să actualizez la %s."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:184
+msgid "Summary"
+msgstr "Sumar"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:254
+msgid ""
+"The upgrade did not succeed. Make sure you are connected to the Internet and "
+"try to upgrade again."
+msgstr ""
+"Actualizarea nu a reușit. Asigurați-vă că sunteți conectat la Internet și "
+"încercați să actualizați din nou."
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:263
+msgid ""
+"Your operating system was successfully upgraded. Please reboot your computer "
+"for all changes to take effect."
+msgstr ""
+"Sistemul de operare a fost actualizat cu succes. Reporniți computerul pentru "
+"ca toate modificările să aibă efect."
+
+#: usr/lib/linuxmint/mintUpdate/session_automatic_upgrades.py:42
+msgid "The following spices were automatically updated:"
+msgstr "Următoarele adiții au fost actualizate automat:"
+
+#: usr/lib/linuxmint/mintUpdate/session_automatic_upgrades.py:57
+msgid "Cinnamon was restarted"
+msgstr "Cinnamon a fost repornit"
+
+#: generate_desktop_files:26
+msgid "Show and install available updates"
+msgstr "Arată și instalează actualizările disponibile"
+
+#: usr/share/linuxmint/mintupdate/history.ui.h:1
+#: usr/share/linuxmint/mintupdate/information.ui.h:3
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:2
+msgid "Close"
+msgstr "Închide"
+
+#: usr/share/linuxmint/mintupdate/information.ui.h:1
+msgid "Process ID:"
+msgstr "ID proces:"
+
+#: usr/share/linuxmint/mintupdate/information.ui.h:2
+msgid "Log file:"
+msgstr "Fișier jurnal:"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:1
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:6
+msgid "Clear"
+msgstr "Deselectează tot"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:2
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:7
+msgid "Select All"
+msgstr "Selectează tot"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:4
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:4
+msgid "Install Updates"
+msgstr "Instalează actualizările"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:6
+msgid ""
+"This tool provides your operating system with software and security updates."
+msgstr ""
+"Acest instrument furnizează actualizări de software și securitate sistemului "
+"de operare."
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:7
+msgid "Security updates"
+msgstr "Actualizări de securitate"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:8
+msgid ""
+"Apply security updates to patch vulnerabilities and keep your computer safe."
+msgstr ""
+"Aplicați actualizările de securitate pentru acoperirea vulnerabilităților și "
+"menținerea siguranței calculatorului."
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:9
+msgid "Software updates"
+msgstr "Actualizări software"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:10
+msgid "Apply software updates to fix bugs in your computer."
+msgstr ""
+"Aplicați actualizările de securitate pentru remedierea unor probleme din "
+"calculator."
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:11
+msgid "System snapshots"
+msgstr "Instantanee de sistem"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:12
+msgid ""
+"Set up system snapshots to protect yourself from mistakes and regressions. "
+"If anything breaks simply restore the last snapshot."
+msgstr ""
+"Folosiți instantaneele de sistem ca să vă protejați de greșeli și regresii. "
+"Dacă ceva se strică, restaurați cel mai recent instantaneu."
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:13
+msgid ""
+"Linux Mint recommends to set up automated system snapshots and to apply all "
+"available updates. This way, your computer is always secure and you can go "
+"back in time and recover from any potential regression."
+msgstr ""
+"Linux Mint recomandă să stabiliți crearea automată a instantaneelor de "
+"sistem și să aplicați toate actualizările disponibile. Astfel, calculatorul "
+"este întotdeauna sigur și puteți restaura funcționalitatea sistemului în "
+"cazul oricărei potențiale regresii."
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:14
+msgid "Help"
+msgstr "Ajutor"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:17
+msgid "A new version of the Update Manager is available"
+msgstr "O nouă versiune a Administratorului de actualizări este disponibilă"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:18
+msgid "Apply the Update"
+msgstr "Aplică actualizarea"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:22
+msgid "Changelog"
+msgstr "Jurnal modificări"
+
+#: usr/share/linuxmint/mintupdate/preferences.ui.h:1
+msgid "Changes made here will not affect automation."
+msgstr "Modificările de aici nu vor afecta automatizarea."
+
+#: usr/share/linuxmint/mintupdate/preferences.ui.h:2
+msgid "Blocked packages"
+msgstr "Pachete blocate"
+
+#: usr/share/linuxmint/mintupdate/preferences.ui.h:3
+msgid ""
+"Packages listed here will never receive updates. Use this option to block "
+"updates that you know cause issues on your system."
+msgstr ""
+"Pachetele enumerate aici nu vor primi niciodată actualizări. Utilizați "
+"această opțiune pentru a bloca actualizările despre care știți că apar "
+"probleme pe sistemul dvs."
+
+#: usr/share/linuxmint/mintupdate/preferences.ui.h:4
+msgid ""
+"It is recommended to add packages to this list by right-clicking them in the "
+"updates listing."
+msgstr ""
+"Este recomandat să adaugi pachete pe această listă făcând clic dreapta pe "
+"ele în lista cu actualizări."
+
+#: usr/share/linuxmint/mintupdate/preferences.ui.h:5
+msgid ""
+"Make sure your system snapshots are properly configured before enabling "
+"automation."
+msgstr ""
+"Ai grijă ca instantaneele de sistem să fie configurate corect înainte de a "
+"activa automatizarea."
+
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:1
+msgid "Window"
+msgstr "Fereastră"
+
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:5
+msgid "Selection"
+msgstr "Selecție"
+
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:8
+msgid "Select Security Updates"
+msgstr "Selectare actualizări de securitate"
+
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:9
+msgid "Select Kernel Updates"
+msgstr "Selectare actualizări nuclee"
+
+#~ msgid "Safe?"
+#~ msgstr "Sigur?"
+
+#~ msgid "Description"
+#~ msgstr "Descriere"
+
+#~ msgid "Levels"
+#~ msgstr "Niveluri"
+
+#~ msgid "Visible?"
+#~ msgstr "Vizibil?"
+
+#~ msgid "Tested?"
+#~ msgstr "Testat?"
+
+#~ msgid "Safe packages. Not tested but believed to be safe."
+#~ msgstr "Pachete sigure. Netestate, dar presupuse a fi sigure."
+
+#~ msgid ""
+#~ "Unsafe packages. Could potentially affect the stability of the system."
+#~ msgstr "Pachete nesigure. Acestea ar putea afecta stabilitatea sistemului."
+
+#~ msgid "Linux Mint or Romeo"
+#~ msgstr "Linux Mint sau Romeo"
+
+#~ msgid "Ubuntu or 3rd party"
+#~ msgstr "Ubuntu sau alte surse"
+
+#~ msgid "Update Method"
+#~ msgstr "Metoda de actualizare"
+
+#~ msgid "Status"
+#~ msgstr "Stare"
+
+#~ msgid "Icon"
+#~ msgstr "Pictogramă"
+
+#~ msgid "Icons"
+#~ msgstr "Pictograme"
+
+#~ msgid "Updates available"
+#~ msgstr "Actualizări disponibile"
+
+#~ msgid "System up-to-date"
+#~ msgstr "Sistem actualizat"
+
+#~ msgid "Busy"
+#~ msgstr "Ocupat"
+
+#~ msgid "New Icon"
+#~ msgstr "Pictogramă nouă"
+
+#~ msgid "Startup delay (in seconds):"
+#~ msgstr "Pauză la pornire (în secunde):"
+
+#~ msgid "Error"
+#~ msgstr "Eroare"
+
+#~ msgid "HTTP Proxy:"
+#~ msgstr "Proxy HTTP:"
+
+#~ msgid "Gopher Proxy:"
+#~ msgstr "Proxy Gopher:"
+
+#~ msgid "Port:"
+#~ msgstr "Port:"
+
+#~ msgid "Proxy"
+#~ msgstr "Proxy"
+
+#~ msgid "Manual proxy configuration"
+#~ msgstr "Configurare manuală proxy"
+
+#~ msgid "Ignored packages"
+#~ msgstr "Pachete ignorate"
+
+#~ msgid "FTP Proxy:"
+#~ msgstr "Proxy FTP:"
+
+#~ msgid "All available upgrades for this package will be ignored."
+#~ msgstr "Toate actualizările disponibile pentru acest pachet vor fi ignorate."
+
+#~ msgid "Package name:"
+#~ msgstr "Nume pachet:"
+
+#~ msgid "History of updates"
+#~ msgstr "Istoricul actualizărilor"
+
+#~ msgid "Warnings"
+#~ msgstr "Avertizări"
+
+#~ msgid "Software sources"
+#~ msgstr "Surse software"
+
+#~ msgid "Visible columns"
+#~ msgstr "Coloane vizibile"
+
+#~ msgid "Software Updates"
+#~ msgstr "Actualizări software"
+
+#, python-format
+#~ msgid "%(recommended)d recommended updates available, %(ignored)d ignored"
+#~ msgstr ""
+#~ "%(recommended)d actualizări recomandate disponibile, %(ignored)d respinse"
+
+#, python-format
+#~ msgid "%d recommended updates available"
+#~ msgstr "Sunt disponibile %d actualizări recomandate"
+
+#~ msgid "Ignore a package"
+#~ msgstr "Ignoră un pachet"
+
+#~ msgid "Checking the connection to the Internet..."
+#~ msgstr "Se verifică conexiunea la Internet..."
+
+#~ msgid "Could not refresh the list of packages"
+#~ msgstr "Nu se poate reîmprospăta lista de pachete"
+
+#~ msgid "Could not connect to the Internet"
+#~ msgstr "Nu s-a putut conecta la Internet"
+
+#~ msgid "Internet check (domain name or IP address):"
+#~ msgstr "Verificare internet (nume de domeniu sau adresă IP):"
+
+#~ msgid "Please enter your password to start mintUpdate"
+#~ msgstr "Introduceți parola pentru a porni mintUpdate"
+
+#~ msgid "Permissions:"
+#~ msgstr "Permisiuni:"
+
+#~ msgid ""
+#~ "Note: The list only gets refreshed while the mintUpdate window is closed "
+#~ "(system tray mode)."
+#~ msgstr ""
+#~ "Notă: Lista este reîmprospătată doar când fereastra mintUpdate este închisă "
+#~ "(în zona de notificare a sistemului)"
+
+#~ msgid "Downloading safety level rules..."
+#~ msgstr "Se descarcă regulile nivelurilor de siguranță..."
+
+#~ msgid "Could not download safety rules"
+#~ msgstr "Nu s-a putut descărca regulile de siguranță"
+
+#~ msgid "Satisfy changing dependencies using dist-upgrade?"
+#~ msgstr "Se satisface schimbarea dependențelor folosind dist-upgrade?"
+
+#~ msgid "Log file"
+#~ msgstr "Fișier jurnal"
+
+#~ msgid "Another application is using APT"
+#~ msgstr "O altă aplicație folosește APT"
+
+#~ msgid ""
+#~ "Dangerous packages. Known to affect the stability of the systems depending "
+#~ "on certain specs or hardware."
+#~ msgstr ""
+#~ "Pachete periculoase, despre care se știe că afectează stabilitatea "
+#~ "sistemelor care depind de anumite cerințe hardware."
+
+#~ msgid ""
+#~ "Certified packages. Tested through Romeo or directly maintained by Linux "
+#~ "Mint."
+#~ msgstr ""
+#~ "Pachete certificate. Testate prin Romeo sau întreținute direct de Linux Mint."
+
+#~ msgid "Recommended packages. Tested and approved by Linux Mint."
+#~ msgstr "Pachete recomandate. Testate și aprobate de Linux Mint."
+
+#~ msgid "Please enter a package name:"
+#~ msgstr "Introduceți un nume de pachet:"
+
+#~ msgid "Finding the list of updates..."
+#~ msgstr "Se caută lista de actualizări..."
+
+#~ msgid "Update is complete"
+#~ msgstr "Actualizarea este completă"
+
+#~ msgid "Starting refresh..."
+#~ msgstr "Se reîncarcă datele..."
+
+#~ msgid "Level"
+#~ msgstr "Nivel"
+
+#~ msgid "Auto-Refresh"
+#~ msgstr "Auto-reîncărcare"
+
+#~ msgid "Refresh the list of updates every:"
+#~ msgstr "Reîncarcă lista de actualizări la fiecare:"
+
+#~ msgid "Please wait, this can take some time"
+#~ msgstr "Așteptați, operațiunea poate să dureze."
+
+#~ msgid "Use the same proxy for all protocols"
+#~ msgstr "Folosește același proxy pentru toate protocoalele"
+
+#~ msgid "Extra Info"
+#~ msgstr "Informații suplimentare"
+
+#~ msgid ""
+#~ "Note: The dist-upgrade option, in addition to performing the function of "
+#~ "upgrade, also intelligently handles changing dependencies with new versions "
+#~ "of packages. Without this option, only the latest versions of any out-of-"
+#~ "date packages on your system are installed. Packages that are not yet "
+#~ "installed don't get installed automatically and newer versions of packages "
+#~ "which dependencies require such installations are simply ignored."
+#~ msgstr ""
+#~ "Notă: Opțiunea dist-upgrade, pe lângă efectuarea operației de actualizare, "
+#~ "gestionează inteligent și schimbarea dependențelor cu noile versiuni ale "
+#~ "pachetelor. Fără această opțiune, doar cele mai recente versiuni ale "
+#~ "oricăror pachete neactualizate vor fi instalate pe sistem. Pachetele care nu "
+#~ "sunt deja instalate nu vor fi instalate automat, iar noile versiuni ale "
+#~ "pachetelor pentru care este nevoie de instalarea dependențelor sunt pur și "
+#~ "simplu ignorate."
+
+#~ msgid "Old version"
+#~ msgstr "Versiunea veche"
+
+#~ msgid "New version"
+#~ msgstr "Versiunea nouă"
