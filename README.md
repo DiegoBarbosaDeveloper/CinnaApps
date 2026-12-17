@@ -94,6 +94,14 @@ python3 cinna-installer/usr/lib/cinnaapps/cinna_installer.py
 
 El seguimiento de pendientes está en [`BACKLOG.md`](./BACKLOG.md).
 
+## Sincronización con upstream
+
+CinnaInstaller sigue a [`linuxmint/mintinstall`](https://github.com/linuxmint/mintinstall) vía un remote `upstream` de solo lectura y sync **manual y selectivo** (diff por archivo + port, nunca merge directo). La baseline sincronizada vive en `docs/upstream-baseline.txt` y el flujo completo —mapeo de rutas, criterios de port y limitación sha256/sha1— en [`docs/upstream-sync.md`](./docs/upstream-sync.md). Para ver novedades:
+
+```bash
+./scripts/upstream-sync.sh            # o --stat para diffstat por commit
+```
+
 ## Licencia y atribución
 
 Este proyecto se basa en código de:
