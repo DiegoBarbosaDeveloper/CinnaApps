@@ -80,7 +80,7 @@ git --git-dir="${XDG_CACHE_HOME:-$HOME/.cache}/cinnaapps/mintinstall.git" \
 | `generate_desktop_files` | `cinna-installer/generate_desktop_files` | Adaptado portable (sin `mintcommon.additionalfiles`; sin variante KDE) |
 | `export_flatpak` | `cinna-installer/export_flatpak` | Adaptado (ruta `cinna_installer.py list-flatpak`) |
 | `test` + `testing.info` | `cinna-installer/test` + `testing.info` | Checklist manual adaptado, no suite ejecutable |
-| `.github/workflows/` | `cinna-installer/.github/workflows/` | CI propio de build deb (sin reusable workflows de terceros) |
+| `.github/workflows/` | `.github/workflows/build-deb.yml` + `build-rpm.yml` (raíz del monorepo) | CI propio de build deb/rpm (sin reusable workflows de terceros); GitHub solo descubre workflows en la raíz |
 | `README.md` upstream | — | Reemplazado por el README del monorepo |
 
 ### CinnaUpdater ← `linuxmint/mintupdate`
