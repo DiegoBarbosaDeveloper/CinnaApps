@@ -33,7 +33,9 @@ MAX_AGE = 7 * (60 * 60 * 24) # days
 # v7: persist AppStream-enriched native fields; regenerate once.
 # v8: sections are section-name -> hashes (was pkg_hash -> dict), and
 # native packages are marked verified; regenerate once.
-CACHE_SCHEMA_VERSION = 8
+# v9: font packages classified under Fonts (AppStream + name fallback);
+# regenerate once.
+CACHE_SCHEMA_VERSION = 9
 
 class CacheLoadingError(Exception):
     """Thrown when there was an issue loading the pickled package set"""

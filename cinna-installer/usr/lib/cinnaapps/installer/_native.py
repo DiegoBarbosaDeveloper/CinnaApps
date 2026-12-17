@@ -573,10 +573,27 @@ APPSTREAM_SECTIONS = {
     "Settings": ("admin",),
     "Utility": ("accessories", "utils"),
     "Electronics": ("electronics",),
+    "Fonts": ("fonts",),
 }
 
 
-def _sections_for_package(group, appstream_categories):
+def _is_font_package(name):
+    """Return whether a package name looks like a font package.
+
+    Why: many Fedora font packages have no AppStream data classifying
+    them under Fonts, so section mapping alone misses them. What:
+    checks the usual distro naming patterns. For what: the Fonts
+    category is populated on every distro, not only from the legacy
+    Debian package list.
+    """
+    if not name:
+        return False
+    name = name.lower()
+    return (name.endswith(("-fonts", "-font"))
+            or name.startswith(("fonts-", "font-", "ttf-", "otf-")))
+
+
+def _sections_for_package(group, appstream_categories, package_name=None):
     """Return the CinnaInstaller section names that a package belongs to.
 
     Why: categories are driven by Debian-style section keys, but the
@@ -592,6 +609,8 @@ def _sections_for_package(group, appstream_categories):
         pass
     for category in appstream_categories or []:
         names.update(APPSTREAM_SECTIONS.get(str(category), ()))
+    if _is_font_package(package_name):
+        names.add("fonts")
     return names
 
 
@@ -658,7 +677,7 @@ def process_full_native_cache(cache):
         pkginfo.verified = True
         _apply_appstream_enrichment(pkginfo, enrichment)
         cache[pkginfo.pkg_hash] = pkginfo
-        for section in _sections_for_package(group, pkginfo.appstream_categories):
+        for section in _sections_for_package(group, pkginfo.appstream_categories, name):
             sections.setdefault(section, []).append(pkginfo.pkg_hash)
 
     return cache, sections
