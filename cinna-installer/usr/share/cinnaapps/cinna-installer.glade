@@ -147,7 +147,7 @@
   <object class="GtkImage" id="image9">
     <property name="visible">True</property>
     <property name="can-focus">False</property>
-    <property name="icon-name">mintinstall-flatpak-logo-symbolic</property>
+    <property name="icon-name">cinna-package-flatpak-symbolic</property>
     <property name="icon_size">3</property>
   </object>
   <object class="GtkBox" id="package_help_content_box">
