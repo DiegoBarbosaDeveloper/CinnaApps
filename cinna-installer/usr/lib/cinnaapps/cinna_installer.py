@@ -3020,17 +3020,17 @@ class Application(Gtk.Application):
                 self.star_bars[i].set_fraction(0.0)
                 self.builder.get_object("stars_count_%d" % (i + 1)).set_label("")
 
-            reviews = review_info.reviews
-            reviews.sort(key=lambda x: x.date, reverse=True)
+            package_reviews = review_info.reviews
+            package_reviews.sort(key=lambda x: x.date, reverse=True)
 
             stars = [0, 0, 0, 0, 0]
-            n_reviews = len(reviews)
+            n_reviews = len(package_reviews)
 
             if n_reviews > 0:
                 # TRANSLATORS: reviews heading in package details view
                 # label_reviews.set_text(_("Reviews"))
                 i = 0
-                for review in reviews:
+                for review in package_reviews:
                     if i < 10:
                         comment = review.comment.strip()
                         comment = comment.replace("'", "\'")
