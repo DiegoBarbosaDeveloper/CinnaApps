@@ -532,11 +532,18 @@ class PackageTile(Gtk.FlowBoxChild):
                 self.package_type_name.hide()
                 self.package_type_emblem.hide()
 
-        if self.pkginfo.verified:
-            self.builder.get_object("review_info_box").show()
-            if self.review_info:
-                self.fill_rating_widget(self.review_info)
+        # Only show the rating badge when there are actual reviews for
+        # this package; otherwise the label would keep placeholder text
+        # (or 0.0) on distros where the Mint reviews service is disabled.
+        review_box = self.builder.get_object("review_info_box")
+        if (self.pkginfo.verified and self.review_info is not None
+                and self.review_info.num_reviews > 0):
+            review_box.show()
+            self.fill_rating_widget(self.review_info)
         else:
+            review_box.hide()
+
+        if not self.pkginfo.verified:
             self.builder.get_object("unsafe_box").show()
 
         self.show_all()
@@ -2964,9 +2971,21 @@ class Application(Gtk.Application):
         for child in box_reviews.get_children():
             box_reviews.remove(child)
 
-        if not is_flatpak or pkginfo.verified:
-            review_info = self.review_cache[pkginfo.name]
+        # Hide the whole reviews UI when this distro has no reviews
+        # source and the package has no cached reviews, instead of
+        # showing a misleading "0 Reviews" block and a Mint-only link.
+        review_info = None
+        if self.review_cache is not None:
+            try:
+                review_info = self.review_cache[pkginfo.name]
+            except Exception:
+                review_info = None
 
+        has_review_data = (review_info is not None
+                           and (review_info.num_reviews > 0 or reviews.REVIEWS_ENABLED))
+        show_reviews = (not is_flatpak or pkginfo.verified) and has_review_data
+
+        if show_reviews:
             label_num_reviews = self.builder.get_object("application_num_reviews")
 
             # TRANSLATORS: showing specific number of reviews in the list view and the header of the package details.
