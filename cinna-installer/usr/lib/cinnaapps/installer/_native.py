@@ -1016,6 +1016,39 @@ class MetaTransaction:
             dia.destroy()
         return res == Gtk.ResponseType.OK
 
+    def _confirm_on_main_loop(self):
+        """Run _confirm() on the UI thread from a worker thread.
+
+        Why: deferred tasks resolve their dependencies in
+        _run_transaction (a worker thread), but GTK dialogs must live on
+        the main loop. What: schedules the dialog with GLib.idle_add and
+        blocks the worker until it is answered. For what: queued installs
+        still get the dependency confirmation without touching GTK from
+        the wrong thread.
+        """
+        if threading.current_thread() is threading.main_thread():
+            return self._confirm()
+
+        try:
+            if self.task.cancellable is not None and self.task.cancellable.is_cancelled():
+                return False
+        except Exception:
+            pass
+
+        result = {"confirmed": False}
+        done = threading.Event()
+
+        def show_dialog():
+            try:
+                result["confirmed"] = self._confirm()
+            finally:
+                done.set()
+            return False
+
+        GLib.idle_add(show_dialog)
+        done.wait()
+        return result["confirmed"]
+
     def _cancel(self):
         """Request cancellation of the in-flight PackageKit operation.
 
@@ -1087,6 +1120,11 @@ class MetaTransaction:
                     if not self._resolve_task(client):
                         self._fail(self.task.error_message
                                    or "No package resolved for transaction.")
+                        return
+                    # The task was confirmed before its dependencies were
+                    # known; ask now that the full change list exists.
+                    if not self._confirm_on_main_loop():
+                        self._fail("The operation was cancelled.")
                         return
                 if self.task.type in ("remove", "uninstall"):
                     results = client.remove_packages(
