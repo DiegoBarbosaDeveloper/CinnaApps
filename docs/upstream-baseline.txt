@@ -1,0 +1,8 @@
+# Ultimo commit de linuxmint/mintinstall ya portado o descartado con motivo.
+# Formato KEY=value, sin comillas. Solo avanzar tras portar/descartar (ver docs/upstream-sync.md).
+UPSTREAM_URL=https://github.com/linuxmint/mintinstall.git
+UPSTREAM_BRANCH=master
+BASELINE_COMMIT=579dd179d02590a71dd8a8803d76f229f5e83281
+BASELINE_DATE=2026-12-14 13:36:02 +0000
+BASELINE_SUBJECT=8.4.6
+LAST_SYNCED_COMMIT=579dd179d02590a71dd8a8803d76f229f5e83281

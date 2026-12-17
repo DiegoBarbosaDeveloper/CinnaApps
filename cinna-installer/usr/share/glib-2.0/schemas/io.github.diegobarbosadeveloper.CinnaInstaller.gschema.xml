@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <!-- CinnaInstaller settings. Keys and defaults intentionally mirror
+       com.linuxmint.install so behavior is identical when this
+       schema replaces the legacy Mint one. -->
+  <schema id="io.github.diegobarbosadeveloper.CinnaInstaller" path="/io/github/diegobarbosadeveloper/CinnaInstaller/">
+    <key name="search-in-summary" type="b">
+      <default>true</default>
+      <summary>Search in package summaries</summary>
+    </key>
+    <key name="search-in-description" type="b">
+      <default>false</default>
+      <summary>Search in package descriptions</summary>
+    </key>
+    <key name="installed-apps" type="as">
+      <default>[]</default>
+      <summary>Installed package hashes tracked by the UI</summary>
+    </key>
+    <key name="search-in-category" type="b">
+      <default>true</default>
+      <summary>Limit search to the current category</summary>
+    </key>
+    <key name="flatpak-remotes" type="as">
+      <default>[]</default>
+      <summary>Known Flatpak remotes (name::url::disabled)</summary>
+    </key>
+    <key name="search-package-type-preference" type="s">
+      <default>"all"</default>
+      <summary>Preferred package type in search results</summary>
+    </key>
+    <key name="allow-unverified-flatpaks" type="b">
+      <default>false</default>
+      <summary>Allow showing unverified Flatpaks</summary>
+    </key>
+  </schema>
+</schemalist>

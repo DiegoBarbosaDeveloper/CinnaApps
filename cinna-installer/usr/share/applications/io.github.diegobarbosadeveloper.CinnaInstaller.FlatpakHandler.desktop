@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=CinnaInstaller Flatpak Handler
+Comment=Mime handler for Flatpak refs and URLs
+Exec=cinna-fp-handler %u
+Icon=cinna-installer
+Terminal=false
+Type=Application
+NoDisplay=true
+MimeType=application/vnd.flatpak.ref;application/vnd.flatpak.repo;x-scheme-handler/flatpak+https;x-scheme-handler/flatpak+http;

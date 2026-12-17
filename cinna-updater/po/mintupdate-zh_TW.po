@@ -1,0 +1,1114 @@
+# Traditional Chinese translation for linuxmint
+# Copyright (c) 2009 Rosetta Contributors and Canonical Ltd 2009
+# This file is distributed under the same license as the linuxmint package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2009.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: linuxmint\n"
+"Report-Msgid-Bugs-To: FULL NAME <EMAIL@ADDRESS>\n"
+"POT-Creation-Date: 2026-11-12 11:46+0000\n"
+"PO-Revision-Date: 2026-11-14 03:38+0000\n"
+"Last-Translator: Steven Liao <stevenliao0119@yahoo.com.tw>\n"
+"Language-Team: Traditional Chinese <zh_TW@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Launchpad-Export-Date: 2026-12-14 12:41+0000\n"
+"X-Generator: Launchpad (build f0ec40ff678377d166ab3b4f3cbe1631738a6d91)\n"
+"Language: zh_TW\n"
+
+#: usr/lib/linuxmint/mintUpdate/aptUpdater.py:351
+#, python-format
+msgid "Linux kernel %s"
+msgstr "Linux 核心 %s"
+
+#: usr/lib/linuxmint/mintUpdate/aptUpdater.py:352
+msgid "The Linux kernel."
+msgstr "Linux 核心。"
+
+#: usr/lib/linuxmint/mintUpdate/aptUpdater.py:353
+msgid ""
+"The Linux Kernel is responsible for hardware and drivers support. Note that "
+"this update will not remove your existing kernel. You will still be able to "
+"boot with the current kernel by choosing the advanced options in your boot "
+"menu. Please be cautious though.. kernel regressions can affect your ability "
+"to connect to the Internet or to log in graphically. DKMS modules are "
+"compiled for the most recent kernels installed on your computer. If you are "
+"using proprietary drivers and you want to use an older kernel, you will need "
+"to remove the new one first."
+msgstr ""
+"Linux 核心負責硬體和驅動程式支援。請注意此更新並不會移除您的現有核心。您仍可以在啟動選單裡的進階選項選取目前的核心，並以其啟動電腦。請小心... "
+"核心回溯可能影響您的網路連線或圖形登入環境。DKMS "
+"模組是為您電腦上的最新核心所編譯。如果您現正使用專有驅動程式且想使用較舊的核心，您將需要先移除較新的核心。"
+
+#: usr/lib/linuxmint/mintUpdate/Classes.py:390
+msgid "Installing"
+msgstr "安裝中..."
+
+#: usr/lib/linuxmint/mintUpdate/Classes.py:436
+msgid "A Flatpak runtime package"
+msgstr "Flatpak 執行環境軟體包"
+
+#: usr/lib/linuxmint/mintUpdate/flatpak-update-worker.py:37
+#: usr/lib/linuxmint/mintUpdate/preferences.py:159
+msgid "Flatpak updates"
+msgstr "Flatpak 更新"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:74
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:251
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:621
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1611
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2157 generate_desktop_files:25
+msgid "Update Manager"
+msgstr "更新管理員"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:86
+msgid "B"
+msgstr "B"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:86
+msgid "KB"
+msgstr "KB"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:86
+msgid "MB"
+msgstr "MB"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:86
+msgid "GB"
+msgstr "GB"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:274
+msgid "Upgrade"
+msgstr "升級"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:279
+msgid "Name"
+msgstr "名稱"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:283
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:461
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1477
+msgid "Old Version"
+msgstr "舊版"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:287
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:467
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1480
+msgid "New Version"
+msgstr "新版"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:291
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:479
+msgid "Size"
+msgstr "大小"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:295
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:449
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1471
+msgid "Type"
+msgstr "類型"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:299
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:473
+msgid "Origin"
+msgstr "來源"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:356
+#: usr/share/linuxmint/mintupdate/main.ui.h:3
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:3
+msgid "Refresh"
+msgstr "重新整理"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:360
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:442
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1428
+#: usr/share/linuxmint/mintupdate/main.ui.h:20
+msgid "Information"
+msgstr "資訊"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:364
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:399
+#: usr/lib/linuxmint/mintUpdate/preferences.py:33
+msgid "Preferences"
+msgstr "偏好設定"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:368
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:389
+msgid "Quit"
+msgstr "離開"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:378
+msgid "_File"
+msgstr "檔案(_F)"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:382
+msgid "Close window"
+msgstr "關閉視窗"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:395
+msgid "_Edit"
+msgstr "編輯(_E)"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:404
+msgid "System Snapshots"
+msgstr "系統備份快照"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:409
+msgid "Software Sources"
+msgstr "軟體來源"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:431
+#, python-format
+msgid "Upgrade to %s"
+msgstr "升級至 %s"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:435
+msgid "_View"
+msgstr "檢視(_V)"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:439
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1459
+msgid "History of Updates"
+msgstr "過去的升級紀錄"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:445
+msgid "Visible Columns"
+msgstr "欲顯示的欄位"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:455
+msgid "Package"
+msgstr "軟體包"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:487
+msgid "Show Descriptions"
+msgstr "顯示描述"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:495
+msgid "_Help"
+msgstr "求助(_H)"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:500
+msgid "Welcome Screen"
+msgstr "歡迎畫面"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:505
+msgid "Keyboard Shortcuts"
+msgstr "鍵盤快捷鍵"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:509
+msgid "Contents"
+msgstr "內容"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:515
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1609
+msgid "About"
+msgstr "關於"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:619
+msgid "Cannot Proceed"
+msgstr "無法進行"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:620
+msgid ""
+"Another process is currently using the package management system. Please "
+"wait for it to finish and then try again."
+msgstr "目前有另一個程序正在使用軟體包管理系統。請等待該程序完成後，再試一次。"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:628
+#: usr/share/linuxmint/mintupdate/main.ui.h:15
+msgid "OK"
+msgstr "確定"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:652
+msgid "Yes"
+msgstr "是"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:653
+msgid "No"
+msgstr "否"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:686
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:828
+#, python-format
+msgid "%(selected)d update selected (%(size)s)"
+msgid_plural "%(selected)d updates selected (%(size)s)"
+msgstr[0] "已選取 %(selected)d 個更新 (%(size)s)"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:693
+#, python-format
+msgid "%d update available"
+msgid_plural "%d updates available"
+msgstr[0] "有 %d 個更新可用"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:702
+#: usr/share/linuxmint/mintupdate/main.ui.h:19
+msgid "Your system is up to date"
+msgstr "您的系統已是最新"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:706
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1870
+msgid "Restart required"
+msgstr "需要重新啟動"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:728
+#, python-format
+msgid "%d security update"
+msgid_plural "%d security updates"
+msgstr[0] "%d 安全更新"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:729
+#, python-format
+msgid "%d software update"
+msgid_plural "%d software updates"
+msgstr[0] "%d 軟體更新"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:735
+msgid "Apply them to keep your operating system safe and up to date."
+msgstr "進行更新才能保持系統安全"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:739
+msgid "Updates are available"
+msgstr "有可用的更新"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:742
+msgid "View updates"
+msgstr "檢視更新"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:743
+msgid "Enable automatic updates"
+msgstr "啟用自動更新"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:825
+msgid "No updates selected"
+msgstr "未選取任何更新"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:891
+#: usr/share/linuxmint/mintupdate/main.ui.h:5
+msgid "Welcome to the Update Manager"
+msgstr "歡迎使用更新管理員"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:983
+msgid "Most recent change"
+msgstr "最近的更動"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:992
+#, python-format
+msgid "Website: %s"
+msgstr "網站： %s"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1114
+msgid "Downloading changelog..."
+msgstr "下載變更記錄中..."
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1116
+msgid "No changelog available"
+msgstr "無可用的變更紀錄"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1288
+msgid "Total size: <"
+msgstr "大小: <"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1293
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1323
+msgid "Total size:"
+msgstr "總共大小："
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1296
+msgid "This update affects the following installed package:"
+msgid_plural "This update affects the following installed packages:"
+msgstr[0] "此更新會影響以下已安裝的軟體包："
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1306
+msgid "Select a single update to view its description and changelog."
+msgstr "請選取一項更新以檢視其說明與變更紀錄。"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1318
+msgid "The selected updates affect the following installed package:"
+msgid_plural "The selected updates affect the following installed packages:"
+msgstr[0] "所選更新會影響下列已安裝套件："
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1359
+msgid "Ignore the current update for this package"
+msgid_plural "Ignore the current updates for these packages"
+msgstr[0] "忽略此套件目前更新"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1363
+msgid "Ignore all future updates for this package"
+msgid_plural "Ignore all future updates for these packages"
+msgstr[0] "忽略此套件所有未來更新"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1468
+msgid "Date"
+msgstr "日期"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1474
+msgid "Update"
+msgstr "更新"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1519
+msgid "package"
+msgstr "軟體包"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1749
+msgid "Do you want to switch to a local mirror?"
+msgstr "您是否要切換至本地的鏡像網站？"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1750
+msgid "Local mirrors are usually faster than packages.linuxmint.com."
+msgstr "本地的鏡像站通常會比連到packages.linuxmint.com 還快。"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1761
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1771
+msgid "Please switch to another mirror"
+msgstr "請切換至其他鏡像站"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1762
+#, python-format
+msgid "%s is unreachable."
+msgstr "無法連到 %s 。"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1772
+#, python-format
+msgid "The last update on %(mirror)s was %(days)d day ago."
+msgid_plural "The last update on %(mirror)s was %(days)d days ago."
+msgstr[0] "最後一次從 %(mirror)s 更新是在 %(days)d 天前。"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1862
+msgid "Checking for updates"
+msgstr "檢查更新中"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1871
+msgid ""
+"You have installed updates that require a restart to take effect. Please "
+"restart your system as soon as possible."
+msgstr "您已安裝需重新啟動才能生效的更新。請盡快重啟系統。"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1875
+msgid "Restart"
+msgstr "重新啟動"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1959
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1967
+msgid "Your APT configuration is corrupt."
+msgstr "您的 APT 設定有問題。"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1960
+msgid ""
+"Do not install or update anything - doing so could break your operating "
+"system!"
+msgstr "請勿進行任何安裝或更新，否則作業系統恐怕會受損。"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1961
+msgid ""
+"To switch to a different Linux Mint mirror and solve this problem, click OK."
+msgstr "欲切換為不同的 Linux Mint 鏡錄站並解決此問題，請點擊「確定」。"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1963
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1964
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1987
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1988
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1996
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1997
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2137
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2138
+#: usr/share/linuxmint/mintupdate/main.ui.h:16
+msgid "Could not refresh the list of updates"
+msgstr "無法重新整理更新清單"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1966
+msgid "Please switch to another Linux Mint mirror"
+msgstr "請切換至其他 的Linux Mint 鏡像網站"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:1985
+msgid "Run 'apt update' in a terminal window to address this"
+msgstr "欲解決此問題，請開啟終端機並執行 apt update"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2034
+msgid "Security update"
+msgstr "安全性更新"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2038
+msgid "Kernel update"
+msgstr "核心更新"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2042
+msgid ""
+"Unstable software. Only apply this update to help developers beta-test new "
+"software."
+msgstr "不穩定的軟體。除非協助開發團隊 beta 測試新軟體，否則請勿套用此更新。"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2046
+msgid "Software update"
+msgstr "軟體更新"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2049
+msgid "3rd-party update"
+msgstr "第三方更新"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2073
+msgid "Flatpak application"
+msgstr "Flatpak 應用程式"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2075
+msgid "Flatpak runtime"
+msgstr "Flatpak 執行期軟體"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2098
+msgid "Cinnamon applet"
+msgstr "肉桂小工具"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2100
+msgid "Cinnamon desklet"
+msgstr "肉桂桌面工具"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2105
+msgid "Nemo action"
+msgstr "Nemo 行動"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2107
+msgid "Cinnamon theme"
+msgstr "肉桂主題"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2109
+msgid "Cinnamon extension"
+msgstr "肉桂擴展"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2124
+#, python-format
+msgid "Error checking for flatpak updates: %s"
+msgstr "檢查 flatpak 更新出錯： %s"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2227
+msgid "Installing updates"
+msgstr "安裝更新中"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2241
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2242
+msgid "Could not install the security updates"
+msgstr "無法安裝安全性更新"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2271
+msgid "Updating Cinnamon Spices"
+msgstr "更新肉桂香料"
+
+#: usr/lib/linuxmint/mintUpdate/mintUpdate.py:2284
+msgid "Could not update Cinnamon Spices"
+msgstr "無法更新肉桂香料"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:51
+msgid "Options"
+msgstr "選項"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:52
+#: usr/share/linuxmint/mintupdate/main.ui.h:21
+msgid "Packages"
+msgstr "軟體包"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:53
+msgid "Automation"
+msgstr "自動化"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:69
+msgid "Interface"
+msgstr "介面"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:70
+msgid "Hide the update manager after applying updates"
+msgstr "套用更新後隱藏更新管理員"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:72
+msgid "Only show a tray icon when updates are available or in case of errors"
+msgstr "僅在有更新可用或出現錯誤時，顯示系統匣圖示"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:75
+msgid "Auto-refresh"
+msgstr "自動重新整理"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:76
+msgid "Refresh the list of updates automatically"
+msgstr "自動重新整理更新清單"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:88
+msgid "days"
+msgstr "天"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:89
+msgid "hours"
+msgstr "小時"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:90
+msgid "minutes"
+msgstr "分鐘"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:91
+msgid "First, refresh the list of updates after:"
+msgstr "首先，在多久之後重新整理更新清單："
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:95
+msgid "Then, refresh the list of updates every:"
+msgstr "接著，每隔多久重新整理更新清單："
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:106
+msgid ""
+"Note: The list only gets refreshed while the Update Manager window is closed "
+"(in system tray mode)."
+msgstr "注意：此清單僅會在「更新管理員」視窗關閉時（處於系統托盤模式）進行更新。"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:110
+msgid "Notifications"
+msgstr "通知"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:116
+msgid "Only show notifications for security and kernel updates"
+msgstr "只顯示安全和核心更新的通知"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:119
+msgid ""
+"Show a notification if an update has been available for (in logged-in days):"
+msgstr "(簽入狀態下) 顯示更新通知:"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:122
+msgid "Show a notification if an update is older than (in days):"
+msgstr "更新檔舊於 (天數) 時顯示通知"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:125
+msgid ""
+"Don't show notifications if an update was applied in the last (in days):"
+msgstr "如果已更新了 (天數) 不要顯示通知"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:154
+msgid "Update types"
+msgstr "更新類型"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:154
+msgid "In addition to system packages, check for:"
+msgstr "除了系統軟體包之外，請檢查："
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:156
+msgid "Cinnamon spice updates"
+msgstr "肉桂香料更新"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:168
+msgid "Ignored Updates"
+msgstr "被忽略的更新"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:191
+msgid "Package Updates"
+msgstr "軟體包更新"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:191
+msgid "Performed as root on a daily basis"
+msgstr "每日以 root 身份執行"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:192
+msgid "Apply updates automatically"
+msgstr "自動套用更新"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:196
+msgid "Export blacklist to /etc/mintupdate.blacklist"
+msgstr "將黑名單匯出至 /etc/mintupdate.blacklist"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:200
+msgid ""
+"Click this button to make automatic updates use your current blacklist."
+msgstr "點此按鈕會自動以黑名單來進行自動更新。"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:206
+msgid "Update Cinnamon spices automatically"
+msgstr "自動更新肉桂香料"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:209
+msgid "Update Flatpaks automatically"
+msgstr "自動更新 Flatpak"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:212
+msgid "Other Updates"
+msgstr "其他更新"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:212
+msgid "Performed when you log in"
+msgstr "簽入時執行"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:251
+msgid ""
+"Please specify the source package name of the update to ignore (wildcards "
+"are supported) and optionally the version:"
+msgstr "請指定要忽略的更新來源軟體包名稱（支援萬用字元），並可選擇指定版本："
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:252
+msgid "Ignore an Update"
+msgstr "忽略更新"
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:260
+msgid "Name:"
+msgstr "名稱："
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:262
+msgid "Version:"
+msgstr "版本："
+
+#: usr/lib/linuxmint/mintUpdate/preferences.py:264
+msgid "(optional)"
+msgstr "(選填)"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:22
+msgid "System Upgrade"
+msgstr "系統升級"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:34
+msgid "Introduction"
+msgstr "導覽"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:38
+msgid ""
+"Your system is missing critical components. A package corresponding to your "
+"edition of Linux Mint should provide the virtual package 'mint-info' and the "
+"file /etc/linuxmint/info."
+msgstr ""
+"您的系統缺少關鍵元件。對應您所使用 Linux Mint 版本的套件應會提供虛擬軟體包「mint-info」以及檔案 "
+"/etc/linuxmint/info。"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:55
+msgid "No upgrades were found."
+msgstr "找不到升級。"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:64
+msgid "A new version of Linux Mint is available!"
+msgstr "有新版的 Linux Mint 可用！"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:85
+#, python-format
+msgid "An upgrade was found but it is not available yet for the %s edition."
+msgstr "找到升級，但還不可用於 %s 桌面版本。"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:94
+msgid "Release notes"
+msgstr "版本資訊"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:101
+msgid ""
+"Please read the release notes before upgrading. They explain all the known "
+"issues, workarounds and solutions associated with the new version."
+msgstr "升級前請先參閱版本資訊。它們解釋所有與新版本相關的已知問題，替代方案，與解決方案。"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:105
+#, python-format
+msgid "Release notes for %s"
+msgstr "%s 的更新資訊"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:108
+msgid "Click on the link to open the release notes."
+msgstr "點擊此連結以開啟版本資訊。"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:116
+msgid "New features"
+msgstr "新功能"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:123
+msgid "Please look at the new features introduced in the new version."
+msgstr "請參閱此新版本所引進的新功能。"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:127
+#, python-format
+msgid "New features in %s"
+msgstr "%s 的新功能"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:130
+msgid "Click on the link to browse the new features."
+msgstr "點擊此連結以瀏覽新功能。"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:138
+msgid "Requirements"
+msgstr "需求"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:147
+#, python-format
+msgid "The package %s needs to be installed before upgrading."
+msgstr "升級前需要先安裝 %s 軟體包。"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:151
+#, python-format
+msgid "Install %s"
+msgstr "安裝 %s"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:156
+msgid "Click on the button to install the missing package."
+msgstr "點擊按鈕以安裝缺少的軟體包。"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:170
+msgid ""
+"New releases provide bug fixes and new features but they also sometimes "
+"introduce new issues. Upgrading always represents a risk. Your data is safe "
+"but new issues can potentially affect your operating system."
+msgstr "新版本提供錯誤修正和新功能，但有時也會有新問題。升級有一定風險。你的資料安全無虞，但是新問題可能會影響作業系統的運作。"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:174
+#, python-format
+msgid "I understand the risk. I want to upgrade to %s."
+msgstr "我理解風險。我要升級至 %s。"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:184
+msgid "Summary"
+msgstr "總覽"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:254
+msgid ""
+"The upgrade did not succeed. Make sure you are connected to the Internet and "
+"try to upgrade again."
+msgstr "升級未成功。請確認有連到網際網路後再升級看看。"
+
+#: usr/lib/linuxmint/mintUpdate/rel_upgrade.py:263
+msgid ""
+"Your operating system was successfully upgraded. Please reboot your computer "
+"for all changes to take effect."
+msgstr "你的作業系統已成功升級。請重開機讓更新生效。"
+
+#: usr/lib/linuxmint/mintUpdate/session_automatic_upgrades.py:42
+msgid "The following spices were automatically updated:"
+msgstr "下列香料已自動更新："
+
+#: usr/lib/linuxmint/mintUpdate/session_automatic_upgrades.py:57
+msgid "Cinnamon was restarted"
+msgstr "肉桂已重啟"
+
+#: generate_desktop_files:26
+msgid "Show and install available updates"
+msgstr "顯示並安裝可用的更新"
+
+#: usr/share/linuxmint/mintupdate/history.ui.h:1
+#: usr/share/linuxmint/mintupdate/information.ui.h:3
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:2
+msgid "Close"
+msgstr "關閉"
+
+#: usr/share/linuxmint/mintupdate/information.ui.h:1
+msgid "Process ID:"
+msgstr "程序 ID："
+
+#: usr/share/linuxmint/mintupdate/information.ui.h:2
+msgid "Log file:"
+msgstr "記錄檔："
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:1
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:6
+msgid "Clear"
+msgstr "清除"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:2
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:7
+msgid "Select All"
+msgstr "全選"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:4
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:4
+msgid "Install Updates"
+msgstr "安裝更新"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:6
+msgid ""
+"This tool provides your operating system with software and security updates."
+msgstr "此工具為您的作業系統提供軟體、安全性的更新。"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:7
+msgid "Security updates"
+msgstr "安全性更新"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:8
+msgid ""
+"Apply security updates to patch vulnerabilities and keep your computer safe."
+msgstr "套用安全性更新可以修正系統弱點，並保持電腦安全。"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:9
+msgid "Software updates"
+msgstr "軟體更新"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:10
+msgid "Apply software updates to fix bugs in your computer."
+msgstr "套用軟體更新可以修正您電腦上的問題。"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:11
+msgid "System snapshots"
+msgstr "系統備份快照"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:12
+msgid ""
+"Set up system snapshots to protect yourself from mistakes and regressions. "
+"If anything breaks simply restore the last snapshot."
+msgstr "啟用系統快照來避免操作錯誤及效能倒退。在發生任何錯誤時，只需將系統還原到先前的快照即可。"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:13
+msgid ""
+"Linux Mint recommends to set up automated system snapshots and to apply all "
+"available updates. This way, your computer is always secure and you can go "
+"back in time and recover from any potential regression."
+msgstr "Linux Mint 建議您啟用自動系統快照並套用全部的可用更新。這樣，您的電腦將隨時處於安全狀態，且在遭遇潛在效能倒退時能將系統回復。"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:14
+msgid "Help"
+msgstr "求助"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:17
+msgid "A new version of the Update Manager is available"
+msgstr "新版的更新管理員已經可用"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:18
+msgid "Apply the Update"
+msgstr "套用更新"
+
+#: usr/share/linuxmint/mintupdate/main.ui.h:22
+msgid "Changelog"
+msgstr "變更記錄"
+
+#: usr/share/linuxmint/mintupdate/preferences.ui.h:1
+msgid "Changes made here will not affect automation."
+msgstr "這裏的更改不會影響到自動化"
+
+#: usr/share/linuxmint/mintupdate/preferences.ui.h:2
+msgid "Blocked packages"
+msgstr "遭擋下的軟體包"
+
+#: usr/share/linuxmint/mintupdate/preferences.ui.h:3
+msgid ""
+"Packages listed here will never receive updates. Use this option to block "
+"updates that you know cause issues on your system."
+msgstr "此處列出的軟體包將永遠不會收到更新。若您確定某些更新會導致系統出現問題，請使用此選項來阻擋這些更新。"
+
+#: usr/share/linuxmint/mintupdate/preferences.ui.h:4
+msgid ""
+"It is recommended to add packages to this list by right-clicking them in the "
+"updates listing."
+msgstr "建議透過在更新清單中對軟體包按右鍵，將其新增至此清單。"
+
+#: usr/share/linuxmint/mintupdate/preferences.ui.h:5
+msgid ""
+"Make sure your system snapshots are properly configured before enabling "
+"automation."
+msgstr "啟用自動化前請確認系統備份已設定好"
+
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:1
+msgid "Window"
+msgstr "視窗"
+
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:5
+msgid "Selection"
+msgstr "選取"
+
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:8
+msgid "Select Security Updates"
+msgstr "選取安全更新"
+
+#: usr/share/linuxmint/mintupdate/shortcuts.ui.h:9
+msgid "Select Kernel Updates"
+msgstr "選取核心更新"
+
+#~ msgid "Software Updates"
+#~ msgstr "軟體更新"
+
+#~ msgid "Update is complete"
+#~ msgstr "更新完成"
+
+#~ msgid "Level"
+#~ msgstr "等級"
+
+#~ msgid "Description"
+#~ msgstr "說明"
+
+#~ msgid "Status"
+#~ msgstr "狀態"
+
+#~ msgid "Icons"
+#~ msgstr "圖示"
+
+#~ msgid "Icon"
+#~ msgstr "圖示"
+
+#~ msgid "Busy"
+#~ msgstr "忙碌"
+
+#~ msgid "HTTP Proxy:"
+#~ msgstr "HTTP 代理:"
+
+#~ msgid "Gopher Proxy:"
+#~ msgstr "Gopher 代理:"
+
+#~ msgid "Manual proxy configuration"
+#~ msgstr "手動代理伺服器設定"
+
+#~ msgid "Error"
+#~ msgstr "錯誤"
+
+#~ msgid "FTP Proxy:"
+#~ msgstr "FTP 代理:"
+
+#~ msgid "Port:"
+#~ msgstr "連接埠:"
+
+#~ msgid "Permissions:"
+#~ msgstr "權限:"
+
+#~ msgid "Warnings"
+#~ msgstr "警告"
+
+#~ msgid "Could not connect to the Internet"
+#~ msgstr "無法連上網際網路"
+
+#~ msgid "Downloading safety level rules..."
+#~ msgstr "正在下載安全規則"
+
+#~ msgid "Could not download safety rules"
+#~ msgstr "無法下載安全規則"
+
+#~ msgid "Linux Mint or Romeo"
+#~ msgstr "Linux Mint或Romeo"
+
+#~ msgid "Ubuntu or 3rd party"
+#~ msgstr "Ubuntu或第三方"
+
+#~ msgid "New Icon"
+#~ msgstr "新圖示"
+
+#~ msgid "Checking the connection to the Internet..."
+#~ msgstr "正在檢查網際網路連線..."
+
+#, python-format
+#~ msgid "%d recommended updates available"
+#~ msgstr "%d 可用的建議更新"
+
+#~ msgid "Use the same proxy for all protocols"
+#~ msgstr "所有的協定使用相同的代理伺服器"
+
+#~ msgid "Proxy"
+#~ msgstr "代理伺服器"
+
+#~ msgid "System up-to-date"
+#~ msgstr "系統已是最新"
+
+#~ msgid "Ignored packages"
+#~ msgstr "忽略的套件"
+
+#~ msgid "Please enter a package name:"
+#~ msgstr "請輸入套件名稱:"
+
+#~ msgid "Package name:"
+#~ msgstr "套件名稱:"
+
+#~ msgid "Old version"
+#~ msgstr "舊版本"
+
+#~ msgid "New version"
+#~ msgstr "新版本"
+
+#~ msgid "Please enter your password to start mintUpdate"
+#~ msgstr "輸入密碼以啟動mintUpdate"
+
+#~ msgid "Software sources"
+#~ msgstr "軟體來源"
+
+#~ msgid "Could not refresh the list of packages"
+#~ msgstr "無法重新整理套件列表"
+
+#~ msgid "Auto-Refresh"
+#~ msgstr "自動重新整理"
+
+#~ msgid "Internet check (domain name or IP address):"
+#~ msgstr "檢查網際網路 (網域名稱或IP位址):"
+
+#~ msgid "Satisfy changing dependencies using dist-upgrade?"
+#~ msgstr "使用發行版升級來滿足變更的相依性?"
+
+#~ msgid "Ignore a package"
+#~ msgstr "忽略一個套件"
+
+#~ msgid "Log file"
+#~ msgstr "記錄檔"
+
+#~ msgid "History of updates"
+#~ msgstr "更新歷史"
+
+#~ msgid "All available upgrades for this package will be ignored."
+#~ msgstr "忽略這個套件所有可用的升級"
+
+#~ msgid "Extra Info"
+#~ msgstr "額外的訊息"
+
+#, python-format
+#~ msgid "%(recommended)d recommended updates available, %(ignored)d ignored"
+#~ msgstr "%(recommended)d 可安裝的建議更新, %(ignored)d 被忽略"
+
+#~ msgid ""
+#~ "Note: The list only gets refreshed while the mintUpdate window is closed "
+#~ "(system tray mode)."
+#~ msgstr "注意：這個列表只會在mintUpdate視窗被關閉時(system tray mode)被重新整理"
+
+#~ msgid "Levels"
+#~ msgstr "等級"
+
+#~ msgid ""
+#~ "Note: The dist-upgrade option, in addition to performing the function of "
+#~ "upgrade, also intelligently handles changing dependencies with new versions "
+#~ "of packages. Without this option, only the latest versions of any out-of-"
+#~ "date packages on your system are installed. Packages that are not yet "
+#~ "installed don't get installed automatically and newer versions of packages "
+#~ "which dependencies require such installations are simply ignored."
+#~ msgstr ""
+#~ "注意: 發行版升級的選項除了執行功能的升級外,也處理新版本套件的依存. 沒有這個選項,只有舊版套件的最新版本會安裝在你的系統上. "
+#~ "未安裝的套件不會自動安裝,而依賴這些安裝的新版套件將被直接忽略."
+
+#~ msgid "Startup delay (in seconds):"
+#~ msgstr "開始時延遲(以秒為單位):"
+
+#~ msgid ""
+#~ "Unsafe packages. Could potentially affect the stability of the system."
+#~ msgstr "不安全的套件。可能會影響系統穩定度。"
+
+#~ msgid "Safe packages. Not tested but believed to be safe."
+#~ msgstr "安全的套件。未經測試但相信是安全的。"
+
+#~ msgid ""
+#~ "Dangerous packages. Known to affect the stability of the systems depending "
+#~ "on certain specs or hardware."
+#~ msgstr "危險的套件.。已知在特定規格或硬體下會影響系統穩定度。"
+
+#~ msgid ""
+#~ "Certified packages. Tested through Romeo or directly maintained by Linux "
+#~ "Mint."
+#~ msgstr "已認證的套件。通過 Romeo 測試或直接由 Linux Mint 維護。"
+
+#~ msgid "Recommended packages. Tested and approved by Linux Mint."
+#~ msgstr "建議的套件。通過 Linux Mint 測試與認可。"
+
+#~ msgid "Update Method"
+#~ msgstr "更新方法"
+
+#~ msgid "Visible?"
+#~ msgstr "可見?"
+
+#~ msgid "Tested?"
+#~ msgstr "已測?"
+
+#~ msgid "Finding the list of updates..."
+#~ msgstr "尋找更新列表中..."
+
+#~ msgid "Starting refresh..."
+#~ msgstr "開始重新整理中..."
+
+#~ msgid "Another application is using APT"
+#~ msgstr "其他程式正在使用 APT"
+
+#~ msgid "Updates available"
+#~ msgstr "有更新可用"
+
+#~ msgid "Refresh the list of updates every:"
+#~ msgstr "每隔多久重新整理更新列表:"
+
+#~ msgid "Safe?"
+#~ msgstr "勾選?"
+
+#~ msgid "Please wait, this can take some time"
+#~ msgstr "請稍候，這將需要一些時間"
+
+#~ msgid "Visible columns"
+#~ msgstr "顯示欄位"

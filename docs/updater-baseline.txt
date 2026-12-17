@@ -1,0 +1,8 @@
+# Ultimo commit de linuxmint/mintupdate importado como snapshot pristino.
+# Formato KEY=value, sin comillas. Solo avanzar tras portar/descartar (ver docs/upstream-sync.md).
+UPSTREAM_URL=https://github.com/linuxmint/mintupdate.git
+UPSTREAM_BRANCH=master
+BASELINE_COMMIT=226eabbdf30d6d388f369d2acc5ec7fe19e0fb02
+BASELINE_DATE=2026-12-15 15:40:55 +0000
+BASELINE_SUBJECT=7.1.14
+LAST_SYNCED_COMMIT=226eabbdf30d6d388f369d2acc5ec7fe19e0fb02

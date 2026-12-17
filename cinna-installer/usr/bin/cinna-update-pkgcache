@@ -1,0 +1,13 @@
+#!/usr/bin/python3
+"""Run the CinnaApps package-cache refresh from the source tree or installed prefix."""
+
+import os
+import sys
+
+root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+lib = os.path.join(root, "usr", "lib", "cinnaapps")
+script = os.path.join(lib, "cinna_update_pkgcache.py")
+if not os.path.isfile(script):
+    script = "/usr/lib/cinnaapps/cinna_update_pkgcache.py"
+
+os.execvp("python3", ["python3", script] + sys.argv[1:])

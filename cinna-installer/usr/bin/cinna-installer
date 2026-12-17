@@ -1,0 +1,19 @@
+#!/usr/bin/python3
+"""Launch CinnaInstaller from the source tree or an installed prefix."""
+
+import os
+import sys
+
+root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+repo_lib = os.path.join(root, "usr", "lib", "cinnaapps")
+
+if os.path.isdir(repo_lib):
+    # Dev mode: run from the checkout and prefer its share directory
+    # (schemas, icons, glade) over /usr/share.
+    lib = repo_lib
+    share = os.path.join(root, "usr", "share")
+    os.environ["XDG_DATA_DIRS"] = share + ":" + os.environ.get("XDG_DATA_DIRS", "/usr/share")
+else:
+    lib = "/usr/lib/cinnaapps"
+
+os.execvp("python3", ["python3", os.path.join(lib, "cinna_installer.py")] + sys.argv[1:])

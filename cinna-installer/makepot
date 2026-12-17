@@ -1,0 +1,23 @@
+#!/bin/bash
+# Regenerate cinna-installer.pot.
+#
+# Adapted from upstream mintinstall's makepot: modern gettext extracts
+# translatable strings from Glade files directly (--language=Glade), so
+# intltool-extract and the intermediate .glade.h are no longer needed.
+# Run from the cinna-installer/ directory.
+
+set -euo pipefail
+cd "$(dirname "$0")"
+
+xgettext --language=Python -cTRANSLATORS --keyword=_ --keyword=N_ \
+    --from-code=UTF-8 --package-name=cinna-installer \
+    --output=cinna-installer.pot \
+    usr/lib/cinnaapps/*.py \
+    usr/lib/cinnaapps/installer/*.py \
+    generate_desktop_files
+
+xgettext --language=Glade --keyword=_ \
+    --from-code=UTF-8 --package-name=cinna-installer \
+    --join-existing --output=cinna-installer.pot \
+    resources/cinna-installer.glade \
+    resources/package-tile.glade
