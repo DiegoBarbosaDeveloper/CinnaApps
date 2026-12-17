@@ -48,6 +48,13 @@ _cache_ready = False
 # being rejected) while the first one is still running.
 _transaction_lock = threading.Lock()
 
+# One shared PackageKit enumeration per process. get_packages() is the
+# expensive call (it walks every package: 90k+ on Fedora) and was issued
+# several times per startup; this caches it until a transaction changes
+# the package set.
+_enum_lock = threading.Lock()
+_enum_packages = None
+
 
 def capitalize(string):
     if not string:
@@ -123,6 +130,8 @@ def get_native_cache(full=False):
     directly; the old get_apt_cache name remains as an alias.
     """
     global _cache_ready
+    if full:
+        _invalidate_package_enumeration()
     if full or not _cache_ready:
         _refresh_installed_cache()
     return _native_cache
@@ -146,30 +155,70 @@ def _pk_package_is_installed(pk_pkg):
         return False
 
 
-def _refresh_installed_cache():
-    global _installed_names, _cache_ready, _native_cache
+def _invalidate_package_enumeration():
+    """Drop the shared package list after the package set changed.
+
+    Why: installs/removals make the cached enumeration (and its
+    installed flags) stale; the next consumer re-enumerates once.
+    """
+    global _enum_packages
+    with _enum_lock:
+        _enum_packages = None
+
+
+def _get_pk_packages():
+    """Return the full PackageKit package list, enumerating only once.
+
+    Why: get_packages() walks every package (90k+ on Fedora) and was
+    issued up to three times per startup (installed cache at init,
+    catalog generation, ...). Both consumers now share one enumeration
+    per process, invalidated after transactions.
+    Returns tuples: (name, pkg_id, version, arch, summary, group, installed).
+    """
+    global _enum_packages
     client = _get_pk_client()
     if client is None:
+        return []
+    with _enum_lock:
+        if _enum_packages is None:
+            packages = []
+            try:
+                result = client.get_packages(packagekit.FilterEnum.NONE, None,
+                                            lambda p, t, d: None, None)
+                for pkg in result.get_package_sack().get_array():
+                    try:
+                        group = pkg.get_group()
+                    except Exception:
+                        group = None
+                    packages.append((pkg.get_name(), pkg.get_id(),
+                                     pkg.get_version() or "",
+                                     pkg.get_arch() or "",
+                                     pkg.get_summary() or "",
+                                     group,
+                                     _pk_package_is_installed(pkg)))
+            except Exception as e:
+                # Don't cache a failed enumeration: a transient daemon
+                # failure must not poison the list until a transaction.
+                warn("PackageKit: failed to enumerate packages:", e)
+                return []
+            _enum_packages = packages
+        return _enum_packages
+
+
+def _refresh_installed_cache():
+    global _installed_names, _cache_ready, _native_cache
+    if _get_pk_client() is None:
         with _installed_lock:
             _installed_names = set()
         _cache_ready = True
         return
 
     installed = set()
-    try:
-        result = client.get_packages(packagekit.FilterEnum.INSTALLED, None, lambda p, t, d: None, None)
-        sack = result.get_package_sack()
-        for pkg in sack.get_array():
-            if not _pk_package_is_installed(pkg):
-                continue
-            name = pkg.get_name()
-            installed.add(name)
-            arch = pkg.get_arch() or ""
-            ver = pkg.get_version() or ""
-            summary = pkg.get_summary() or ""
-            _native_cache.add(name, installed=True, version=ver, arch=arch, summary=summary)
-    except Exception as e:
-        warn("PackageKit: failed to list installed packages:", e)
+    for name, _pkg_id, ver, arch, summary, _group, is_installed in _get_pk_packages():
+        if not is_installed:
+            continue
+        installed.add(name)
+        _native_cache.add(name, installed=True, version=ver, arch=arch, summary=summary)
 
     with _installed_lock:
         _installed_names = installed
@@ -515,7 +564,7 @@ APPSTREAM_SECTIONS = {
 }
 
 
-def _sections_for_package(pkg, appstream_categories):
+def _sections_for_package(group, appstream_categories):
     """Return the mintinstall section names that a package belongs to.
 
     Why: categories are driven by Debian-style section keys, but the
@@ -525,7 +574,6 @@ def _sections_for_package(pkg, appstream_categories):
     """
     names = set()
     try:
-        group = pkg.get_group()
         group_name = group.value_nick.upper().replace("-", "_") if hasattr(group, "value_nick") else str(group)
         names.update(PK_GROUP_SECTIONS.get(group_name, ()))
     except Exception:
@@ -568,46 +616,38 @@ def process_full_native_cache(cache):
     Returns (cache, sections).
     """
     sections = {}
-    client = _get_pk_client()
     enrichment = _load_appstream_enrichment()
 
     _refresh_installed_cache()
     with _installed_lock:
         installed = set(_installed_names)
 
-    try:
-        if client is not None:
-            result = client.get_packages(packagekit.FilterEnum.NONE, None, lambda p, t, d: None, None)
-            sack = result.get_package_sack()
-            for pkg in sack.get_array():
-                name = pkg.get_name()
-                if name.startswith("lib") and not name.startswith(("libreoffice", "librecad")):
-                    continue
-                if name.endswith(("-devel", "-debugsource", "-debuginfo", "-doc", "-docs", "-common", "-data", "-libs")):
-                    continue
-                pkginfo = NativePkgInfo(pkg_hash=add_prefix(name), name=name)
-                pkginfo.display_name = capitalize(name)
-                pkginfo.summary = pkg.get_summary() or ""
-                pkginfo.version = pkg.get_version() or ""
-                pkginfo.arch = pkg.get_arch() or ""
-                pkginfo.installed = name in installed
-                # Native packages come from signed distro repositories,
-                # so they are trusted (the UI uses this to show reviews
-                # instead of the 'unsafe' badge meant for Flatpaks).
-                pkginfo.verified = True
-                _apply_appstream_enrichment(pkginfo, enrichment)
-                cache[pkginfo.pkg_hash] = pkginfo
-                for section in _sections_for_package(pkg, pkginfo.appstream_categories):
-                    sections.setdefault(section, []).append(pkginfo.pkg_hash)
-    except Exception as e:
-        warn("PackageKit: failed to enumerate packages:", e)
-        for name in installed:
-            pkginfo = NativePkgInfo(pkg_hash=add_prefix(name), name=name)
-            pkginfo.display_name = capitalize(name)
-            pkginfo.installed = True
-            pkginfo.verified = True
-            _apply_appstream_enrichment(pkginfo, enrichment)
-            cache[pkginfo.pkg_hash] = pkginfo
+    packages = _get_pk_packages()
+    if not packages and installed:
+        # Degraded fallback (as before): if enumeration failed but we
+        # know what is installed, list at least those packages.
+        packages = [(name, None, "", "", "", None, True)
+                    for name in sorted(installed)]
+
+    for name, _pkg_id, version, arch, summary, group, _is_installed in packages:
+        if name.startswith("lib") and not name.startswith(("libreoffice", "librecad")):
+            continue
+        if name.endswith(("-devel", "-debugsource", "-debuginfo", "-doc", "-docs", "-common", "-data", "-libs")):
+            continue
+        pkginfo = NativePkgInfo(pkg_hash=add_prefix(name), name=name)
+        pkginfo.display_name = capitalize(name)
+        pkginfo.summary = summary
+        pkginfo.version = version
+        pkginfo.arch = arch
+        pkginfo.installed = name in installed
+        # Native packages come from signed distro repositories,
+        # so they are trusted (the UI uses this to show reviews
+        # instead of the 'unsafe' badge meant for Flatpaks).
+        pkginfo.verified = True
+        _apply_appstream_enrichment(pkginfo, enrichment)
+        cache[pkginfo.pkg_hash] = pkginfo
+        for section in _sections_for_package(group, pkginfo.appstream_categories):
+            sections.setdefault(section, []).append(pkginfo.pkg_hash)
 
     return cache, sections
 
@@ -644,6 +684,8 @@ def pkginfo_is_installed(pkginfo):
 
 
 def sync_cache_installed_states():
+    """Re-read installed state after a transaction changed packages."""
+    _invalidate_package_enumeration()
     _refresh_installed_cache()
 
 
@@ -960,5 +1002,6 @@ class MetaTransaction:
                 pass
             return False
         GLib.idle_add(emit_done)
+        _invalidate_package_enumeration()
         _refresh_installed_cache()
         GLib.idle_add(self.task.finished_cleanup_cb, self.task)
