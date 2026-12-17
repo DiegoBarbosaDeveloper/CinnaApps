@@ -1,0 +1,619 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the cinna-installer package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: cinna-installer\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 12:15-0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: usr/lib/cinnaapps/cinna_installer.py:126
+#: usr/lib/cinnaapps/cinna_installer.py:128
+msgid "Multimedia Codecs"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:127
+msgid "Multimedia Codecs for KDE"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:265
+msgid "Add"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:271
+#: usr/lib/cinnaapps/cinna_installer.py:3129
+#: usr/lib/cinnaapps/installer/dialogs.py:88
+msgid "Remove"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:287
+msgid "Unavailable"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:530
+msgid "This package is a Flatpak"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:634
+msgid "All"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:814
+msgid ""
+"Cannot process this file while there are active operations.\n"
+"Please try again after they finish."
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:834
+msgid "The Flatpak repo you are trying to add already exists."
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:842
+msgid "An error occurred attempting to add the Flatpak repo."
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:850
+msgid "Flatpak support is not currently available. Try installing flatpak."
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:869
+msgid ""
+"Flatpak support is not currently available. Try installing flatpak and "
+"gir1.2-flatpak-1.0."
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:907
+#: usr/lib/cinnaapps/cinna_installer.py:908
+#: usr/lib/cinnaapps/cinna_installer.py:1990 generate_desktop_files:52
+msgid "Software Manager"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:948
+msgid "Show installed applications"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:957
+msgid "Refresh the list of packages"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:966
+msgid "Software sources"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:971
+msgid "Preferences"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:986
+#: usr/lib/cinnaapps/cinna_installer.py:1988
+msgid "About"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:1444
+#: resources/cinna-installer.glade:625
+msgid "Top Rated"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:1492
+#: resources/cinna-installer.glade:529
+msgid "Featured"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:1553
+#: resources/cinna-installer.glade:577
+msgid "Categories"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:1593
+msgid "Software sources is only available on Linux Mint."
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:1634
+#, python-format
+msgid "%d task running"
+msgid_plural "%d tasks running"
+msgstr[0] ""
+msgstr[1] ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:1779
+msgid "No screenshots available"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2078
+msgid ""
+"There are currently active operations.\n"
+"Are you sure you want to quit?"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2138
+msgid "Installed Applications"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2141
+msgid "Currently working on the following packages"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2146
+msgid "Internet"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2148
+msgid "Web"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2153
+msgid "Email"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2157
+msgid "Chat"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2160
+msgid "File sharing"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2166
+msgid "Sound and video"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2168
+msgid "Sound"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2170
+msgid "Video"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2175
+msgid "Graphics"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2179
+msgid "3D"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2181
+msgid "Drawing"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2183
+msgid "Photography"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2185
+msgid "Publishing"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2187
+msgid "Scanning"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2189
+msgid "Viewers"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2194
+msgid "Office"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2200
+msgid "Games"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2204
+msgid "Board games"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2206
+msgid "First-person"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2208
+msgid "Real-time strategy"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2210
+msgid "Turn-based strategy"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2212
+msgid "Emulators"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2214
+msgid "Simulation and racing"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2219
+msgid "Accessories"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2225
+msgid "System tools"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2232
+msgid "Fonts"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2238
+msgid "Science and Education"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2239
+msgid "Science"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2241
+msgid "Maths"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2243
+msgid "Education"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2245
+msgid "Electronics"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2251
+msgid "Programming"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2253
+msgid "Java"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2255
+msgid "PHP"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2257
+msgid "Python"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2259
+msgid "Essentials"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2264
+msgid "All Applications"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2726
+msgid "All operations complete"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2730
+#: resources/cinna-installer.glade:776
+msgid "No matching packages found"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2733
+msgid ""
+"No packages to show.\n"
+"This may indicate a problem - try refreshing the cache."
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2866
+#: resources/cinna-installer.glade:1246
+msgid "System Package"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2866
+msgid "Your system's package manager"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2878
+#, python-format
+msgid "Flatpak (%s)"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2910
+#, python-format
+msgid "by %s"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2912
+msgid "Unknown maintainer"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2937
+#: resources/cinna-installer.glade:1679
+msgid "Homepage"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:2946
+#: resources/cinna-installer.glade:1691
+msgid "Documentation"
+msgstr ""
+
+#. TRANSLATORS: showing specific number of reviews in the list view and the header of the package details.
+#: usr/lib/cinnaapps/cinna_installer.py:2973
+#, python-format
+msgid "%d Review"
+msgid_plural "%d Reviews"
+msgstr[0] ""
+msgstr[1] ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:3036
+#, python-format
+msgid "Click <a href='%s'>here</a> to add your own review."
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:3100
+msgid ""
+"Unable to communicate with servers. Check your Internet connection and try "
+"again."
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:3133 resources/package-tile.glade:286
+msgid "Installed"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:3135
+msgid "Removing"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:3137
+#: usr/lib/cinnaapps/installer/dialogs.py:87
+msgid "Install"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:3145
+msgid "Not installed"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:3147
+msgid "Installing"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:3151
+msgid "Cannot remove"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:3152
+msgid "Removing this package could cause irreparable damage to your system."
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:3154
+msgid "Cannot install"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:3155
+msgid "Installing this package could cause irreparable damage to your system."
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:3163
+msgid "Not available"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:3167
+msgid "Please use your system package manager to install this package."
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:3169
+msgid "Use your system package manager to remove this package."
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:3173
+msgid "Try again"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:3176
+msgid "Something went wrong. Click to try again."
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:3201
+msgid "Size will be calculated when the operation starts"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:3206
+#, python-format
+msgid "%(localSize)s of disk space required"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:3210
+#, python-format
+msgid "%(downloadSize)s to download, %(localSize)s of disk space freed"
+msgstr ""
+
+#: usr/lib/cinnaapps/cinna_installer.py:3213
+#, python-format
+msgid "%(downloadSize)s to download, %(localSize)s of disk space required"
+msgstr ""
+
+#: usr/lib/cinnaapps/prefs.py:65 usr/lib/cinnaapps/prefs.py:74
+msgid "General search options"
+msgstr ""
+
+#: usr/lib/cinnaapps/prefs.py:66 usr/lib/cinnaapps/prefs.py:80
+msgid "Search in packages summary (slower search)"
+msgstr ""
+
+#: usr/lib/cinnaapps/prefs.py:68 usr/lib/cinnaapps/prefs.py:82
+msgid "Search in packages description (even slower search)"
+msgstr ""
+
+#: usr/lib/cinnaapps/installer/dialogs.py:25
+msgid "Error"
+msgstr ""
+
+#: usr/lib/cinnaapps/installer/dialogs.py:42
+msgid "Confirm changes"
+msgstr ""
+
+#: usr/lib/cinnaapps/installer/dialogs.py:53
+msgid "Please review the changes below."
+msgstr ""
+
+#: usr/lib/cinnaapps/installer/dialogs.py:64
+msgid "Changes"
+msgstr ""
+
+#: usr/lib/cinnaapps/installer/dialogs.py:89
+msgid "Upgrade"
+msgstr ""
+
+#: usr/lib/cinnaapps/installer/dialogs.py:90
+msgid "Reinstall"
+msgstr ""
+
+#: usr/lib/cinnaapps/installer/dialogs.py:91
+msgid "Downgrade"
+msgstr ""
+
+#: usr/lib/cinnaapps/installer/dialogs.py:94
+#, python-format
+msgid "Download size: %s"
+msgstr ""
+
+#: generate_desktop_files:52
+msgid "Install, remove and update applications"
+msgstr ""
+
+#: resources/cinna-installer.glade:50
+msgid "Unverified Flatpaks represent a huge security risk"
+msgstr ""
+
+#: resources/cinna-installer.glade:67
+msgid ""
+"They are not officially approved by the developer of the application and "
+"could be maintained by anyone."
+msgstr ""
+
+#: resources/cinna-installer.glade:81
+msgid ""
+"To avoid potential malware, it is strongly recommended not to use unverified "
+"Flatpaks."
+msgstr ""
+
+#: resources/cinna-installer.glade:164
+msgid "Package types"
+msgstr ""
+
+#: resources/cinna-installer.glade:215
+msgid "System"
+msgstr ""
+
+#: resources/cinna-installer.glade:234
+msgid ""
+"System packages are managed by your Linux distribution and use shared "
+"libraries and resources."
+msgstr ""
+
+#: resources/cinna-installer.glade:250
+msgid ""
+"They are safe, small and stable. They receive bug fixes and security updates "
+"but no newer versions."
+msgstr ""
+
+#: resources/cinna-installer.glade:309
+msgid "Flatpak"
+msgstr ""
+
+#: resources/cinna-installer.glade:328
+msgid ""
+"Flatpaks are maintained and updated directly by their owner, with no control "
+"from your Linux distribution. They usually provide the most up to date "
+"version."
+msgstr ""
+
+#: resources/cinna-installer.glade:344
+msgid ""
+"They take more disk space. Their security is not guaranteed by your Linux "
+"distribution, but by the Flatpak maintainer. It's essential you trust the "
+"maintainer before installing a Flatpak."
+msgstr ""
+
+#: resources/cinna-installer.glade:409
+msgid "Loading, please wait"
+msgstr ""
+
+#: resources/cinna-installer.glade:450
+msgid "Generating cache, one moment"
+msgstr ""
+
+#: resources/cinna-installer.glade:792
+msgid "Refresh"
+msgstr ""
+
+#: resources/cinna-installer.glade:986 resources/package-tile.glade:227
+msgid "Unverified Flatpak"
+msgstr ""
+
+#: resources/cinna-installer.glade:1105
+msgid "Launch"
+msgstr ""
+
+#: resources/cinna-installer.glade:1180
+msgid "Please be patient. This can take some time..."
+msgstr ""
+
+#: resources/cinna-installer.glade:1450
+msgid "Name:"
+msgstr ""
+
+#: resources/cinna-installer.glade:1497
+msgid "Version:"
+msgstr ""
+
+#: resources/cinna-installer.glade:1541
+msgid "Size:"
+msgstr ""
+
+#: resources/cinna-installer.glade:1588
+msgid "Branch:"
+msgstr ""
+
+#: resources/cinna-installer.glade:1632
+msgid "Remote:"
+msgstr ""
+
+#: resources/cinna-installer.glade:2055
+msgid "Details"
+msgstr ""
+
+#: resources/cinna-installer.glade:2109
+msgid "Reviews"
+msgstr ""
+
+#: resources/cinna-installer.glade:2181
+msgid "Optional components"
+msgstr ""
+
+#: resources/cinna-installer.glade:2224
+msgid "Searching software repositories, one moment"
+msgstr ""
+
+#: resources/cinna-installer.glade:2345
+msgid "Limit search to current listing"
+msgstr ""
+
+#: resources/package-tile.glade:49
+msgid "Package name"
+msgstr ""
+
+#: resources/package-tile.glade:69
+msgid "This is what it's all about"
+msgstr ""
+
+#: resources/package-tile.glade:132
+msgid "Flathub"
+msgstr ""
+
+#: resources/package-tile.glade:187
+msgid "4.5"
+msgstr ""

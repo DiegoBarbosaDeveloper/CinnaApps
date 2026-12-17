@@ -1,0 +1,14 @@
+#!/bin/bash
+# Dev-only quick install of the local tree into / (adapted from upstream
+# mintinstall's test script). Destructive to the installed copies: run on
+# a VM or test system only.
+
+sudo rm -rf /usr/lib/cinnaapps
+sudo cp -R usr /
+sudo glib-compile-schemas /usr/share/glib-2.0/schemas/
+mkdir -p /usr/share/cinnaapps
+cd resources && sudo glib-compile-resources \
+    --target=/usr/share/cinnaapps/cinna-installer.gresource cinna-installer.gresource.xml \
+    && cd ..
+
+DEBUG=1 cinna-installer
