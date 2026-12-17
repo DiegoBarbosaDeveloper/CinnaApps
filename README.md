@@ -83,6 +83,12 @@ o
 python3 cinna-installer/usr/lib/cinnaapps/cinna_installer.py
 ```
 
+## Empaquetado
+
+- **Deb (Mint/Ubuntu/Debian):** `debian/` adaptado en `cinna-installer/`. Build: `cd cinna-installer && dpkg-buildpackage --no-sign` (requiere `debhelper dpkg-dev libglib2.0-dev-bin`).
+- **RPM (Fedora):** `cinna-installer/cinna-installer.spec`. Build: crear el tarball `cinna-installer-<versión>.tar.gz` con `usr/`, `resources/` y `LICENSE`, y `rpmbuild -ba` (requiere `glib2-devel`).
+- La versión se sincroniza a mano entre `debian/changelog` y el `Version:` del spec. Ambos builds corren en CI (`.github/workflows/build-deb.yml` y `build-rpm.yml` en la raíz del repo) y se validaron en contenedores limpios Ubuntu 24.04 / Fedora 41; el smoke test de la GUI en modo instalado sobre VM queda pendiente.
+
 ## Limitaciones conocidas (MVP)
 
 - Catálogo/metadata nativa aún en ajuste (integración AppStream + PackageKit por pulir).
