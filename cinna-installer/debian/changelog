@@ -1,0 +1,10 @@
+cinna-installer (1.0.0) unstable; urgency=medium
+
+  * Initial CinnaApps packaging, adapted from linuxmint/mintinstall
+    (baseline 579dd17, "8.4.6"). Native packages are handled through
+    PackageKit instead of mint-common/aptkit, and the Mint-only
+    dependencies (mint-common, python3-xapp as hard depends) were
+    replaced by cross-distro ones (gir1.2-packagekitglib-1.0,
+    gir1.2-flatpak-1.0, gir1.2-xmlb-2.0).
+
+ -- Diego Barbosa <diegobarbosa090305@gmail.com>  Thu, 17 Dec 2026 15:00:00 -0500

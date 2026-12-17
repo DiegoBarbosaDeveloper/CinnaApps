@@ -1,0 +1,32 @@
+Source: cinna-installer
+Section: admin
+Priority: optional
+Maintainer: Diego Barbosa <diegobarbosa090305@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/DiegoBarbosaDeveloper/CinnaApps
+
+Package: cinna-installer
+Architecture: all
+Pre-Depends: ca-certificates (>= 20210101)
+Depends: python3,
+         python3-gi,
+         python3-gi-cairo,
+         python3-cairo,
+         python3-requests,
+         python3-yaml,
+         python3-html2text,
+         gir1.2-gdkpixbuf-2.0,
+         gir1.2-glib-2.0,
+         gir1.2-gtk-3.0,
+         gir1.2-packagekitglib-1.0,
+         gir1.2-flatpak-1.0,
+         gir1.2-xmlb-2.0,
+         flatpak
+Recommends: gir1.2-xapp-1.0,
+            python3-setproctitle,
+            xdg-desktop-portal-gtk
+Description: CinnaInstaller (CinnaApps Software Manager)
+ A software manager to easily install new applications, for Cinnamon
+ systems across distributions. Native packages are handled through
+ PackageKit instead of APT-specific backends.
