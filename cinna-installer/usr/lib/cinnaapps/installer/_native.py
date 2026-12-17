@@ -573,10 +573,27 @@ APPSTREAM_SECTIONS = {
     "Settings": ("admin",),
     "Utility": ("accessories", "utils"),
     "Electronics": ("electronics",),
+    "Fonts": ("fonts",),
 }
 
 
-def _sections_for_package(group, appstream_categories):
+def _is_font_package(name):
+    """Return whether a package name looks like a font package.
+
+    Why: many Fedora font packages have no AppStream data classifying
+    them under Fonts, so section mapping alone misses them. What:
+    checks the usual distro naming patterns. For what: the Fonts
+    category is populated on every distro, not only from the legacy
+    Debian package list.
+    """
+    if not name:
+        return False
+    name = name.lower()
+    return (name.endswith(("-fonts", "-font"))
+            or name.startswith(("fonts-", "font-", "ttf-", "otf-")))
+
+
+def _sections_for_package(group, appstream_categories, package_name=None):
     """Return the CinnaInstaller section names that a package belongs to.
 
     Why: categories are driven by Debian-style section keys, but the
@@ -592,6 +609,8 @@ def _sections_for_package(group, appstream_categories):
         pass
     for category in appstream_categories or []:
         names.update(APPSTREAM_SECTIONS.get(str(category), ()))
+    if _is_font_package(package_name):
+        names.add("fonts")
     return names
 
 
@@ -658,7 +677,7 @@ def process_full_native_cache(cache):
         pkginfo.verified = True
         _apply_appstream_enrichment(pkginfo, enrichment)
         cache[pkginfo.pkg_hash] = pkginfo
-        for section in _sections_for_package(group, pkginfo.appstream_categories):
+        for section in _sections_for_package(group, pkginfo.appstream_categories, name):
             sections.setdefault(section, []).append(pkginfo.pkg_hash)
 
     return cache, sections
@@ -868,8 +887,11 @@ class MetaTransaction:
 
         self._package_id = pkg_id
         if for_install:
-            self.to_install = [name]
-            self.task.to_install = [name]
+            # Include dependencies in the change list so the user gets
+            # the same "extra packages" confirmation mintinstall shows.
+            dependencies = self._collect_install_dependencies(client, pkg_id)
+            self.to_install = [name] + dependencies
+            self.task.to_install = list(self.to_install)
         else:
             self.to_remove = [name]
             self.task.to_remove = [name]
@@ -920,9 +942,112 @@ class MetaTransaction:
             else:
                 self.task.error_message = "Package '%s' is not installed" % name
 
+    def _collect_install_dependencies(self, client, pkg_id):
+        """Return the names of not-installed packages pulled in by *pkg_id*.
+
+        Why: PackageKit resolves dependencies during the transaction, so
+        without asking beforehand the user would download and install
+        extra packages with no notice. What: walks the forward dependency
+        graph one level at a time with depends_on() and keeps packages
+        whose name is not already installed (the daemon's recursive mode
+        returned unrelated reverse dependencies on Fedora). For what:
+        the confirmation dialog can list exactly the additional packages
+        before anything is downloaded.
+        """
+        with _installed_lock:
+            installed = set(_installed_names)
+
+        queue = [pkg_id]
+        seen_ids = {pkg_id}
+        names = []
+        seen_names = set()
+        iterations = 0
+        # Bounded breadth-first walk: huge metapackages can pull hundreds
+        # of dependencies and we only need the comparable list, not an
+        # unbounded daemon query.
+        while queue and iterations < 400 and len(names) < 200:
+            iterations += 1
+            current = queue.pop(0)
+            try:
+                res = client.depends_on(
+                    packagekit.FilterEnum.NONE, [current], False,
+                    self.task.cancellable, self._progress_cb, None)
+                packages = res.get_package_sack().get_array()
+            except Exception as e:
+                warn("PackageKit: could not resolve dependencies for %s: %s" % (current, e))
+                continue
+            for pkg in packages:
+                try:
+                    dep_id = pkg.get_id()
+                    dep_name = pkg.get_name()
+                except Exception:
+                    continue
+                if not dep_id or dep_id in seen_ids:
+                    continue
+                seen_ids.add(dep_id)
+                if not dep_name or dep_name in installed or _pk_package_is_installed(pkg):
+                    continue
+                if dep_name not in seen_names:
+                    seen_names.add(dep_name)
+                    names.append(dep_name)
+                queue.append(dep_id)
+        return names
+
     def _confirm(self):
-        # no extra confirm step; execute() will run. Return True to proceed.
-        return True
+        """Ask the user before an install that pulls extra packages.
+
+        Why: native installs silently pulled dependencies, unlike the
+        Flatpak flow and upstream mintinstall. What: shows the shared
+        changes dialog when the change list has more than the selected
+        package. For what: the user decides whether to download the
+        additional packages before the transaction starts.
+        """
+        is_install = self.task.type not in ("remove", "uninstall")
+        additional = is_install and len(self.task.to_install) > 1
+        if not additional:
+            return True
+
+        dia = ChangesConfirmDialog(self.task,
+                                   parent=getattr(self.task, "parent_window", None))
+        try:
+            res = dia.run()
+        finally:
+            dia.hide()
+            dia.destroy()
+        return res == Gtk.ResponseType.OK
+
+    def _confirm_on_main_loop(self):
+        """Run _confirm() on the UI thread from a worker thread.
+
+        Why: deferred tasks resolve their dependencies in
+        _run_transaction (a worker thread), but GTK dialogs must live on
+        the main loop. What: schedules the dialog with GLib.idle_add and
+        blocks the worker until it is answered. For what: queued installs
+        still get the dependency confirmation without touching GTK from
+        the wrong thread.
+        """
+        if threading.current_thread() is threading.main_thread():
+            return self._confirm()
+
+        try:
+            if self.task.cancellable is not None and self.task.cancellable.is_cancelled():
+                return False
+        except Exception:
+            pass
+
+        result = {"confirmed": False}
+        done = threading.Event()
+
+        def show_dialog():
+            try:
+                result["confirmed"] = self._confirm()
+            finally:
+                done.set()
+            return False
+
+        GLib.idle_add(show_dialog)
+        done.wait()
+        return result["confirmed"]
 
     def _cancel(self):
         """Request cancellation of the in-flight PackageKit operation.
@@ -995,6 +1120,11 @@ class MetaTransaction:
                     if not self._resolve_task(client):
                         self._fail(self.task.error_message
                                    or "No package resolved for transaction.")
+                        return
+                    # The task was confirmed before its dependencies were
+                    # known; ask now that the full change list exists.
+                    if not self._confirm_on_main_loop():
+                        self._fail("The operation was cancelled.")
                         return
                 if self.task.type in ("remove", "uninstall"):
                     results = client.remove_packages(

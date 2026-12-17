@@ -114,6 +114,11 @@ SHARE_DIR = _local_share if os.path.isdir(_local_share) else "/usr/share/" + bra
 _icon_theme = Gtk.IconTheme.get_default()
 if _icon_theme is not None:
     _icon_theme.append_search_path(SHARE_DIR)
+    # Dev checkouts keep the icon tree next to usr/share/cinnaapps; adding
+    # it lets our own cinna-* icons resolve without installing the package.
+    _local_icons = os.path.normpath(os.path.join(SHARE_DIR, "..", "icons"))
+    if os.path.isdir(_local_icons):
+        _icon_theme.append_search_path(_local_icons)
 
 # List of aliases
 ALIASES = {}
@@ -532,11 +537,18 @@ class PackageTile(Gtk.FlowBoxChild):
                 self.package_type_name.hide()
                 self.package_type_emblem.hide()
 
-        if self.pkginfo.verified:
-            self.builder.get_object("review_info_box").show()
-            if self.review_info:
-                self.fill_rating_widget(self.review_info)
+        # Only show the rating badge when there are actual reviews for
+        # this package; otherwise the label would keep placeholder text
+        # (or 0.0) on distros where the Mint reviews service is disabled.
+        review_box = self.builder.get_object("review_info_box")
+        if (self.pkginfo.verified and self.review_info is not None
+                and self.review_info.num_reviews > 0):
+            review_box.show()
+            self.fill_rating_widget(self.review_info)
         else:
+            review_box.hide()
+
+        if not self.pkginfo.verified:
             self.builder.get_object("unsafe_box").show()
 
         self.show_all()
@@ -571,9 +583,9 @@ class ReviewTile(Gtk.ListBoxRow):
         ratings_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
         stars_box = Gtk.Box()
         for i in range(rating):
-            stars_box.pack_start(Gtk.Image.new_from_icon_name("xsi-starred-symbolic", Gtk.IconSize.MENU), False, False, 0)
+            stars_box.pack_start(Gtk.Image.new_from_icon_name("cinna-starred-symbolic", Gtk.IconSize.MENU), False, False, 0)
         for i in range(5 - rating):
-            stars_box.pack_start(Gtk.Image.new_from_icon_name("xsi-non-starred-symbolic", Gtk.IconSize.MENU), False, False, 0)
+            stars_box.pack_start(Gtk.Image.new_from_icon_name("cinna-non-starred-symbolic", Gtk.IconSize.MENU), False, False, 0)
         ratings_box.pack_start(stars_box, False, False, 0)
 
         label_name = Gtk.Label(xalign=0.0)
@@ -1208,8 +1220,8 @@ class Application(Gtk.Application):
         # Create navigation buttons
         left_arrow = Gtk.Button()
         right_arrow = Gtk.Button()
-        left_image = Gtk.Image.new_from_icon_name("xsi-go-previous-symbolic", Gtk.IconSize.SMALL_TOOLBAR)
-        right_image = Gtk.Image.new_from_icon_name("xsi-go-next-symbolic", Gtk.IconSize.SMALL_TOOLBAR)
+        left_image = Gtk.Image.new_from_icon_name("go-previous-symbolic", Gtk.IconSize.SMALL_TOOLBAR)
+        right_image = Gtk.Image.new_from_icon_name("go-next-symbolic", Gtk.IconSize.SMALL_TOOLBAR)
 
         # Setup button styling
         button_style_override = """
@@ -1775,7 +1787,7 @@ class Application(Gtk.Application):
 
         if ss_path is None:
             box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6, valign=Gtk.Align.CENTER)
-            image = Gtk.Image(icon_name="xsi-face-uncertain-symbolic", icon_size=Gtk.IconSize.DIALOG)
+            image = Gtk.Image(icon_name="face-uncertain-symbolic", icon_size=Gtk.IconSize.DIALOG)
             label = Gtk.Label(label=_("No screenshots available"))
             box.pack_start(image, False, False, 0)
             box.pack_start(label, False, False, 0)
@@ -2256,7 +2268,7 @@ class Application(Gtk.Application):
         self.sections["php"] = subcat
         subcat = Category(_("Python"), category, self.categories, "cinna-python-symbolic")
         self.sections["python"] = subcat
-        subcat = Category(_("Essentials"), category, self.categories, "xsi-favorites-app-symbolic")
+        subcat = Category(_("Essentials"), category, self.categories, "emblem-favorite-symbolic")
         subcat.matchingPackages = self.file_to_array(os.path.join(SHARE_DIR, "categories", "development-essentials.list"))
         self.root_categories[category.name] = category
 
@@ -2863,7 +2875,7 @@ class Application(Gtk.Application):
                 row_pkginfo = match
 
         if row_pkginfo:
-            row = [i, _("System Package"), _("Your system's package manager"), "linuxmint-logo-badge-symbolic", row_pkginfo]
+            row = [i, _("System Package"), _("Your system's package manager"), "cinna-system-package-symbolic", row_pkginfo]
             iter = self.package_type_store.append(row)
             if pkginfo == row_pkginfo:
                 to_use_iter = iter
@@ -2964,9 +2976,21 @@ class Application(Gtk.Application):
         for child in box_reviews.get_children():
             box_reviews.remove(child)
 
-        if not is_flatpak or pkginfo.verified:
-            review_info = self.review_cache[pkginfo.name]
+        # Hide the whole reviews UI when this distro has no reviews
+        # source and the package has no cached reviews, instead of
+        # showing a misleading "0 Reviews" block and a Mint-only link.
+        review_info = None
+        if self.review_cache is not None:
+            try:
+                review_info = self.review_cache[pkginfo.name]
+            except Exception:
+                review_info = None
 
+        has_review_data = (review_info is not None
+                           and (review_info.num_reviews > 0 or reviews.REVIEWS_ENABLED))
+        show_reviews = (not is_flatpak or pkginfo.verified) and has_review_data
+
+        if show_reviews:
             label_num_reviews = self.builder.get_object("application_num_reviews")
 
             # TRANSLATORS: showing specific number of reviews in the list view and the header of the package details.
@@ -2981,14 +3005,14 @@ class Application(Gtk.Application):
             rating = review_info.avg_rating
             remaining_stars = 5
             while rating >= 1.0:
-                box_stars.pack_start(Gtk.Image(icon_name="xsi-starred-symbolic", pixel_size=16), False, False, 0)
+                box_stars.pack_start(Gtk.Image(icon_name="cinna-starred-symbolic", pixel_size=16), False, False, 0)
                 rating -= 1
                 remaining_stars -= 1
             if rating > 0.0:
-                box_stars.pack_start(Gtk.Image(icon_name="xsi-semi-starred-symbolic", pixel_size=16), False, False, 0)
+                box_stars.pack_start(Gtk.Image(icon_name="cinna-semi-starred-symbolic", pixel_size=16), False, False, 0)
                 remaining_stars -= 1
             for i in range(remaining_stars):
-                box_stars.pack_start(Gtk.Image(icon_name="xsi-non-starred-symbolic", pixel_size=16), False, False, 0)
+                box_stars.pack_start(Gtk.Image(icon_name="cinna-non-starred-symbolic", pixel_size=16), False, False, 0)
 
             box_stars.show_all()
 
@@ -3138,7 +3162,7 @@ class Application(Gtk.Application):
                 if is_flatpak_pkg_hash(pkginfo.pkg_hash):
                     action_button_icon = "cinna-package-flatpak-symbolic"
                 else:
-                    action_button_icon = "linuxmint-logo-badge-symbolic"
+                    action_button_icon = "cinna-system-package-symbolic"
 
                 style_context.remove_class("destructive-action")
                 style_context.add_class("suggested-action")
