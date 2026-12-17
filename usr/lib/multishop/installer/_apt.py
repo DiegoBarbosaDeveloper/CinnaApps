@@ -56,6 +56,20 @@ _enum_lock = threading.Lock()
 _enum_packages = None
 
 
+def _transaction_in_progress():
+    """Tell whether one of our native transactions currently owns PackageKit.
+
+    Why: the daemon runs one transaction at a time, so resolving a second
+    package while an install runs blocks until that install ends. Knowing
+    this lets preparation defer its resolve to execution (which already
+    waits on the same lock), so a second app can be queued immediately.
+    """
+    if not _transaction_lock.acquire(blocking=False):
+        return True
+    _transaction_lock.release()
+    return False
+
+
 def capitalize(string):
     if not string:
         return ""
@@ -790,89 +804,123 @@ class MetaTransaction:
     def _prepare(self):
         """Resolve package and mark task as ready for execution."""
         client = _get_pk_client()
-        name = self.task.pkginfo.name
         if client is None:
             self.task.error_message = "PackageKit is not available on this system."
             self.task.info_ready_status = self.task.STATUS_BROKEN
             self.task.call_info_ready_callback()
             return
 
+        if _transaction_in_progress():
+            self._defer()
+            return
+
         try:
-            if self.task.type in ("remove", "uninstall"):
-                pkg_id, pkg = self._resolve_package_id(client, name, for_install=False)
-                if not pkg_id:
-                    if self._resolve_error is not None:
-                        self.task.error_message = (
-                            "Could not check whether '%s' is installed: %s"
-                            % (name, self._friendly_error(self._resolve_error)))
-                    else:
-                        self.task.error_message = "Package '%s' is not installed" % name
-                    self.task.info_ready_status = self.task.STATUS_BROKEN
-                    self.task.call_info_ready_callback()
-                    return
-                self._package_id = pkg_id
-                self.to_remove = [name]
-                self.task.to_remove = [name]
+            if self._resolve_task(client):
+                self._prepared = True
+                self.task.info_ready_status = self.task.STATUS_OK
             else:
-                pkg_id, pkg = self._resolve_package_id(client, name, for_install=True)
-                if not pkg_id:
-                    # Fallback search: exact name match only. search_names()
-                    # returns substring matches, so arr[0] is usually an
-                    # unrelated package and must never be used.
-                    try:
-                        res = client.search_names(packagekit.FilterEnum.NONE, [name], self.task.cancellable, self._progress_cb, None)
-                        arr = res.get_package_sack().get_array()
-                        for p in arr:
-                            if p.get_name() == name:
-                                pkg_id, pkg = p.get_id(), p
-                                break
-                    except Exception as e:
-                        if self._resolve_error is None:
-                            self._resolve_error = e
-                if not pkg_id:
-                    if self._resolve_error is not None:
-                        # Daemon down/unreachable must not read as "not found".
-                        self.task.error_message = (
-                            "Could not look up package '%s': %s"
-                            % (name, self._friendly_error(self._resolve_error)))
-                    else:
-                        self.task.error_message = "Package '%s' not found" % name
-                    self.task.info_ready_status = self.task.STATUS_BROKEN
-                    self.task.call_info_ready_callback()
-                    return
-                self._package_id = pkg_id
-                self.to_install = [name]
-                self.task.to_install = [name]
-
-            # Sizes for the details page. PkDetails is backend-agnostic
-            # (aptcc/dnf both implement it); the package size is only a
-            # fallback because it can be 0 (seen on Fedora aptcc).
-            download_size = 0
-            installed_size = 0
-            try:
-                details_res = client.get_details([pkg_id], self.task.cancellable, self._progress_cb, None)
-                details_arr = details_res.get_details_array()
-                if details_arr:
-                    details = details_arr[0]
-                    download_size = details.get_download_size() or details.get_size() or 0
-                    installed_size = details.get_size() or 0
-            except Exception as e:
-                warn("PackageKit: could not get details for %s: %s" % (name, e))
-            self.download_size = download_size
-            if self.task.type in ("remove", "uninstall"):
-                self.task.freed_size = installed_size
-            else:
-                self.task.download_size = download_size
-                self.task.install_size = installed_size
-
-            self._prepared = True
-            self.task.info_ready_status = self.task.STATUS_OK
+                self.task.info_ready_status = self.task.STATUS_BROKEN
             self.task.call_info_ready_callback()
         except Exception as e:
             warn("PackageKit prepare error:", e)
             self.task.error_message = str(e)
             self.task.info_ready_status = self.task.STATUS_BROKEN
             self.task.call_info_ready_callback()
+
+    def _defer(self):
+        """Queue the task without touching PackageKit.
+
+        Why: another native transaction owns the daemon, so resolving now
+        would block until it ends. The package id and sizes are resolved
+        in _run_transaction under the same lock, so the user can queue
+        this app immediately instead of a stuck details page.
+        """
+        self.task.size_pending = True
+        self.task.info_ready_status = self.task.STATUS_OK
+        self.task.call_info_ready_callback()
+
+    def _resolve_task(self, client):
+        """Resolve the package id, change lists and sizes for this task.
+
+        Why: shared by preparation (daemon free) and execution (when
+        preparation deferred because another transaction was running).
+        Returns True on success; on failure task.error_message explains
+        why and the caller decides how to report it.
+        """
+        name = self.task.pkginfo.name
+        for_install = self.task.type not in ("remove", "uninstall")
+
+        pkg_id, _pkg = self._resolve_package_id(client, name, for_install=for_install)
+        if not pkg_id and for_install:
+            # Fallback search: exact name match only. search_names()
+            # returns substring matches, so arr[0] is usually an
+            # unrelated package and must never be used.
+            try:
+                res = client.search_names(packagekit.FilterEnum.NONE, [name], self.task.cancellable, self._progress_cb, None)
+                for p in res.get_package_sack().get_array():
+                    if p.get_name() == name:
+                        pkg_id = p.get_id()
+                        break
+            except Exception as e:
+                if self._resolve_error is None:
+                    self._resolve_error = e
+        if not pkg_id:
+            self._set_resolve_error(for_install)
+            return False
+
+        self._package_id = pkg_id
+        if for_install:
+            self.to_install = [name]
+            self.task.to_install = [name]
+        else:
+            self.to_remove = [name]
+            self.task.to_remove = [name]
+
+        # Sizes for the details page. PkDetails is backend-agnostic
+        # (aptcc/dnf both implement it); the package size is only a
+        # fallback because it can be 0 (seen on Fedora aptcc).
+        download_size = 0
+        installed_size = 0
+        try:
+            details_res = client.get_details([pkg_id], self.task.cancellable, self._progress_cb, None)
+            details_arr = details_res.get_details_array()
+            if details_arr:
+                details = details_arr[0]
+                download_size = details.get_download_size() or details.get_size() or 0
+                installed_size = details.get_size() or 0
+        except Exception as e:
+            warn("PackageKit: could not get details for %s: %s" % (name, e))
+        self.download_size = download_size
+        if for_install:
+            self.task.download_size = download_size
+            self.task.install_size = installed_size
+        else:
+            self.task.freed_size = installed_size
+        self.task.size_pending = False
+        return True
+
+    def _set_resolve_error(self, for_install):
+        """Explain why no package was resolved (daemon error vs not found).
+
+        Why: a daemon down/unreachable must not read as "not found", and
+        removal failures should say whether the package is missing or
+        simply could not be checked.
+        """
+        name = self.task.pkginfo.name
+        if for_install:
+            if self._resolve_error is not None:
+                self.task.error_message = (
+                    "Could not look up package '%s': %s"
+                    % (name, self._friendly_error(self._resolve_error)))
+            else:
+                self.task.error_message = "Package '%s' not found" % name
+        else:
+            if self._resolve_error is not None:
+                self.task.error_message = (
+                    "Could not check whether '%s' is installed: %s"
+                    % (name, self._friendly_error(self._resolve_error)))
+            else:
+                self.task.error_message = "Package '%s' is not installed" % name
 
     def _confirm(self):
         # no extra confirm step; execute() will run. Return True to proceed.
@@ -937,15 +985,19 @@ class MetaTransaction:
         if client is None:
             self._fail("PackageKit is not available on this system.")
             return
-        if not self._package_id:
-            self._fail("No package resolved for transaction.")
-            return
 
         try:
             # Queue behind any other native transaction (see
             # _transaction_lock); the UI already lists this task as
             # active while it waits.
             with _transaction_lock:
+                if not self._package_id:
+                    # Preparation deferred while another transaction was
+                    # running: resolve now that the daemon is free.
+                    if not self._resolve_task(client):
+                        self._fail(self.task.error_message
+                                   or "No package resolved for transaction.")
+                        return
                 if self.task.type in ("remove", "uninstall"):
                     results = client.remove_packages(
                         packagekit.TransactionFlagEnum.NONE,

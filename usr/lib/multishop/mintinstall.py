@@ -3194,7 +3194,11 @@ class Application(Gtk.Application):
 
         sizeinfo = ""
 
-        if self.installer.pkginfo_is_installed(pkginfo):
+        if getattr(task, "size_pending", False):
+            # The backend queued this app behind a running transaction and
+            # will calculate the sizes when that one finishes.
+            sizeinfo = _("Size will be calculated when the operation starts")
+        elif self.installer.pkginfo_is_installed(pkginfo):
             if task.freed_size > 0:
                 sizeinfo = get_size_for_display(task.freed_size)
             elif task.install_size > 0:

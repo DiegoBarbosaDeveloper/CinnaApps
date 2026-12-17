@@ -134,6 +134,9 @@ class InstallerTask:
         self.download_size = 0
         self.install_size = 0
         self.freed_size = 0
+        # True while sizes are unknown because the backend deferred its
+        # PackageKit lookups behind another running transaction.
+        self.size_pending = False
 
         # Static info filled in for display
         if pkginfo:
