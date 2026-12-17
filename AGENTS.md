@@ -15,16 +15,16 @@ CinnaInstaller (suite **CinnaApps**) es un fork/adaptación de `mintinstall` (Li
 ## Estado actual (MVP funcional, en rebrand)
 - UI importada de `mintinstall` en `usr/lib/cinnaapps/`.
 - Backend embebido desde `mintcommon` en `usr/lib/cinnaapps/installer/`.
-- `installer/_apt.py` fue reescrito a PackageKit (se conserva el nombre por compatibilidad interna).
+- `installer/_native.py` es el backend nativo PackageKit (real APT no se usa).
 - Identidad de marca centralizada en `installer/branding.py` (nombre, app-id, schema, rutas XDG).
 - Hay compatibilidad/dev parcial: guards para XApp, schema GSettings de Mint y carga local de `.glade`.
-- Quedan remanentes de Mint a propósito (nombres de iconos `mintinstall-*`, módulo `_apt`, clase `AptPkgInfo`) para renombrar en una fase posterior.
+- Se conservan a propósito el prefijo persistido `apt:`/`fp:`, el alias `AptPkgInfo = NativePkgInfo` y algunos servicios/rutas de Mint; los iconos propios ya son `cinna-*`.
 
 ## Estructura clave
 - `usr/bin/cinna-installer` -> launcher de desarrollo.
 - `usr/lib/cinnaapps/cinna_installer.py` -> UI principal (GTK3).
 - `usr/lib/cinnaapps/installer/` -> backend:
-  - `_apt.py` = backend nativo PackageKit (no APT real)
+  - `_native.py` = backend nativo PackageKit (no APT real)
   - `_flatpak.py` = backend Flatpak
   - `installer.py` = orquestador de tareas
   - `cache.py` / `pkgInfo.py` = catálogo/modelo

@@ -12,7 +12,7 @@ Aplicación de la suite **CinnaApps**: fork/adaptación de `mintinstall` (Linux 
 ## Qué hace ahora (MVP)
 
 - Base importada desde `linuxmint/mintinstall` + backend `installer` de `linuxmint/mintcommon` (embebido en `usr/lib/cinnaapps/installer/`).
-- Backend nativo reescrito a PackageKit (`usr/lib/cinnaapps/installer/_apt.py`) para:
+- Backend nativo reescrito a PackageKit (`usr/lib/cinnaapps/installer/_native.py`) para:
   - resolver paquetes,
   - listar paquetes instalados/disponibles,
   - instalar / desinstalar.

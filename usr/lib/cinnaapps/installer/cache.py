@@ -6,7 +6,7 @@ import threading
 
 from gi.repository import GLib, GObject
 
-from . import _apt
+from . import _native
 from . import _flatpak
 from . import branding
 from ._flatpak import FlatpakRemoteInfo
@@ -27,7 +27,7 @@ PREVIOUS_USER_CACHE_PATH = os.path.join(GLib.get_user_cache_dir(), "multishop", 
 MAX_AGE = 7 * (60 * 60 * 24) # days
 
 # v4: persist pkginfo.installed (was dropped on save); regenerate once.
-# v5: regenerate after the PackageKit installed-info fix in _apt.py
+# v5: regenerate after the PackageKit installed-info fix in _native.py
 # (v4 caches marked every native package as installed on Fedora).
 # v6: canonical native hash prefix pk: (was legacy apt:); regenerate once.
 # v7: persist AppStream-enriched native fields; regenerate once.
@@ -156,7 +156,7 @@ class PkgCache(object):
             cache, flatpak_remote_infos = _flatpak.process_full_flatpak_installation(cache)
 
         if self.cache_content in ("a", None) or self.status == self.STATUS_EMPTY:
-            cache, sections = _apt.process_full_native_cache(cache)
+            cache, sections = _native.process_full_native_cache(cache)
 
         return cache, sections, flatpak_remote_infos
 
@@ -394,9 +394,9 @@ class PkgCache(object):
         initial_status = [x[9:] for x in installer_log if x.startswith("Package: ")]
         if not initial_status:
             return None
-        from . import _apt
+        from . import _native
         pkgcache = [x.split(":", 1)[-1] for x in self.get_subset_of_type("a")]
-        current_status = [_apt.make_pkg_hash(pkg) for pkg in _apt.get_native_cache() if
+        current_status = [_native.make_pkg_hash(pkg) for pkg in _native.get_native_cache() if
             (pkg.installed and
             not pkg.is_auto_installed and
             pkg.shortname not in initial_status and

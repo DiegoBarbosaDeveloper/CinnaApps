@@ -234,7 +234,7 @@
                         <property name="can-focus">False</property>
                         <property name="valign">center</property>
                         <property name="pixel-size">12</property>
-                        <property name="icon-name">mintinstall-unverified</property>
+                        <property name="icon-name">cinna-unverified</property>
                         <property name="icon_size">1</property>
                       </object>
                       <packing>
@@ -284,7 +284,7 @@
             <property name="visible">True</property>
             <property name="can-focus">False</property>
             <property name="tooltip-text" translatable="yes">Installed</property>
-            <property name="icon-name">mintinstall-installed</property>
+            <property name="icon-name">cinna-installed</property>
           </object>
           <packing>
             <property name="expand">False</property>

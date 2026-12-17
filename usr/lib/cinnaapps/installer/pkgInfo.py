@@ -81,7 +81,7 @@ class PkgInfo:
         self.appstream_categories = []
 
 
-class AptPkgInfo(PkgInfo):
+class NativePkgInfo(PkgInfo):
     __slots__ = (
         "pkg_hash",
         "name",
@@ -110,7 +110,7 @@ class AptPkgInfo(PkgInfo):
     )
 
     def __init__(self, pkg_hash=None, native_pkg=None, name=None):
-        super(AptPkgInfo, self).__init__(pkg_hash)
+        super(NativePkgInfo, self).__init__(pkg_hash)
 
         self.remote = None
         self.arch = ""
@@ -250,8 +250,8 @@ class AptPkgInfo(PkgInfo):
         return self.developer_name or ""
 
 
-# Alias for clarity in new code
-NativePkgInfo = AptPkgInfo
+# Compatibility alias for the historical name.
+AptPkgInfo = NativePkgInfo
 
 
 class FlatpakPkgInfo(PkgInfo):

@@ -1,10 +1,8 @@
 """Native package backend (PackageKit).
 
-Why the module is still called _apt: the name is historical (it
-replaced mintcommon's apt backend) and is kept for internal import
-compatibility. Everything here is PackageKit-based and
-distro-neutral; new code should use the native_* names, with the
-apt_* spellings kept as aliases.
+Everything here is PackageKit-based and distro-neutral. Real APT only
+appears in the Debian-specific data sources (DEP-11 metadata, apt list
+paths) that enrich the catalog on Ubuntu/Mint.
 """
 
 import glob
